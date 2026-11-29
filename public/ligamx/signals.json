@@ -1,78 +1,8 @@
 {
  "schema": 1,
  "league": "ligamx",
- "generated_at": "2026-11-29T00:51:18Z",
+ "generated_at": "2026-11-29T02:56:15Z",
  "signals": [
-  {
-   "fixture_id": "MEX-apertura-2026-quarterfinals-2026-11-28-atlas-toluca",
-   "kickoff_utc": "2026-11-29T01:00:00Z",
-   "round": "Quarterfinals",
-   "home_team": "Atlas",
-   "away_team": "Toluca",
-   "model": {
-    "home": 0.2857328316985013,
-    "draw": 0.23994458406514554,
-    "away": 0.47432258423635315,
-    "method": "market_anchor",
-    "anchor_proof": "observed"
-   },
-   "quotes": [
-    {
-     "book": "duel",
-     "side": "home",
-     "odds": 2.86,
-     "ev": -0.18280410134228642,
-     "captured_at": "2026-11-26T16:01:28Z",
-     "last_update": "2026-11-26T16:01:28.682Z",
-     "proof": "observed"
-    },
-    {
-     "book": "duel",
-     "side": "draw",
-     "odds": 3.8,
-     "ev": -0.08821058055244702,
-     "captured_at": "2026-11-26T16:01:28Z",
-     "last_update": "2026-11-26T16:01:28.682Z",
-     "proof": "observed"
-    },
-    {
-     "book": "duel",
-     "side": "away",
-     "odds": 2.28,
-     "ev": 0.08145549205888503,
-     "captured_at": "2026-11-26T16:01:28Z",
-     "last_update": "2026-11-26T16:01:28.682Z",
-     "proof": "observed"
-    }
-   ],
-   "best": {
-    "home": {
-     "book": "duel",
-     "odds": 2.86,
-     "ev": -0.18280410134228642
-    },
-    "draw": {
-     "book": "duel",
-     "odds": 3.8,
-     "ev": -0.08821058055244702
-    },
-    "away": {
-     "book": "duel",
-     "odds": 2.28,
-     "ev": 0.08145549205888503
-    }
-   },
-   "judged": {
-    "side": "away",
-    "book": "duel",
-    "odds": 2.28,
-    "ev": 0.08145549205888503,
-    "proof": "observed",
-    "captured_at": "2026-11-26T16:01:28Z"
-   },
-   "bet": null,
-   "state": ""
-  },
   {
    "fixture_id": "MEX-apertura-2026-quarterfinals-2026-11-28-club-america-monterrey",
    "kickoff_utc": "2026-11-29T03:10:00Z",
