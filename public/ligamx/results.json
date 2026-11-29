@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "league": "ligamx",
- "generated_at": "2026-11-29T03:01:25Z",
+ "generated_at": "2026-11-29T06:22:50Z",
  "results": [
   {
    "fixture_id": "MEX-apertura-2026-1-2026-07-16-tijuana-tigres-uanl",
@@ -1884,6 +1884,30 @@
    "away_team": "Cruz Azul",
    "home_goals": 0,
    "away_goals": 4,
+   "result": "A",
+   "status": "played"
+  },
+  {
+   "fixture_id": "MEX-apertura-2026-quarterfinals-2026-11-28-atlas-toluca",
+   "match_date": "2026-11-28",
+   "season": "Apertura 2026",
+   "round": "Quarterfinals",
+   "home_team": "Atlas",
+   "away_team": "Toluca",
+   "home_goals": 2,
+   "away_goals": 2,
+   "result": "D",
+   "status": "played"
+  },
+  {
+   "fixture_id": "MEX-apertura-2026-quarterfinals-2026-11-28-club-america-monterrey",
+   "match_date": "2026-11-28",
+   "season": "Apertura 2026",
+   "round": "Quarterfinals",
+   "home_team": "Club America",
+   "away_team": "Monterrey",
+   "home_goals": 0,
+   "away_goals": 2,
    "result": "A",
    "status": "played"
   }
