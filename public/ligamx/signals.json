@@ -1,8 +1,148 @@
 {
  "schema": 1,
  "league": "ligamx",
- "generated_at": "2026-11-30T14:01:22Z",
+ "generated_at": "2026-11-30T16:31:36Z",
  "signals": [
+  {
+   "fixture_id": "MEX-apertura-2026-semifinals-2026-12-01-monterrey-guadalajara",
+   "kickoff_utc": "2026-12-02T00:00:00Z",
+   "round": "Semifinals",
+   "home_team": "Monterrey",
+   "away_team": "Guadalajara",
+   "model": {
+    "home": 0.36579051764218373,
+    "draw": 0.257360693792438,
+    "away": 0.3768487885653783,
+    "method": "raw",
+    "anchor_proof": null
+   },
+   "quotes": [
+    {
+     "book": "duel",
+     "side": "home",
+     "odds": 2.38,
+     "ev": -0.12941856801160279,
+     "captured_at": "2026-11-30T16:31:27Z",
+     "last_update": "2026-11-30T15:56:18.853Z",
+     "proof": "window"
+    },
+    {
+     "book": "duel",
+     "side": "draw",
+     "odds": 3.35,
+     "ev": -0.1378416757953328,
+     "captured_at": "2026-11-30T16:31:27Z",
+     "last_update": "2026-11-30T15:56:18.853Z",
+     "proof": "window"
+    },
+    {
+     "book": "duel",
+     "side": "away",
+     "odds": 2.96,
+     "ev": 0.11547241415351972,
+     "captured_at": "2026-11-30T16:31:27Z",
+     "last_update": "2026-11-30T15:56:18.853Z",
+     "proof": "window"
+    }
+   ],
+   "best": {
+    "home": {
+     "book": "duel",
+     "odds": 2.38,
+     "ev": -0.12941856801160279
+    },
+    "draw": {
+     "book": "duel",
+     "odds": 3.35,
+     "ev": -0.1378416757953328
+    },
+    "away": {
+     "book": "duel",
+     "odds": 2.96,
+     "ev": 0.11547241415351972
+    }
+   },
+   "judged": {
+    "side": "away",
+    "book": "duel",
+    "odds": 2.96,
+    "ev": 0.11547241415351972,
+    "proof": "window",
+    "captured_at": "2026-11-30T16:31:27Z"
+   },
+   "bet": null,
+   "state": "unanchored"
+  },
+  {
+   "fixture_id": "MEX-apertura-2026-semifinals-2026-12-01-toluca-cruz-azul",
+   "kickoff_utc": "2026-12-02T00:00:00Z",
+   "round": "Semifinals",
+   "home_team": "Toluca",
+   "away_team": "Cruz Azul",
+   "model": {
+    "home": 0.4776877138272872,
+    "draw": 0.24396792740531706,
+    "away": 0.27834435876739577,
+    "method": "market_anchor",
+    "anchor_proof": "observed"
+   },
+   "quotes": [
+    {
+     "book": "duel",
+     "side": "home",
+     "odds": 2.02,
+     "ev": -0.035070818068879905,
+     "captured_at": "2026-11-30T16:31:27Z",
+     "last_update": "2026-11-30T15:43:17.296Z",
+     "proof": "window"
+    },
+    {
+     "book": "duel",
+     "side": "draw",
+     "odds": 3.8,
+     "ev": -0.07292187585979526,
+     "captured_at": "2026-11-30T16:31:27Z",
+     "last_update": "2026-11-30T15:43:17.296Z",
+     "proof": "window"
+    },
+    {
+     "book": "duel",
+     "side": "away",
+     "odds": 3.4,
+     "ev": -0.053629180190854386,
+     "captured_at": "2026-11-30T16:31:27Z",
+     "last_update": "2026-11-30T15:43:17.296Z",
+     "proof": "window"
+    }
+   ],
+   "best": {
+    "home": {
+     "book": "duel",
+     "odds": 2.02,
+     "ev": -0.035070818068879905
+    },
+    "draw": {
+     "book": "duel",
+     "odds": 3.8,
+     "ev": -0.07292187585979526
+    },
+    "away": {
+     "book": "duel",
+     "odds": 3.4,
+     "ev": -0.053629180190854386
+    }
+   },
+   "judged": {
+    "side": "home",
+    "book": "duel",
+    "odds": 2.02,
+    "ev": -0.035070818068879905,
+    "proof": "window",
+    "captured_at": "2026-11-30T16:31:27Z"
+   },
+   "bet": null,
+   "state": ""
+  },
   {
    "fixture_id": "MEX-apertura-2026-semifinals-2026-12-02-monterrey-guadalajara",
    "kickoff_utc": "2026-12-02T21:00:00Z",
