@@ -25,6 +25,7 @@ from betmodel.fixtures.sync import KICKOFF_COLUMN
 from betmodel.publish import contract
 from betmodel.signals.engine import Signal, make_fixture_id
 from betmodel.fixtures.upcoming import load_upcoming
+from betmodel.odds import capture_status
 
 log = logging.getLogger(__name__)
 
@@ -226,6 +227,12 @@ def meta_payload(league: str, config: LeagueConfig, generated_at: datetime) -> d
             ),
             "xg_coverage": int(pd.to_numeric(matches["HxG"], errors="coerce").notna().sum()),
         },
+        # Where each upcoming fixture stands with each polled book: opened, still
+        # unpriced and when last asked, or not yet inside its window. For the
+        # board's Fetch button, which is worth pressing only while a book still
+        # owes an open. Display only: nothing that decides a signal reads it.
+        "capture": {"fixtures": capture_status.capture_status(
+            league, config, now=generated_at)},
     }
 
 

@@ -195,6 +195,16 @@ def pending_fixtures(
     return sorted(pending, key=lambda p: p.fixture.kickoff)
 
 
+#: Who asked for a capture. A scheduled tick, or the board's Fetch button.
+TRIGGER_SCHEDULE = "schedule"
+TRIGGER_MANUAL = "manual"
+TRIGGERS = (TRIGGER_SCHEDULE, TRIGGER_MANUAL)
+
+#: Appended to ``capture_reason`` for a price a manual fetch took. A suffix, so
+#: the reason still starts the way every open's reason always has.
+MANUAL_REASON_SUFFIX = " (manual fetch)"
+
+
 #: The timer's dispatch grid. Must match the Worker's cron in
 #: ``tools/capture-timer/wrangler.toml``: the pacing below snaps the clock back to
 #: this grid to recover which tick it is running for, and a mismatch would snap to
@@ -725,6 +735,7 @@ def capture_opens(
     *,
     providers: tuple[str, ...] = ("oddsapiio", "theoddsapi"),
     ignore_schedule: bool = False,
+    trigger: str = "schedule",
     now: datetime | None = None,
     dry_run: bool = False,
     history_path: str | None = None,
@@ -737,7 +748,14 @@ def capture_opens(
     cadences: the bet books are cheap enough to poll every few minutes while the
     anchor is metered by the month. The schedule itself lives in the workflow,
     not here.
+
+    ``trigger`` says who asked. A manual fetch (the board's Fetch button) is the
+    same capture in every respect -- same pending set, same quota floor, same
+    unpriced sightings, same proof -- and differs only in the ``capture_reason``
+    it leaves, so a price it took can be told apart afterwards.
     """
+    if trigger not in TRIGGERS:
+        raise ValueError(f"unknown capture trigger {trigger!r}; one of {TRIGGERS}")
     now = now or datetime.now(timezone.utc)
     lp = paths.for_league(league)
     history_path = history_path or lp.capture_history_csv
@@ -825,7 +843,10 @@ def capture_opens(
                     pd.DataFrame(all_rows),
                     path=history_path,
                     snapshot_type="open",
-                    capture_reason=f"first-seen open price @ {stamp(now)}",
+                    capture_reason=(
+                        f"first-seen open price @ {stamp(now)}"
+                        + (MANUAL_REASON_SUFFIX if trigger == TRIGGER_MANUAL else "")
+                    ),
                 )
                 stats["appended"] = appended
     return stats

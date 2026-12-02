@@ -42,6 +42,10 @@ them is the most expensive mistake available in this repo.
 **Nothing between open and close is captured.** It is neither bet into nor
 calibrated against.
 
+The board's **Fetch** button runs the opening-price capture for one league now
+instead of at its interval (D45). It is the same capture, under the same proof,
+and it only helps while a book still owes an open.
+
 ## The principles
 
 **A signal must be calibrated with Pinnacle's TRUE opening price, or it is not

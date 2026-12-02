@@ -85,12 +85,16 @@ def _model(league: str, args) -> int:
 
 
 def _capture_opens(league: str, args) -> int:
-    from betmodel.odds.capture_open import capture_opens
+    from betmodel.odds.capture_open import TRIGGER_MANUAL, TRIGGER_SCHEDULE, capture_opens
 
+    # The board's Fetch button names one league. Only that league skips its
+    # pacing; every other league in the same tick keeps its own schedule.
+    forced = args.ignore_schedule_for == league
     stats = capture_opens(
         league, load_league(league), dry_run=args.dry_run,
         providers=tuple(args.providers) if args.providers else ("oddsapiio", "theoddsapi"),
-        ignore_schedule=args.ignore_schedule,
+        ignore_schedule=args.ignore_schedule or forced,
+        trigger=TRIGGER_MANUAL if forced else TRIGGER_SCHEDULE,
     )
     log.info("%s: opens %s", league, stats)
     return 0
@@ -227,6 +231,10 @@ def build_parser() -> argparse.ArgumentParser:
                         help="poll every book now, whatever its poll interval; "
                              "for a manual run, which is reached for when "
                              "something is already wrong")
+    parser.add_argument("--ignore-schedule-for", metavar="LEAGUE", default=None,
+                        help="as --ignore-schedule, for this one league only, and "
+                             "mark what it captures as a manual fetch; how the "
+                             "board's Fetch button reaches capture-opens")
     parser.add_argument("-v", "--verbose", action="store_true")
     return parser
 
@@ -260,6 +268,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.stage not in STAGES:
         print(f"unknown stage {args.stage!r}; one of: " + ", ".join(sorted(STAGES)),
               file=sys.stderr)
+        return 2
+
+    if args.ignore_schedule_for and args.ignore_schedule_for not in available_leagues():
+        print(f"unknown league {args.ignore_schedule_for!r} for --ignore-schedule-for; "
+              f"have: {', '.join(available_leagues())}", file=sys.stderr)
         return 2
 
     leagues = list(available_leagues()) if args.league == ALL else [args.league]
