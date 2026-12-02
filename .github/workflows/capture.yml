@@ -7,6 +7,14 @@
 # mechanism.
 name: capture
 
+# A board Fetch carries a request id, and its run is titled with it so the board
+# can find its own run among the timer's ticks. Every other run keeps the title
+# it always had: the event type for a dispatch, the workflow name otherwise.
+run-name: >-
+  ${{ github.event.client_payload.request
+      && format('fetch {0} {1}', github.event.client_payload.force, github.event.client_payload.request)
+      || github.event.action || github.workflow }}
+
 on:
   repository_dispatch:
     # `tick` is the Worker's one dispatch per five minutes, every league at once.
@@ -73,6 +81,7 @@ jobs:
           DISPATCH_LEAGUE: ${{ github.event.client_payload.league }}
           DISPATCH_TYPE: ${{ github.event.action }}
           DISPATCH_ONLY: ${{ github.event.client_payload.only }}
+          DISPATCH_FORCE: ${{ github.event.client_payload.force }}
           INPUT_LEAGUE: ${{ inputs.league }}
           INPUT_ONLY: ${{ inputs.only }}
         run: |
@@ -84,9 +93,25 @@ jobs:
             close-tick) only=closes ;;
             *)          only="${INPUT_ONLY:-both}" ;;
           esac
+          # The board's Fetch button. It sends a whole tick -- every league,
+          # closes included -- and names the one league whose pacing to skip.
+          # A whole tick because GitHub keeps one pending run per concurrency
+          # group and a new dispatch replaces the one waiting: a fetch that
+          # carried only its own league could displace a tick that was about to
+          # take a closing line, and a close missed cannot be bought back.
+          # Validated here because it reaches a command line below.
+          force=""
+          if [ -n "${DISPATCH_FORCE:-}" ]; then
+            if [[ "$DISPATCH_FORCE" =~ ^[a-z0-9_]+$ ]]; then
+              force="$DISPATCH_FORCE"
+            else
+              echo "::warning::ignoring a malformed force league"
+            fi
+          fi
           echo "league=$league" >> "$GITHUB_OUTPUT"
           echo "only=$only" >> "$GITHUB_OUTPUT"
-          echo "Capturing $only for $league"
+          echo "force=$force" >> "$GITHUB_OUTPUT"
+          echo "Capturing $only for $league${force:+, fetching $force now}"
 
       # Closes first. A close has a hard deadline at kickoff and no backfill at
       # any price; an open that waits a few seconds behind it loses nothing.
@@ -180,11 +205,13 @@ jobs:
           # league exhausting its quota can no longer starve the other.
           THE_ODDS_API_KEY_CSL: ${{ secrets.THE_ODDS_API_KEY_CSL }}
           THE_ODDS_API_KEY_LIGAMX: ${{ secrets.THE_ODDS_API_KEY_LIGAMX }}
+          FORCE: ${{ steps.plan.outputs.force }}
         # Not `|| true`. Swallowing the exit code costs the only failure signal
         # there is, and it once reported this job green for a run that crashed on
         # a missing import.
         run: betmodel ${{ steps.plan.outputs.league }} capture-opens
              ${{ github.event_name == 'workflow_dispatch' && '--ignore-schedule' || '' }}
+             ${FORCE:+--ignore-schedule-for "$FORCE"}
              ${{ inputs.dry_run && '--dry-run' || '' }}
 
       - name: Commit opening lines
@@ -224,12 +251,19 @@ jobs:
       # rewrite the published tree several times an hour with an identical
       # payload and a fresh timestamp -- which gating on `appended` did, because a
       # refreshed unpriced sighting counts as appended and changes no signal.
+      #
+      # And on a board Fetch, whatever it found. The person who pressed it is
+      # waiting to read "checked just now, still unpriced", which lives in
+      # meta.json, and an unpriced sighting alone would never republish it.
+      # Bounded by the board's cooldown, so it cannot become the idle-tick churn
+      # described above.
       - name: Republish signals
         if: >-
           always()
           && (steps.opens.outputs.priced == 'true'
               || steps.anchor.outputs.priced == 'true'
-              || steps.closes.outputs.priced == 'true')
+              || steps.closes.outputs.priced == 'true'
+              || steps.plan.outputs.force != '')
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -243,7 +277,8 @@ jobs:
           always()
           && (steps.opens.outputs.priced == 'true'
               || steps.anchor.outputs.priced == 'true'
-              || steps.closes.outputs.priced == 'true')
+              || steps.closes.outputs.priced == 'true'
+              || steps.plan.outputs.force != '')
         uses: ./.github/actions/commit-data
         with:
           message: "chore(publish): republish after a capture"

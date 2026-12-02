@@ -2004,3 +2004,45 @@ collision, collision over an unpushed closing-line commit, and no collision.
 still seen priced on arrival. For the liguilla that gap is SofaScore's
 bracket-update delay, which we do not control. The CSL is not opted in: its
 schedule is on TheSportsDB and it has no knockout stage.
+
+## D45 — The board can ask for a capture now, and it is the same capture.
+
+The opening times moved around too much for a fixed poll to be the only way to
+look. Pinnacle is asked hourly in the CSL and two-hourly in Liga MX, so an opener
+that appears just after a poll waits up to that long to be taken, and the board
+had no way to say "look now". It also could not show the fixtures the question
+is about: `signals.json` lists a fixture only once something has priced it.
+
+**What a Fetch is.** A `tick` dispatch from the board, carrying
+`force: <league>` and a request id. The workflow runs the whole tick as usual and
+passes `--ignore-schedule-for <league>` to `capture-opens`, so that one league
+asks every polled book now instead of waiting for its interval. Then it
+republishes, whatever it found.
+
+**What it is not.** It is not a different capture and cannot be a better one.
+The pending set, the quota floor, the unpriced sightings and the opener proof are
+untouched, so a Fetch can only shorten the gap between a book opening and our
+taking its price. It cannot help a fixture whose opener is already on file: the
+engine reads openers only, the anchor and the bet price alike, and a current
+price is never fetched for those. Nothing is refitted either; the fit depends on
+results and xG, which a price does not change.
+
+Three details carry the weight:
+
+- **The dispatch is a whole tick.** GitHub keeps one pending run per
+  concurrency group and a new dispatch replaces the one waiting. A Fetch that
+  carried only its own league's opens could displace a tick that was about to
+  take a closing line, so it sends `league: all, only: both` and does that tick's
+  job too.
+- **The reason says manual, the class says polled.** A price a Fetch takes is
+  recorded as `first-seen open price @ … (manual fetch)`. The provenance
+  classifier matches substrings and `manual-backfill` / `manually add` mean MANUAL,
+  which is not a provable open; a test holds the suffix clear of both.
+- **`meta.json` now carries `capture.fixtures`**: per upcoming fixture, per polled
+  book, `open` / `unpriced` / `waiting` / `outside_window` with the relevant
+  time. Display only. It is what lets the board list an unpriced fixture and say
+  when it was last asked.
+
+Spend is one Odds API request per press per league with something pending, plus
+the odds-api.io batches. The board rate-limits the button; the quota floor still
+refuses below it.
