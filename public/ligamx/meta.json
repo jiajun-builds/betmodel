@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "league": "ligamx",
- "generated_at": "2026-12-03T01:46:19Z",
+ "generated_at": "2026-12-03T01:51:29Z",
  "competition": {
   "code": "MEX",
   "name": "Liga MX",
@@ -85,7 +85,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-03T01:41:17Z",
+      "last_checked_at": "2026-12-03T01:51:26Z",
       "window_opens_at": null
      },
      {
@@ -110,7 +110,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-03T01:41:17Z",
+      "last_checked_at": "2026-12-03T01:51:26Z",
       "window_opens_at": null
      },
      {
