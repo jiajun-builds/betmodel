@@ -2135,3 +2135,46 @@ provider would not see an opener the soft provider found a moment earlier. The
 capture passes the unwritten opens forward (`opened_in`), which relies on
 `oddsapiio` running before `theoddsapi` -- the default order, and the one the
 workflow uses.
+
+## D48 — PinnAPI watches Pinnacle in the shadow before it is trusted with the anchor.
+
+**The Odds API is late with Pinnacle, and the lateness forges proofs.** Pinnacle
+opened Guadalajara v Monterrey (semifinal, second leg) at 09:31 UTC on
+2026-12-04, at the same moment Duel did; this was checked by hand. The Odds API
+still listed it unpriced at 12:01, and the opener was taken at 14:01. That 12:01
+sighting is what certified the 14:01 price `observed`, so a price four and a half
+hours after the open passed the strictest gate in the tool as the opener. The
+fixture was `paused` and published nothing, so nothing was lost this time. But
+the gate can only be as honest as the provider's sense of "not priced yet", and
+here that was wrong by hours.
+
+**PinnAPI** (pinnapi.com) relays Pinnacle's own prematch feed. One request
+returns every prematch soccer event, about 2,600 and 5 MB, so one request a
+tick covers both leagues. The free key allows 100 a day, with no expiry. It was
+probed once on 2026-12-04: Liga MX is league 2242, its prices matched The Odds
+API's Pinnacle opener to the cent (it keeps four decimals where The Odds API
+keeps two), and it marks a feed that has stopped moving as `stale`.
+
+**The shadow.** `capture-shadow` asks PinnAPI about every fixture the anchor is
+watching (the same `in_window`, D47), every 20 minutes and whenever the tick had
+a reason to ask the books off their interval. It records per fixture when PinnAPI
+showed it unpriced and when it first showed a price, at what, in
+`data/<league>/pinnacle_shadow.csv`. It writes nothing else, nothing that decides
+reads that file, and the workflow step may fail without failing the tick.
+
+An absence is only recorded when the listing could have shown the fixture: not
+while the feed is `stale`, not when the league has no events in the listing,
+not when an unmapped team name could be the fixture, and not when the pairing is
+listed on another day. These are the rules the real capture follows, because a
+false "unpriced" is exactly the failure being measured.
+
+**What decides the switch.** The two legs of the Apertura 2026 final. For each
+anchor, compare PinnAPI's first price with The Odds API's capture time and
+price, and its last unpriced sighting with The Odds API's. If PinnAPI is never
+later and its prices are Pinnacle's, the anchor moves to it for openers at a
+20-30 minute cadence. Closing lines stay on The Odds API: a daily allowance spent
+by noon would lose the evening's closes, and those cannot be bought back.
+
+**Spend.** 72 requests a day on the 20-minute grid, plus the off-interval asks,
+inside 100. A refusal (`RateLimited`, with its window) is logged and records
+nothing.

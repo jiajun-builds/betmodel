@@ -115,6 +115,12 @@ behind it. Each now says what it is. **Keep it that way: a path that spends a
 request and records nothing must log why, and nothing may outlive its
 five-minute tick.**
 
+**The Odds API is hours late with Pinnacle, and a late "unpriced" forges the
+proof.** On 2026-12-04 Pinnacle opened a semifinal at 09:31; The Odds API still
+listed it unpriced at 12:01, and the 14:01 capture passed as `observed`. PinnAPI
+is being watched beside it in the shadow (`capture-shadow`,
+`pinnacle_shadow.csv`, D48) to measure that lag before the anchor moves.
+
 **The two providers have opposite economics.** odds-api.io bills 500 per *day* per
 league; each Odds API account bills 500 per *month*. Polling them at one rate
 either starves the cheap one or drains the expensive one. See D25 in

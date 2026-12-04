@@ -253,6 +253,34 @@ jobs:
           message: "chore(odds): capture an anchor for a stranded edge"
           paths: data
 
+      # Pinnacle as PinnAPI shows it, beside The Odds API, so the two can be
+      # compared before PinnAPI is trusted with the anchor (D48). Writes only
+      # pinnacle_shadow.csv, which nothing that decides reads, and so it may fail
+      # without failing the tick. Asked off its interval whenever the books were:
+      # a Fetch, a discovery, or a price that just landed.
+      - name: Pinnacle shadow (PinnAPI)
+        if: always() && steps.plan.outputs.only != 'closes'
+        continue-on-error: true
+        env:
+          PINNAPI_KEY: ${{ secrets.PINNAPI_KEY }}
+          FORCE: ${{ steps.plan.outputs.force }}
+          DISCOVERED: ${{ steps.discover.outputs.discovered }}
+        run: betmodel ${{ steps.plan.outputs.league }} capture-shadow
+             ${{ (github.event_name == 'workflow_dispatch' || steps.opens.outputs.priced == 'true') && '--ignore-schedule' || '' }}
+             ${FORCE:+--ignore-schedule-for "$FORCE"}
+             ${DISCOVERED:+--new-fixtures-in "$DISCOVERED"}
+             ${{ inputs.dry_run && '--dry-run' || '' }}
+
+      - name: Commit the Pinnacle shadow
+        if: always() && steps.plan.outputs.only != 'closes'
+        uses: ./.github/actions/commit-data
+        with:
+          message: "chore(odds): pinnacle shadow"
+          paths: data/*/pinnacle_shadow.csv
+          # Rewritten in place, not appended, and worth less than anything it
+          # could collide with: the next tick writes the same rows again.
+          yield_on_conflict: "true"
+
       # Only when a price actually landed. Republishing on an idle tick would
       # rewrite the published tree several times an hour with an identical
       # payload and a fresh timestamp -- which gating on `appended` did, because a

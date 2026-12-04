@@ -111,6 +111,12 @@ odds:
   quota_floor: 10
 
   providers:
+    pinnapi:
+      # The shadow anchor source (D48). The league id is not confirmed -- the
+      # league was out of season when PinnAPI was probed -- so it is matched by
+      # name, which is how PinnAPI's own documentation spells it.
+      league_name: China - Super League
+      poll_interval_minutes: 20
     theoddsapi:
       base_url: https://api.the-odds-api.com/v4
       sport_key: soccer_china_superleague
