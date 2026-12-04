@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "league": "ligamx",
- "generated_at": "2026-12-04T09:57:57Z",
+ "generated_at": "2026-12-04T14:01:23Z",
  "signals": [
   {
    "fixture_id": "MEX-apertura-2026-semifinals-2026-12-05-cruz-azul-toluca",
@@ -80,18 +80,18 @@
    "home_team": "Guadalajara",
    "away_team": "Monterrey",
    "model": {
-    "home": 0.5179027797898077,
-    "draw": 0.24737992971652997,
-    "away": 0.2347172904936621,
-    "method": "raw",
-    "anchor_proof": null
+    "home": 0.506226936124742,
+    "draw": 0.2585459494664041,
+    "away": 0.23522711440885394,
+    "method": "market_anchor",
+    "anchor_proof": "observed"
    },
    "quotes": [
     {
      "book": "duel",
      "side": "home",
      "odds": 2.44,
-     "ev": 0.26368278268713086,
+     "ev": 0.23519372414437045,
      "captured_at": "2026-12-04T09:31:17Z",
      "last_update": "2026-12-04T09:25:20.293Z",
      "proof": "observed"
@@ -100,7 +100,7 @@
      "book": "duel",
      "side": "draw",
      "odds": 3.25,
-     "ev": -0.1960152284212776,
+     "ev": -0.15972566423418677,
      "captured_at": "2026-12-04T09:31:17Z",
      "last_update": "2026-12-04T09:25:20.293Z",
      "proof": "observed"
@@ -109,7 +109,7 @@
      "book": "duel",
      "side": "away",
      "odds": 2.98,
-     "ev": -0.3005424743288869,
+     "ev": -0.29902319906161523,
      "captured_at": "2026-12-04T09:31:17Z",
      "last_update": "2026-12-04T09:25:20.293Z",
      "proof": "observed"
@@ -119,29 +119,29 @@
     "home": {
      "book": "duel",
      "odds": 2.44,
-     "ev": 0.26368278268713086
+     "ev": 0.23519372414437045
     },
     "draw": {
      "book": "duel",
      "odds": 3.25,
-     "ev": -0.1960152284212776
+     "ev": -0.15972566423418677
     },
     "away": {
      "book": "duel",
      "odds": 2.98,
-     "ev": -0.3005424743288869
+     "ev": -0.29902319906161523
     }
    },
    "judged": {
     "side": "home",
     "book": "duel",
     "odds": 2.44,
-    "ev": 0.26368278268713086,
+    "ev": 0.23519372414437045,
     "proof": "observed",
     "captured_at": "2026-12-04T09:31:17Z"
    },
    "bet": null,
-   "state": "unanchored"
+   "state": "paused"
   }
  ]
 }
