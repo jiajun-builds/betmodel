@@ -170,6 +170,7 @@ jobs:
       # SofaScore outage must not redden every capture tick. The failure is
       # still in the log, and the refresh reports it loudly if it persists.
       - name: Discover new fixtures
+        id: discover
         if: always() && steps.plan.outputs.only != 'closes'
         continue-on-error: true
         env:
@@ -206,12 +207,17 @@ jobs:
           THE_ODDS_API_KEY_CSL: ${{ secrets.THE_ODDS_API_KEY_CSL }}
           THE_ODDS_API_KEY_LIGAMX: ${{ secrets.THE_ODDS_API_KEY_LIGAMX }}
           FORCE: ${{ steps.plan.outputs.force }}
+          # Leagues discovery just added fixtures to: their books are asked now,
+          # not at their next interval, so a pairing priced within the hour is
+          # still seen unpriced first (D46). Written by the CLI from league ids.
+          DISCOVERED: ${{ steps.discover.outputs.discovered }}
         # Not `|| true`. Swallowing the exit code costs the only failure signal
         # there is, and it once reported this job green for a run that crashed on
         # a missing import.
         run: betmodel ${{ steps.plan.outputs.league }} capture-opens
              ${{ github.event_name == 'workflow_dispatch' && '--ignore-schedule' || '' }}
              ${FORCE:+--ignore-schedule-for "$FORCE"}
+             ${DISCOVERED:+--new-fixtures-in "$DISCOVERED"}
              ${{ inputs.dry_run && '--dry-run' || '' }}
 
       - name: Commit opening lines

@@ -2047,6 +2047,42 @@ Spend is one Odds API request per press per league with something pending, plus
 the odds-api.io batches. The board rate-limits the button; the quota floor still
 refuses below it.
 
+## D46 — A fixture discovery adds is asked about at once, by every book.
+
+Liga MX's Apertura 2026 semifinal Monterrey v Guadalajara reached the schedule
+through discovery at 11:31 on 2026-11-30. Pinnacle is polled two-hourly, so it
+was first asked at 12:01, and by then it was already quoting the fixture. No
+unpriced sighting was ever recorded, the opener's proof was `window`, the anchor
+gate refused it, and the fixture published `raw`, as `unanchored`. That was the
+gate working: nothing shows that price was the first one posted.
+
+What cannot be told from the record is whether Pinnacle opened before 11:31 or
+inside the half hour after it. Before 11:31 is D43's known limit: a book that
+prices a round before SofaScore lists it is seen priced on arrival. The half
+hour is ours, and this closes it.
+
+**How.** `discover` names to the workflow the leagues it just added fixtures to
+(`discovered=` on the step output, one line for the whole run). The opening-lines
+step of the same tick passes `--new-fixtures-in <leagues>`, and those leagues ask
+every polled book now instead of at its interval. It is a scheduled capture in
+every other respect: the reason it records is the ordinary one, and the pending
+set, quota floor and proof are untouched.
+
+**Why keyed on discovery, not on "no sighting yet".** A pending fixture can lack
+a sighting for reasons that persist: a book quoting it on another day than the
+schedule says, or under a name the mapping does not know. Neither records a
+sighting, on purpose, so "poll whatever has never been seen" would spend an Odds
+API request every five minutes until the schedule or the mapping was fixed.
+Discovery adds a fixture exactly once, so it spends at most one extra request per
+newly listed fixture, which in the liguilla is a few a round.
+
+A fixture whose kickoff moves is covered when discovery is what adds the new
+row, as it did for this one at 16:31 the same day.
+
+**What it does not fix.** The daily refresh can also add fixtures, and those wait
+for the next interval as before. Nor does it do anything about a book that
+prices a pairing before SofaScore lists it.
+
 ## D47 — The anchor starts watching a fixture when a bet book opens it.
 
 Every anchor the proof gate refused between the cutover and 2026-12-03 was on a

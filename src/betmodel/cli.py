@@ -50,6 +50,10 @@ def _discover(league: str, args) -> int:
     stats = discover(league, load_league(league), dry_run=args.dry_run,
                      ignore_schedule=args.ignore_schedule)
     log.info("%s: discover %s", league, stats)
+    # Named to the workflow so the opening-lines step of this same tick asks every
+    # book about the new fixtures at once (D46). A dry run wrote nothing.
+    if stats.get("added") and not args.dry_run:
+        getattr(args, "discovered", []).append(league)
     return 0
 
 
@@ -89,11 +93,18 @@ def _capture_opens(league: str, args) -> int:
 
     # The board's Fetch button names one league. Only that league skips its
     # pacing; every other league in the same tick keeps its own schedule.
-    forced = args.ignore_schedule_for == league
+    forced = getattr(args, "ignore_schedule_for", None) == league
+    # A fixture discovery just added to this league's schedule. The books are asked
+    # now rather than at their next interval, because the only proof an opener can
+    # have is a sighting of the fixture unpriced, and a knockout pairing is often
+    # priced within the hour (D46). Still a scheduled capture, not a manual one.
+    newly_listed = league in (getattr(args, "new_fixtures_in", None) or ())
+    if newly_listed and not forced:
+        log.info("%s: new fixtures on the schedule; asking every book now", league)
     stats = capture_opens(
         league, load_league(league), dry_run=args.dry_run,
         providers=tuple(args.providers) if args.providers else ("oddsapiio", "theoddsapi"),
-        ignore_schedule=args.ignore_schedule or forced,
+        ignore_schedule=args.ignore_schedule or forced or newly_listed,
         trigger=TRIGGER_MANUAL if forced else TRIGGER_SCHEDULE,
     )
     log.info("%s: opens %s", league, stats)
@@ -235,6 +246,9 @@ def build_parser() -> argparse.ArgumentParser:
                         help="as --ignore-schedule, for this one league only, and "
                              "mark what it captures as a manual fetch; how the "
                              "board's Fetch button reaches capture-opens")
+    parser.add_argument("--new-fixtures-in", metavar="LEAGUES", default="",
+                        help="comma-separated leagues whose schedule just gained a "
+                             "fixture; capture-opens asks every book in them now")
     parser.add_argument("-v", "--verbose", action="store_true")
     return parser
 
@@ -270,6 +284,14 @@ def main(argv: list[str] | None = None) -> int:
               file=sys.stderr)
         return 2
 
+    args.discovered = []
+    args.new_fixtures_in = [s.strip() for s in args.new_fixtures_in.split(",") if s.strip()]
+    unknown = [s for s in args.new_fixtures_in if s not in available_leagues()]
+    if unknown:
+        print(f"unknown league(s) {unknown} for --new-fixtures-in; "
+              f"have: {', '.join(available_leagues())}", file=sys.stderr)
+        return 2
+
     if args.ignore_schedule_for and args.ignore_schedule_for not in available_leagues():
         print(f"unknown league {args.ignore_schedule_for!r} for --ignore-schedule-for; "
               f"have: {', '.join(available_leagues())}", file=sys.stderr)
@@ -295,7 +317,24 @@ def main(argv: list[str] | None = None) -> int:
                 _report_failed(failed)
                 raise
     _report_failed(failed)
+    _report_discovered(args.discovered)
     return 1 if failed else 0
+
+
+def _report_discovered(leagues: list[str]) -> None:
+    """Name the leagues discovery just added fixtures to, for the opens step.
+
+    One line for the whole run, because under ``all`` a line per league would
+    leave only the last one: a step output keeps the final value of a name.
+    """
+    path = os.environ.get("GITHUB_OUTPUT")
+    if not path or not leagues:
+        return
+    try:
+        with open(path, "a", encoding="utf-8") as out:
+            out.write(f"discovered={','.join(leagues)}\n")
+    except OSError as exc:
+        log.warning("could not record the discovered leagues: %s", exc)
 
 
 def _report_failed(failed: list[str]) -> None:
