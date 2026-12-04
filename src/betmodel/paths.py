@@ -158,6 +158,16 @@ class LeaguePaths:
         return os.path.join(self.root, "capture_watch.csv")
 
     @property
+    def pinnacle_shadow_csv(self) -> str:
+        """What PinnAPI showed of Pinnacle, kept apart from the real capture (D48).
+
+        One row per fixture: when it was seen unpriced and when first priced, at
+        what. Never read by reduce, the engine or the proof; it exists to be
+        compared with the capture history before PinnAPI is trusted with it.
+        """
+        return os.path.join(self.root, "pinnacle_shadow.csv")
+
+    @property
     def close_report_csv(self) -> str:
         """Which kicked-off fixtures have already been reported on, and how.
 

@@ -124,6 +124,17 @@ odds:
       markets: [ML, Spread]
       batch_size: 10
       window_days: 30
+    pinnapi:
+      # The shadow anchor source (D48): read beside The Odds API and compared
+      # with it, never used for a price or a proof. Probed 2026-12-04: league
+      # id 2242, "Mexico - Liga MX"; its price for Guadalajara v Monterrey
+      # matched The Odds API's Pinnacle opener to the cent. That opener was
+      # posted at 09:31 and The Odds API showed it only at 14:01.
+      league_id: 2242
+      league_name: Mexico - Liga MX
+      # One request a tick covers every league; 72 a day of a 100-a-day key,
+      # leaving the rest for the off-interval asks.
+      poll_interval_minutes: 20
     polymarket:
       gamma_base: https://gamma-api.polymarket.com
       clob_base: https://clob.polymarket.com

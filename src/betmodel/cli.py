@@ -111,6 +111,19 @@ def _capture_opens(league: str, args) -> int:
     return 0
 
 
+def _capture_shadow(league: str, args) -> int:
+    """Watch Pinnacle through PinnAPI beside the real capture; writes only its own file (D48)."""
+    from betmodel.odds import pinnacle_shadow
+
+    # Asked off its interval whenever the tick had a reason to ask the books:
+    # a manual run, a board Fetch, a discovery, or a price that just landed.
+    force = (args.ignore_schedule
+             or getattr(args, "ignore_schedule_for", None) == league
+             or league in (getattr(args, "new_fixtures_in", None) or ()))
+    pinnacle_shadow.watch(league, load_league(league), force=force, dry_run=args.dry_run)
+    return 0
+
+
 def _capture_anchor(league: str, args) -> int:
     """Fetch the anchor for any edge that cleared the bar without one.
 
@@ -203,6 +216,7 @@ STAGES = {
     "model": _model,
     "capture-opens": _capture_opens,
     "capture-anchor": _capture_anchor,
+    "capture-shadow": _capture_shadow,
     "capture-closes": _capture_closes,
     "reduce": _reduce,
     "signals": _signals,
