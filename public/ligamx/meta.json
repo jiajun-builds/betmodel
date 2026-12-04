@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "league": "ligamx",
- "generated_at": "2026-12-04T02:51:17Z",
+ "generated_at": "2026-12-04T06:22:31Z",
  "competition": {
   "code": "MEX",
   "name": "Liga MX",
@@ -12,42 +12,17 @@
  "model": {
   "name": "Weighted Poisson on xG and goals with Dixon-Coles Time Decay",
   "version": "v1.2",
-  "updated_at": "2026-12-03T00:22:41-06:00"
+  "updated_at": "2026-12-04T00:22:30-06:00"
  },
  "data": {
-  "fixtures_updated_at": "2026-12-03T06:20:15+00:00",
-  "matches_played": 1179,
-  "last_completed_match": "2026-12-02",
-  "next_fixture": "2026-12-04T03:00:00Z",
-  "xg_coverage": 1179
+  "fixtures_updated_at": "2026-12-04T06:20:15+00:00",
+  "matches_played": 1180,
+  "last_completed_match": "2026-12-03",
+  "next_fixture": "2026-12-06T03:00:00Z",
+  "xg_coverage": 1180
  },
  "capture": {
   "fixtures": [
-   {
-    "fixture_id": "MEX-apertura-2026-semifinals-2026-12-03-monterrey-guadalajara",
-    "kickoff_utc": "2026-12-04T03:00:00Z",
-    "round": "Semifinals",
-    "home_team": "Monterrey",
-    "away_team": "Guadalajara",
-    "books": [
-     {
-      "book": "duel",
-      "role": "bet",
-      "status": "open",
-      "captured_at": "2026-12-01T05:31:28Z",
-      "last_checked_at": null,
-      "window_opens_at": null
-     },
-     {
-      "book": "pinnacle",
-      "role": "anchor",
-      "status": "open",
-      "captured_at": "2026-12-01T05:31:31Z",
-      "last_checked_at": null,
-      "window_opens_at": null
-     }
-    ]
-   },
    {
     "fixture_id": "MEX-apertura-2026-semifinals-2026-12-05-cruz-azul-toluca",
     "kickoff_utc": "2026-12-06T03:00:00Z",
@@ -85,7 +60,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-04T02:51:15Z",
+      "last_checked_at": "2026-12-04T06:11:11Z",
       "window_opens_at": null
      },
      {
@@ -93,7 +68,7 @@
       "role": "anchor",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-04T02:01:26Z",
+      "last_checked_at": "2026-12-04T06:01:22Z",
       "window_opens_at": null
      }
     ]
