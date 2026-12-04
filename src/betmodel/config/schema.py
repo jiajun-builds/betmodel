@@ -371,6 +371,17 @@ class BookConfig:
     #: is where the allowance went, and it ran out at the end of the period
     #: exactly when the anchor was needed.
     lookahead_days: int | None = None
+    #: Also ask about any fixture a bet book has already opened, however far out
+    #: its kickoff is. Meant for the anchor (D47).
+    #:
+    #: A Pinnacle opener is calibration only if we saw the fixture unpriced
+    #: first, and continuously enough to rule out an earlier price. Every anchor
+    #: the proof gate refused since the cutover was on a fixture a soft book had
+    #: opened first, most of them 3-5 days before the fixture entered Pinnacle's
+    #: lookahead: Pinnacle opened somewhere in that gap while nobody was asking.
+    #: A soft opener is a dated, free signal that the market on this fixture has
+    #: started, so the anchor starts watching it then, at its own interval.
+    watch_after_bet_open: bool = False
     credential: str = "default"    # which API account to spend
     schema_prefix: str | None = None   # column prefix in matches.csv; None = store only
     url: str = ""                      # where a human would go to take this price
@@ -382,6 +393,11 @@ class BookConfig:
             raise ConfigError(f"{where}: key must be lowercase")
         if self.lookahead_days is not None and self.lookahead_days <= 0:
             raise ConfigError(f"{where}.lookahead_days must be > 0")
+        if self.watch_after_bet_open and self.role == "bet":
+            # A bet book's own opener is what would trigger it, so on a bet book
+            # the flag can only mean a misreading of what it is for.
+            raise ConfigError(f"{where}.watch_after_bet_open is for a book that is "
+                              "not itself a bet book")
         if self.poll_interval_minutes is not None:
             if self.poll_interval_minutes <= 0:
                 raise ConfigError(f"{where}.poll_interval_minutes must be > 0")
@@ -421,6 +437,7 @@ class BookConfig:
                 int(raw["lookahead_days"])
                 if raw.get("lookahead_days") is not None else None
             ),
+            watch_after_bet_open=bool(raw.get("watch_after_bet_open", False)),
             credential=str(raw.get("credential", "default")),
             schema_prefix=raw.get("schema_prefix", key),
             url=str(raw.get("url", "") or ""),
