@@ -156,6 +156,14 @@ odds:
       # the month's allowance, which then ran out at the end of the period exactly
       # when the anchor mattered.
       lookahead_days: 8
+      # And from the first soft-book opener on, however far out (D47). Every
+      # anchor the proof gate refused since the cutover was on a fixture a soft
+      # book had opened first -- CSL 8 of 8, Liga MX 11 of 11, most of them 3-5
+      # days before kickoff entered this window. Pinnacle opened somewhere in
+      # that gap with nobody asking. Since then nobody is not asking: a soft
+      # opener starts this book's watch at its own interval, and the tick that
+      # captures it asks this book at once.
+      watch_after_bet_open: true
       # Hourly inside that window, not three-hourly. What the cadence buys is the
       # thing the pipeline rests on: being already watching when the line appears,
       # so `capture_watch` records the fixture unpriced beforehand and the price we
@@ -170,9 +178,14 @@ odds:
       #   Liga MX    534     315      <- 30min does not fit in 500/month
       #
       # and still inside the budget on the pessimistic assumption that Pinnacle
-      # prices at 6 days rather than 7 (Liga MX 396). Faster buys nothing anyway:
-      # the soft books open about a day after the anchor, so an hour of staleness
-      # on the anchor is immaterial next to that gap.
+      # prices at 6 days rather than 7 (Liga MX 396). Faster buys little: what
+      # the cadence protects is the unpriced sighting, and the proof tolerates a
+      # gap of 2.5 intervals.
+      #
+      # This used to add that the soft books open about a day after the anchor.
+      # Measured over the openers since the proof cutover they do not: a soft
+      # book was captured first for 18 of 37 CSL fixtures and 79 of 107 Liga MX
+      # ones, and that ordering is what D47 is built on.
       poll_interval_minutes: 60
       credential: csl
       schema_prefix: pinnacle

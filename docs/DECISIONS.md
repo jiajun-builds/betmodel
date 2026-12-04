@@ -2082,3 +2082,56 @@ row, as it did for this one at 16:31 the same day.
 **What it does not fix.** The daily refresh can also add fixtures, and those wait
 for the next interval as before. Nor does it do anything about a book that
 prices a pairing before SofaScore lists it.
+
+## D47 — The anchor starts watching a fixture when a bet book opens it.
+
+Every anchor the proof gate refused between the cutover and 2026-12-03 was on a
+fixture a soft book had opened first: CSL 8 of 8, Liga MX 11 of 11. Measured
+from the capture history and `capture_watch.csv`:
+
+| case | fixtures | soft opener ahead of the anchor capture |
+|---|---|---|
+| CSL round 30 (kickoff 2026-11-08) | 8 | 85.8 h |
+| Liga MX round 11 (2026-10-10..12, under the old 8-day window) | 7 | 82-128 h |
+| Liga MX quarterfinals (2026-11-26..27) | 4 | 20-30 min |
+
+In the first two rows the soft book opened 12-13 days out, while kickoff was
+still outside Pinnacle's lookahead. Pinnacle went up somewhere in the next few
+days with nobody asking, so when the fixture crossed into the window it was
+already priced, had never been seen unpriced, and its opener was refused. The
+last row is the anchor's two-hour slot: the soft book opened just after one.
+
+The assumption these numbers break was written into the CSL config: "the soft
+books open about a day after the anchor". Over the openers since the cutover a
+soft book was captured first for 18 of 37 CSL fixtures and 79 of 107 Liga MX
+ones.
+
+**What changes.** A book with `watch_after_bet_open` -- Pinnacle in both
+leagues -- is asked about a fixture once any bet book has opened it, however far
+out the kickoff, at its own interval. And the tick that captures a bet-book
+opener for a fixture the anchor still owes asks the anchor in that same tick,
+off its schedule. One rule (`capture_open.in_window`) decides the window for the
+capture and for the board's status, so the board does not show the anchor as
+outside its window while it is being asked.
+
+**What does not.** The proof. A soft opener is a reason to start looking, never
+evidence about Pinnacle, and a Pinnacle price that was already up when we first
+asked is refused exactly as before. That was the user's call between this and a
+weaker "captured alongside the soft opener" proof, which would calibrate on a
+price the backtest never saw. It also cannot help when Pinnacle opens before the
+soft books *and* before its own lookahead, the CSL round-30 shape without a soft
+opener ahead of it; that loss is accepted, and the 8-day CSL window stays.
+
+**Spend.** Replayed over the same three months, the wider window adds about 27
+Odds API requests a month for CSL in season and 4 for Liga MX, whose 11-day
+window already covered most of it. The same-tick ask adds about 3 and 16: it can
+fire only on a tick that appended a bet-book opener for a fixture the anchor still
+owes, which happens a few times a round, and one request covers the whole league.
+odds-api.io is untouched; its 10-minute cadence was already 86% of its daily
+allowance at worst and stays where it is.
+
+**An ordering detail.** A tick writes its rows once, at the end, so the anchor's
+provider would not see an opener the soft provider found a moment earlier. The
+capture passes the unwritten opens forward (`opened_in`), which relies on
+`oddsapiio` running before `theoddsapi` -- the default order, and the one the
+workflow uses.
