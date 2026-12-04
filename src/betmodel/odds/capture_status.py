@@ -19,7 +19,8 @@ Statuses, per (fixture, book):
     Inside the window but never seen unpriced: the next poll is the first look.
 ``outside_window``
     Kickoff is further out than the book's lookahead, so it is not being asked
-    yet. ``window_opens_at`` says when it will be.
+    yet. ``window_opens_at`` says when it will be. A book that follows the bet
+    books (D47) may be asked sooner, as soon as a bet book opens the fixture.
 """
 
 from __future__ import annotations
@@ -33,6 +34,7 @@ from betmodel.config.schema import LeagueConfig
 from betmodel.dates import local_matchday
 from betmodel.fixtures.upcoming import load_upcoming
 from betmodel.odds import capture_store, capture_watch
+from betmodel.odds.capture_open import in_window
 
 STATUS_OPEN = "open"
 STATUS_UNPRICED = "unpriced"
@@ -103,6 +105,8 @@ def capture_status(
         if fixture.kickoff <= now:
             continue
         day = local_matchday(fixture.kickoff, config.timezone)
+        opened_by = {b for (h, a, d, b) in opened
+                     if (h, a, d) == (fixture.home, fixture.away, day)}
         books = []
         for book in config.odds.polled_books:
             entry = {"book": book.key, "role": book.role, "status": "",
@@ -117,7 +121,10 @@ def capture_status(
                 opens_at = fixture.kickoff - timedelta(days=days)
                 watch_key = (fixture.home, fixture.away, book.key)
                 seen = last_seen.get(watch_key) or first_seen.get(watch_key)
-                if opens_at > now:
+                # The capture's own rule, so a book that follows the bet books
+                # is not shown as outside its window while it is being asked.
+                if not in_window(book, config, kickoff=fixture.kickoff, now=now,
+                                 opened_by=opened_by):
                     entry["status"] = STATUS_OUTSIDE
                     entry["window_opens_at"] = _utc(opens_at)
                 elif seen is not None:

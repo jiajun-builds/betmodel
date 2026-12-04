@@ -127,7 +127,11 @@ answer was known. A shorter one goes blind after an international break.
 Pinnacle prices a whole *round* at once, so a fixture is not priced "about 7
 days out". The window has to reach the round's last match before the round goes
 up, or that match is never seen unpriced and its anchor is refused (D39). A
-book's own `lookahead_days` beats the league's.
+book's own `lookahead_days` beats the league's. Pinnacle also starts watching a
+fixture as soon as a soft book opens it, and the tick that captures that opener
+asks Pinnacle there and then (D47): every refused anchor so far was on a fixture a
+soft book opened first, often days before Pinnacle's window. That widens the
+watch, never the proof.
 
 **A fixture is a pairing on a matchday, never a pairing.** Every key that
 identifies a fixture carries `dates.local_matchday`. An ordered pair repeats

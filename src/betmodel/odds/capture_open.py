@@ -143,6 +143,53 @@ def captured_open_books(
     return out
 
 
+def bet_opened(opened_by: set[str] | frozenset[str], config: LeagueConfig) -> bool:
+    """Whether any bet book is among the books that have opened a fixture."""
+    return bool(set(opened_by) & {b.key for b in config.odds.bet_books})
+
+
+def in_window(
+    book: BookConfig,
+    config: LeagueConfig,
+    *,
+    kickoff: datetime,
+    now: datetime,
+    opened_by: set[str] | frozenset[str] = frozenset(),
+    lookahead_days: int | None = None,
+) -> bool:
+    """Whether ``book`` is to be asked about a fixture kicking off at ``kickoff``.
+
+    Inside the book's lookahead, or -- for a book that follows the bet books
+    (``watch_after_bet_open``, D47) -- once any bet book has opened the fixture.
+    One rule, read by the capture and by the board's status alike, so the board
+    never says a book is not being asked while the capture is asking it.
+
+    ``lookahead_days``, when given, overrides every book's own lookahead.
+    """
+    days = (lookahead_days if lookahead_days is not None
+            else book.lookahead_days or config.odds.open.lookahead_days)
+    if kickoff <= now + timedelta(days=days):
+        return True
+    return book.watch_after_bet_open and bet_opened(opened_by, config)
+
+
+def opened_in(rows: list[dict], config: LeagueConfig) -> dict[tuple[str, str, str], set[str]]:
+    """``(home, away, local matchday) -> books`` for opens captured but not yet written.
+
+    The tick writes its rows once, at the end, so a later provider in the same
+    tick would otherwise not know what an earlier one just found.
+    """
+    out: dict[tuple[str, str, str], set[str]] = {}
+    for row in rows:
+        kickoff = pd.to_datetime(row.get("commence_time"), utc=True, errors="coerce")
+        if pd.isna(kickoff):
+            continue
+        day = local_matchday(kickoff.to_pydatetime(), config.timezone)
+        out.setdefault((str(row["home_team"]), str(row["away_team"]), day),
+                       set()).add(str(row["bookmaker"]))
+    return out
+
+
 def pending_fixtures(
     league: str,
     config: LeagueConfig,
@@ -152,6 +199,7 @@ def pending_fixtures(
     lookahead_days: int | None = None,
     history_path: str | None = None,
     fixtures_path: str | None = None,
+    opened: dict[tuple[str, str, str], set[str]] | None = None,
 ) -> list[Pending]:
     """Fixtures inside the lookahead still missing an open from at least one book.
 
@@ -163,20 +211,16 @@ def pending_fixtures(
     **The lookahead is per book**, because the books do not publish at the same
     time and their accounts do not bill at the same rate. Asking a book about a
     fixture it will not price for another fortnight is a request with a known
-    answer, and on a monthly allowance those are what exhaust it.
+    answer, and on a monthly allowance those are what exhaust it. A book that
+    follows the bet books is asked from the first bet-book opener on, whatever
+    its lookahead says (D47; see `in_window`).
+
+    ``opened`` adds opens this tick has captured but not yet written.
     """
     now = now or datetime.now(timezone.utc)
-    default_days = (
-        config.odds.open.lookahead_days if lookahead_days is None else lookahead_days
-    )
-    horizons = {
-        b.key: now + timedelta(
-            days=default_days if lookahead_days is not None or b.lookahead_days is None
-            else b.lookahead_days
-        )
-        for b in books
-    }
     captured = captured_open_books(league, config, history_path=history_path)
+    for key, just in (opened or {}).items():
+        captured[key] = captured.get(key, set()) | just
 
     fixtures = fixtures_path or paths.for_league(league).upcoming_fixtures_csv
     pending: list[Pending] = []
@@ -188,7 +232,9 @@ def pending_fixtures(
         )
         missing = tuple(
             b for b in books
-            if b.key not in have and fixture.kickoff <= horizons[b.key]
+            if b.key not in have and in_window(
+                b, config, kickoff=fixture.kickoff, now=now, opened_by=have,
+                lookahead_days=lookahead_days)
         )
         if missing:
             pending.append(Pending(fixture, missing))
@@ -725,6 +771,54 @@ def _capture_theoddsapi(
     return haul.rows, haul.unpriced, haul.requests
 
 
+def woken_by_bet_opens(
+    league: str,
+    config: LeagueConfig,
+    provider: str,
+    opened: dict[tuple[str, str, str], set[str]],
+    *,
+    already: tuple[BookConfig, ...],
+    now: datetime,
+    history_path: str | None = None,
+    fixtures_path: str | None = None,
+) -> tuple[BookConfig, ...]:
+    """Books that follow the bet books and should be asked this tick, off schedule.
+
+    A bet book opening a fixture is the moment the market on it starts, and the
+    follower may open minutes later: waiting for its own slot -- two hours for
+    Liga MX's Pinnacle -- would leave exactly the gap in which it is seen priced
+    without ever having been seen unpriced, and its opener refused (D47). So the
+    first bet-book opener of a fixture the follower still owes asks the follower
+    at once.
+
+    Spend is bounded by the trigger: only opens captured *this tick* count, and a
+    fixture has one first bet-book opener per book, so this fires a handful of
+    times a round rather than every tick. One request covers the whole league.
+    """
+    if not opened:
+        return ()
+    candidates = tuple(
+        b for b in books_for(config, provider)
+        if b.watch_after_bet_open and b not in already
+    )
+    if not candidates:
+        return ()
+    fresh = {key for key, books in opened.items() if bet_opened(books, config)}
+    if not fresh:
+        return ()
+    pending = pending_fixtures(
+        league, config, books=candidates, now=now,
+        history_path=history_path, fixtures_path=fixtures_path, opened=opened,
+    )
+    owed = {
+        b.key
+        for p in pending
+        if (*p.fixture.key, local_matchday(p.fixture.kickoff, config.timezone)) in fresh
+        for b in p.missing
+    }
+    return tuple(b for b in candidates if b.key in owed)
+
+
 # --------------------------------------------------------------------------- #
 # entry point
 # --------------------------------------------------------------------------- #
@@ -778,12 +872,25 @@ def capture_opens(
         for provider in providers:
             books = (books_for(config, provider) if ignore_schedule
                      else books_due(config, provider, now))
+            # What the providers before this one found, not yet written.
+            opened = opened_in([r for h in hauls for r in h.rows], config)
+            if not ignore_schedule:
+                woken = woken_by_bet_opens(
+                    league, config, provider, opened, already=books, now=now,
+                    history_path=history_path, fixtures_path=fixtures_path,
+                )
+                if woken:
+                    log.info("%s/%s: %s not due, asked now: a bet book has just "
+                             "opened a fixture it still owes (D47)", league, provider,
+                             ", ".join(b.key for b in woken))
+                    books = books + woken
             if not books:
                 log.info("%s/%s: not due this tick, spending nothing", league, provider)
                 continue
             pending = pending_fixtures(
                 league, config, books=books, now=now,
                 history_path=history_path, fixtures_path=fixtures_path,
+                opened=opened,
             )
             stats["pending"] += len(pending)
             if not pending:
