@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "league": "ligamx",
- "generated_at": "2026-12-04T14:01:23Z",
+ "generated_at": "2026-12-05T06:22:31Z",
  "competition": {
   "code": "MEX",
   "name": "Liga MX",
@@ -12,10 +12,10 @@
  "model": {
   "name": "Weighted Poisson on xG and goals with Dixon-Coles Time Decay",
   "version": "v1.2",
-  "updated_at": "2026-12-04T00:22:30-06:00"
+  "updated_at": "2026-12-05T00:22:30-06:00"
  },
  "data": {
-  "fixtures_updated_at": "2026-12-04T06:20:15+00:00",
+  "fixtures_updated_at": "2026-12-05T06:20:10+00:00",
   "matches_played": 1180,
   "last_completed_match": "2026-12-03",
   "next_fixture": "2026-12-06T03:00:00Z",

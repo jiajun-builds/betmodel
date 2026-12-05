@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "league": "ligamx",
- "generated_at": "2026-12-04T14:01:23Z",
+ "generated_at": "2026-12-05T06:22:31Z",
  "signals": [
   {
    "fixture_id": "MEX-apertura-2026-semifinals-2026-12-05-cruz-azul-toluca",
@@ -10,9 +10,9 @@
    "home_team": "Cruz Azul",
    "away_team": "Toluca",
    "model": {
-    "home": 0.5140332654307525,
-    "draw": 0.23581699561167374,
-    "away": 0.25014973895757386,
+    "home": 0.5140338700283548,
+    "draw": 0.23581692188950285,
+    "away": 0.2501492080821423,
     "method": "market_anchor",
     "anchor_proof": "observed"
    },
@@ -21,7 +21,7 @@
      "book": "duel",
      "side": "home",
      "odds": 2.14,
-     "ev": 0.10003118802181032,
+     "ev": 0.10003248186067926,
      "captured_at": "2026-12-03T08:51:26Z",
      "last_update": "2026-12-03T08:46:07.458Z",
      "proof": "observed"
@@ -30,7 +30,7 @@
      "book": "duel",
      "side": "draw",
      "odds": 3.9,
-     "ev": -0.08031371711447244,
+     "ev": -0.08031400463093896,
      "captured_at": "2026-12-03T08:51:26Z",
      "last_update": "2026-12-03T08:46:07.458Z",
      "proof": "observed"
@@ -39,7 +39,7 @@
      "book": "duel",
      "side": "away",
      "odds": 3.05,
-     "ev": -0.2370432961793998,
+     "ev": -0.23704491534946603,
      "captured_at": "2026-12-03T08:51:26Z",
      "last_update": "2026-12-03T08:46:07.458Z",
      "proof": "observed"
@@ -49,24 +49,24 @@
     "home": {
      "book": "duel",
      "odds": 2.14,
-     "ev": 0.10003118802181032
+     "ev": 0.10003248186067926
     },
     "draw": {
      "book": "duel",
      "odds": 3.9,
-     "ev": -0.08031371711447244
+     "ev": -0.08031400463093896
     },
     "away": {
      "book": "duel",
      "odds": 3.05,
-     "ev": -0.2370432961793998
+     "ev": -0.23704491534946603
     }
    },
    "judged": {
     "side": "home",
     "book": "duel",
     "odds": 2.14,
-    "ev": 0.10003118802181032,
+    "ev": 0.10003248186067926,
     "proof": "observed",
     "captured_at": "2026-12-03T08:51:26Z"
    },
@@ -80,9 +80,9 @@
    "home_team": "Guadalajara",
    "away_team": "Monterrey",
    "model": {
-    "home": 0.506226936124742,
-    "draw": 0.2585459494664041,
-    "away": 0.23522711440885394,
+    "home": 0.506218605290522,
+    "draw": 0.258545895781353,
+    "away": 0.23523549892812515,
     "method": "market_anchor",
     "anchor_proof": "observed"
    },
@@ -91,7 +91,7 @@
      "book": "duel",
      "side": "home",
      "odds": 2.44,
-     "ev": 0.23519372414437045,
+     "ev": 0.23517339690887362,
      "captured_at": "2026-12-04T09:31:17Z",
      "last_update": "2026-12-04T09:25:20.293Z",
      "proof": "observed"
@@ -100,7 +100,7 @@
      "book": "duel",
      "side": "draw",
      "odds": 3.25,
-     "ev": -0.15972566423418677,
+     "ev": -0.15972583871060275,
      "captured_at": "2026-12-04T09:31:17Z",
      "last_update": "2026-12-04T09:25:20.293Z",
      "proof": "observed"
@@ -109,7 +109,7 @@
      "book": "duel",
      "side": "away",
      "odds": 2.98,
-     "ev": -0.29902319906161523,
+     "ev": -0.29899821319418707,
      "captured_at": "2026-12-04T09:31:17Z",
      "last_update": "2026-12-04T09:25:20.293Z",
      "proof": "observed"
@@ -119,24 +119,24 @@
     "home": {
      "book": "duel",
      "odds": 2.44,
-     "ev": 0.23519372414437045
+     "ev": 0.23517339690887362
     },
     "draw": {
      "book": "duel",
      "odds": 3.25,
-     "ev": -0.15972566423418677
+     "ev": -0.15972583871060275
     },
     "away": {
      "book": "duel",
      "odds": 2.98,
-     "ev": -0.29902319906161523
+     "ev": -0.29899821319418707
     }
    },
    "judged": {
     "side": "home",
     "book": "duel",
     "odds": 2.44,
-    "ev": 0.23519372414437045,
+    "ev": 0.23517339690887362,
     "proof": "observed",
     "captured_at": "2026-12-04T09:31:17Z"
    },
