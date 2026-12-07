@@ -1,4 +1,5 @@
 home_team,away_team,matchday,kickoff_utc,first_absent_at,last_absent_at,first_priced_at,home_odds,draw_odds,away_odds,event_id,api_home_team,api_away_team,api_starts
 Cruz Azul,Toluca,2026-12-05,2026-12-06T03:00:00Z,,,2026-12-04T17:21:13Z,1.5102,4.65,5.69,1641448415,Cruz Azul,Deportivo Toluca,2026-12-06T03:00:00Z
 Guadalajara,Monterrey,2026-12-06,2026-12-07T02:07:00Z,,,2026-12-04T17:21:13Z,1.9434,3.54,3.97,1641440976,Chivas Guadalajara,Monterrey,2026-12-07T02:06:00Z
-Cruz Azul,Guadalajara,2026-12-09,2026-12-10T03:00:00Z,2026-12-07T08:21:14Z,2026-12-07T08:21:14Z,,,,,,,,
+Cruz Azul,Guadalajara,2026-12-09,2026-12-10T03:00:00Z,2026-12-07T08:21:14Z,2026-12-07T08:41:19Z,,,,,,,,
+Guadalajara,Cruz Azul,2026-12-12,2026-12-13T03:00:00Z,,,2026-12-07T08:41:19Z,2.09,3.2,3.72,1641846025,Chivas Guadalajara,Cruz Azul,2026-12-13T03:00:00Z
