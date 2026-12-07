@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "league": "ligamx",
- "generated_at": "2026-12-07T02:01:32Z",
+ "generated_at": "2026-12-07T06:22:27Z",
  "results": [
   {
    "fixture_id": "MEX-apertura-2026-1-2026-07-16-tijuana-tigres-uanl",
@@ -1969,6 +1969,18 @@
    "home_goals": 2,
    "away_goals": 0,
    "result": "H",
+   "status": "played"
+  },
+  {
+   "fixture_id": "MEX-apertura-2026-semifinals-2026-12-06-guadalajara-monterrey",
+   "match_date": "2026-12-06",
+   "season": "Apertura 2026",
+   "round": "Semifinals",
+   "home_team": "Guadalajara",
+   "away_team": "Monterrey",
+   "home_goals": 1,
+   "away_goals": 1,
+   "result": "D",
    "status": "played"
   }
  ]

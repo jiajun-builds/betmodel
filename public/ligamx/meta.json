@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "league": "ligamx",
- "generated_at": "2026-12-07T02:01:32Z",
+ "generated_at": "2026-12-07T06:22:27Z",
  "competition": {
   "code": "MEX",
   "name": "Liga MX",
@@ -12,38 +12,63 @@
  "model": {
   "name": "Weighted Poisson on xG and goals with Dixon-Coles Time Decay",
   "version": "v1.2",
-  "updated_at": "2026-12-06T00:22:22-06:00"
+  "updated_at": "2026-12-07T00:22:26-06:00"
  },
  "data": {
-  "fixtures_updated_at": "2026-12-06T06:20:09+00:00",
-  "matches_played": 1181,
-  "last_completed_match": "2026-12-05",
-  "next_fixture": "2026-12-07T02:07:00Z",
-  "xg_coverage": 1181
+  "fixtures_updated_at": "2026-12-07T06:20:13+00:00",
+  "matches_played": 1182,
+  "last_completed_match": "2026-12-06",
+  "next_fixture": "2026-12-10T03:00:00Z",
+  "xg_coverage": 1182
  },
  "capture": {
   "fixtures": [
    {
-    "fixture_id": "MEX-apertura-2026-semifinals-2026-12-06-guadalajara-monterrey",
-    "kickoff_utc": "2026-12-07T02:07:00Z",
-    "round": "Semifinals",
-    "home_team": "Guadalajara",
-    "away_team": "Monterrey",
+    "fixture_id": "MEX-apertura-2026-final-2026-12-09-cruz-azul-guadalajara",
+    "kickoff_utc": "2026-12-10T03:00:00Z",
+    "round": "Final",
+    "home_team": "Cruz Azul",
+    "away_team": "Guadalajara",
     "books": [
      {
       "book": "duel",
       "role": "bet",
-      "status": "open",
-      "captured_at": "2026-12-04T09:31:17Z",
-      "last_checked_at": null,
+      "status": "unpriced",
+      "captured_at": null,
+      "last_checked_at": "2026-12-07T06:11:30Z",
       "window_opens_at": null
      },
      {
       "book": "pinnacle",
       "role": "anchor",
-      "status": "open",
-      "captured_at": "2026-12-04T14:01:20Z",
-      "last_checked_at": null,
+      "status": "unpriced",
+      "captured_at": null,
+      "last_checked_at": "2026-12-07T06:01:26Z",
+      "window_opens_at": null
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-final-2026-12-12-guadalajara-cruz-azul",
+    "kickoff_utc": "2026-12-13T03:00:00Z",
+    "round": "Final",
+    "home_team": "Guadalajara",
+    "away_team": "Cruz Azul",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "unpriced",
+      "captured_at": null,
+      "last_checked_at": "2026-12-07T06:11:30Z",
+      "window_opens_at": null
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "unpriced",
+      "captured_at": null,
+      "last_checked_at": "2026-12-07T06:01:26Z",
       "window_opens_at": null
      }
     ]
