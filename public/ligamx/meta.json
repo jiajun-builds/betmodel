@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "league": "ligamx",
- "generated_at": "2026-12-07T06:22:27Z",
+ "generated_at": "2026-12-07T08:01:28Z",
  "competition": {
   "code": "MEX",
   "name": "Liga MX",
@@ -33,9 +33,9 @@
      {
       "book": "duel",
       "role": "bet",
-      "status": "unpriced",
-      "captured_at": null,
-      "last_checked_at": "2026-12-07T06:11:30Z",
+      "status": "open",
+      "captured_at": "2026-12-07T08:01:20Z",
+      "last_checked_at": null,
       "window_opens_at": null
      },
      {
@@ -43,7 +43,7 @@
       "role": "anchor",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-07T06:01:26Z",
+      "last_checked_at": "2026-12-07T08:01:24Z",
       "window_opens_at": null
      }
     ]
@@ -60,7 +60,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-07T06:11:30Z",
+      "last_checked_at": "2026-12-07T08:01:20Z",
       "window_opens_at": null
      },
      {
@@ -68,7 +68,7 @@
       "role": "anchor",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-07T06:01:26Z",
+      "last_checked_at": "2026-12-07T08:01:24Z",
       "window_opens_at": null
      }
     ]
