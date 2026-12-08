@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "league": "ligamx",
- "generated_at": "2026-12-08T01:06:45Z",
+ "generated_at": "2026-12-08T05:31:32Z",
  "signals": [
   {
    "fixture_id": "MEX-apertura-2026-final-2026-12-09-cruz-azul-guadalajara",
@@ -72,6 +72,76 @@
    },
    "bet": null,
    "state": "unanchored"
+  },
+  {
+   "fixture_id": "MEX-apertura-2026-final-2026-12-10-cruz-azul-guadalajara",
+   "kickoff_utc": "2026-12-11T02:00:00Z",
+   "round": "Final",
+   "home_team": "Cruz Azul",
+   "away_team": "Guadalajara",
+   "model": {
+    "home": 0.4172635858500004,
+    "draw": 0.25707379209644654,
+    "away": 0.32566262205355284,
+    "method": "raw",
+    "anchor_proof": null
+   },
+   "quotes": [
+    {
+     "book": "duel",
+     "side": "home",
+     "odds": 2.26,
+     "ev": -0.05698429597899923,
+     "captured_at": "2026-12-08T05:31:22Z",
+     "last_update": "2026-12-08T03:59:30.858Z",
+     "proof": "window"
+    },
+    {
+     "book": "duel",
+     "side": "draw",
+     "odds": 3.35,
+     "ev": -0.13880279647690408,
+     "captured_at": "2026-12-08T05:31:22Z",
+     "last_update": "2026-12-08T03:59:30.858Z",
+     "proof": "window"
+    },
+    {
+     "book": "duel",
+     "side": "away",
+     "odds": 3.2,
+     "ev": 0.04212039057136918,
+     "captured_at": "2026-12-08T05:31:22Z",
+     "last_update": "2026-12-08T03:59:30.858Z",
+     "proof": "window"
+    }
+   ],
+   "best": {
+    "home": {
+     "book": "duel",
+     "odds": 2.26,
+     "ev": -0.05698429597899923
+    },
+    "draw": {
+     "book": "duel",
+     "odds": 3.35,
+     "ev": -0.13880279647690408
+    },
+    "away": {
+     "book": "duel",
+     "odds": 3.2,
+     "ev": 0.04212039057136918
+    }
+   },
+   "judged": {
+    "side": "away",
+    "book": "duel",
+    "odds": 3.2,
+    "ev": 0.04212039057136918,
+    "proof": "window",
+    "captured_at": "2026-12-08T05:31:22Z"
+   },
+   "bet": null,
+   "state": ""
   },
   {
    "fixture_id": "MEX-apertura-2026-final-2026-12-12-guadalajara-cruz-azul",
