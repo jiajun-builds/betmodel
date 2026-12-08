@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "league": "ligamx",
- "generated_at": "2026-12-07T09:34:26Z",
+ "generated_at": "2026-12-08T01:06:45Z",
  "competition": {
   "code": "MEX",
   "name": "Liga MX",
@@ -43,7 +43,7 @@
       "role": "anchor",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-07T09:34:21Z",
+      "last_checked_at": "2026-12-07T16:01:23Z",
       "window_opens_at": null
      }
     ]
@@ -68,7 +68,7 @@
       "role": "anchor",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-07T09:34:21Z",
+      "last_checked_at": "2026-12-08T01:06:42Z",
       "window_opens_at": null
      }
     ]
