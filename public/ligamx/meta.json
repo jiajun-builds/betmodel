@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "league": "ligamx",
- "generated_at": "2026-12-08T05:31:32Z",
+ "generated_at": "2026-12-08T06:22:22Z",
  "competition": {
   "code": "MEX",
   "name": "Liga MX",
@@ -12,42 +12,17 @@
  "model": {
   "name": "Weighted Poisson on xG and goals with Dixon-Coles Time Decay",
   "version": "v1.2",
-  "updated_at": "2026-12-07T00:22:26-06:00"
+  "updated_at": "2026-12-08T00:22:21-06:00"
  },
  "data": {
-  "fixtures_updated_at": "2026-12-07T06:20:13+00:00",
+  "fixtures_updated_at": "2026-12-08T06:20:09+00:00",
   "matches_played": 1182,
   "last_completed_match": "2026-12-06",
-  "next_fixture": "2026-12-10T03:00:00Z",
+  "next_fixture": "2026-12-11T02:00:00Z",
   "xg_coverage": 1182
  },
  "capture": {
   "fixtures": [
-   {
-    "fixture_id": "MEX-apertura-2026-final-2026-12-09-cruz-azul-guadalajara",
-    "kickoff_utc": "2026-12-10T03:00:00Z",
-    "round": "Final",
-    "home_team": "Cruz Azul",
-    "away_team": "Guadalajara",
-    "books": [
-     {
-      "book": "duel",
-      "role": "bet",
-      "status": "open",
-      "captured_at": "2026-12-07T08:01:20Z",
-      "last_checked_at": null,
-      "window_opens_at": null
-     },
-     {
-      "book": "pinnacle",
-      "role": "anchor",
-      "status": "unpriced",
-      "captured_at": null,
-      "last_checked_at": "2026-12-07T16:01:23Z",
-      "window_opens_at": null
-     }
-    ]
-   },
    {
     "fixture_id": "MEX-apertura-2026-final-2026-12-10-cruz-azul-guadalajara",
     "kickoff_utc": "2026-12-11T02:00:00Z",
@@ -74,31 +49,6 @@
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-final-2026-12-12-guadalajara-cruz-azul",
-    "kickoff_utc": "2026-12-13T03:00:00Z",
-    "round": "Final",
-    "home_team": "Guadalajara",
-    "away_team": "Cruz Azul",
-    "books": [
-     {
-      "book": "duel",
-      "role": "bet",
-      "status": "open",
-      "captured_at": "2026-12-07T09:21:17Z",
-      "last_checked_at": null,
-      "window_opens_at": null
-     },
-     {
-      "book": "pinnacle",
-      "role": "anchor",
-      "status": "unpriced",
-      "captured_at": null,
-      "last_checked_at": "2026-12-08T05:31:25Z",
-      "window_opens_at": null
-     }
-    ]
-   },
-   {
     "fixture_id": "MEX-apertura-2026-final-2026-12-13-guadalajara-cruz-azul",
     "kickoff_utc": "2026-12-14T02:05:00Z",
     "round": "Final",
@@ -110,7 +60,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-08T05:31:22Z",
+      "last_checked_at": "2026-12-08T06:11:18Z",
       "window_opens_at": null
      },
      {
@@ -118,7 +68,7 @@
       "role": "anchor",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-08T05:31:25Z",
+      "last_checked_at": "2026-12-08T06:01:23Z",
       "window_opens_at": null
      }
     ]
