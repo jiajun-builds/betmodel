@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "league": "ligamx",
- "generated_at": "2026-12-11T06:41:21Z",
+ "generated_at": "2026-12-11T10:01:22Z",
  "competition": {
   "code": "MEX",
   "name": "Liga MX",
@@ -41,9 +41,9 @@
      {
       "book": "pinnacle",
       "role": "anchor",
-      "status": "unpriced",
-      "captured_at": null,
-      "last_checked_at": "2026-12-11T06:41:16Z",
+      "status": "open",
+      "captured_at": "2026-12-11T10:01:19Z",
+      "last_checked_at": null,
       "window_opens_at": null
      }
     ]
