@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "league": "ligamx",
- "generated_at": "2026-12-11T01:51:23Z",
+ "generated_at": "2026-12-11T06:22:04Z",
  "results": [
   {
    "fixture_id": "MEX-apertura-2026-1-2026-07-16-tijuana-tigres-uanl",
@@ -1981,6 +1981,18 @@
    "home_goals": 1,
    "away_goals": 1,
    "result": "D",
+   "status": "played"
+  },
+  {
+   "fixture_id": "MEX-apertura-2026-final-2026-12-10-cruz-azul-guadalajara",
+   "match_date": "2026-12-10",
+   "season": "Apertura 2026",
+   "round": "Final",
+   "home_team": "Cruz Azul",
+   "away_team": "Guadalajara",
+   "home_goals": 2,
+   "away_goals": 1,
+   "result": "H",
    "status": "played"
   }
  ]
