@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "league": "ligamx",
- "generated_at": "2026-12-14T02:01:22Z",
+ "generated_at": "2026-12-14T06:22:22Z",
  "competition": {
   "code": "MEX",
   "name": "Liga MX",
@@ -12,42 +12,16 @@
  "model": {
   "name": "Weighted Poisson on xG and goals with Dixon-Coles Time Decay",
   "version": "v1.2",
-  "updated_at": "2026-12-13T00:22:19-06:00"
+  "updated_at": "2026-12-14T00:22:21-06:00"
  },
  "data": {
-  "fixtures_updated_at": "2026-12-13T06:20:07+00:00",
-  "matches_played": 1183,
-  "last_completed_match": "2026-12-10",
-  "next_fixture": "2026-12-14T02:05:00Z",
-  "xg_coverage": 1183
+  "fixtures_updated_at": "2026-12-14T06:20:21+00:00",
+  "matches_played": 1184,
+  "last_completed_match": "2026-12-13",
+  "next_fixture": null,
+  "xg_coverage": 1184
  },
  "capture": {
-  "fixtures": [
-   {
-    "fixture_id": "MEX-apertura-2026-final-2026-12-13-guadalajara-cruz-azul",
-    "kickoff_utc": "2026-12-14T02:05:00Z",
-    "round": "Final",
-    "home_team": "Guadalajara",
-    "away_team": "Cruz Azul",
-    "books": [
-     {
-      "book": "duel",
-      "role": "bet",
-      "status": "open",
-      "captured_at": "2026-12-11T06:41:16Z",
-      "last_checked_at": null,
-      "window_opens_at": null
-     },
-     {
-      "book": "pinnacle",
-      "role": "anchor",
-      "status": "open",
-      "captured_at": "2026-12-11T10:01:19Z",
-      "last_checked_at": null,
-      "window_opens_at": null
-     }
-    ]
-   }
-  ]
+  "fixtures": []
  }
 }
