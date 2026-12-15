@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "league": "ligamx",
- "generated_at": "2026-12-14T06:22:22Z",
+ "generated_at": "2026-12-15T06:22:19Z",
  "competition": {
   "code": "MEX",
   "name": "Liga MX",
@@ -12,16 +12,2267 @@
  "model": {
   "name": "Weighted Poisson on xG and goals with Dixon-Coles Time Decay",
   "version": "v1.2",
-  "updated_at": "2026-12-14T00:22:21-06:00"
+  "updated_at": "2026-12-15T00:22:17-06:00"
  },
  "data": {
-  "fixtures_updated_at": "2026-12-14T06:20:21+00:00",
+  "fixtures_updated_at": "2026-12-15T06:20:15+00:00",
   "matches_played": 1184,
   "last_completed_match": "2026-12-13",
-  "next_fixture": null,
+  "next_fixture": "2027-01-09T01:00:00Z",
   "xg_coverage": 1184
  },
  "capture": {
-  "fixtures": []
+  "fixtures": [
+   {
+    "fixture_id": "MEX-apertura-2026-1-2027-01-08-atlante-queretaro",
+    "kickoff_utc": "2027-01-09T01:00:00Z",
+    "round": "1",
+    "home_team": "Atlante",
+    "away_team": "Queretaro",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2026-12-26T01:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2026-12-29T01:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-1-2027-01-08-fc-juarez-cruz-azul",
+    "kickoff_utc": "2027-01-09T03:00:00Z",
+    "round": "1",
+    "home_team": "FC Juarez",
+    "away_team": "Cruz Azul",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2026-12-26T03:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2026-12-29T03:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-1-2027-01-08-atlas-leon",
+    "kickoff_utc": "2027-01-09T03:00:00Z",
+    "round": "1",
+    "home_team": "Atlas",
+    "away_team": "Leon",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2026-12-26T03:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2026-12-29T03:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-1-2027-01-09-atletico-san-luis-unam-pumas",
+    "kickoff_utc": "2027-01-09T23:00:00Z",
+    "round": "1",
+    "home_team": "Atletico San Luis",
+    "away_team": "UNAM Pumas",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2026-12-26T23:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2026-12-29T23:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-1-2027-01-09-club-america-necaxa",
+    "kickoff_utc": "2027-01-10T01:00:00Z",
+    "round": "1",
+    "home_team": "Club America",
+    "away_team": "Necaxa",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2026-12-27T01:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2026-12-30T01:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-1-2027-01-09-tigres-uanl-santos-laguna",
+    "kickoff_utc": "2027-01-10T01:00:00Z",
+    "round": "1",
+    "home_team": "Tigres UANL",
+    "away_team": "Santos Laguna",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2026-12-27T01:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2026-12-30T01:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-1-2027-01-09-tijuana-guadalajara",
+    "kickoff_utc": "2027-01-10T03:00:00Z",
+    "round": "1",
+    "home_team": "Tijuana",
+    "away_team": "Guadalajara",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2026-12-27T03:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2026-12-30T03:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-1-2027-01-10-toluca-puebla",
+    "kickoff_utc": "2027-01-11T00:00:00Z",
+    "round": "1",
+    "home_team": "Toluca",
+    "away_team": "Puebla",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2026-12-28T00:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2026-12-31T00:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-1-2027-01-10-pachuca-monterrey",
+    "kickoff_utc": "2027-01-11T02:00:00Z",
+    "round": "1",
+    "home_team": "Pachuca",
+    "away_team": "Monterrey",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2026-12-28T02:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2026-12-31T02:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-2-2027-01-15-necaxa-tigres-uanl",
+    "kickoff_utc": "2027-01-15T19:00:00Z",
+    "round": "2",
+    "home_team": "Necaxa",
+    "away_team": "Tigres UANL",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-01T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-04T19:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-3-2027-01-22-atlante-cruz-azul",
+    "kickoff_utc": "2027-01-22T21:00:00Z",
+    "round": "3",
+    "home_team": "Atlante",
+    "away_team": "Cruz Azul",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-08T21:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-11T21:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-3-2027-01-23-pachuca-santos-laguna",
+    "kickoff_utc": "2027-01-23T17:00:00Z",
+    "round": "3",
+    "home_team": "Pachuca",
+    "away_team": "Santos Laguna",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-09T17:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-12T17:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-3-2027-01-23-club-america-leon",
+    "kickoff_utc": "2027-01-23T19:00:00Z",
+    "round": "3",
+    "home_team": "Club America",
+    "away_team": "Leon",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-09T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-12T19:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-3-2027-01-23-puebla-tijuana",
+    "kickoff_utc": "2027-01-23T19:00:00Z",
+    "round": "3",
+    "home_team": "Puebla",
+    "away_team": "Tijuana",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-09T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-12T19:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-3-2027-01-23-tigres-uanl-guadalajara",
+    "kickoff_utc": "2027-01-23T21:00:00Z",
+    "round": "3",
+    "home_team": "Tigres UANL",
+    "away_team": "Guadalajara",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-09T21:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-12T21:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-3-2027-01-24-atlas-necaxa",
+    "kickoff_utc": "2027-01-24T17:00:00Z",
+    "round": "3",
+    "home_team": "Atlas",
+    "away_team": "Necaxa",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-10T17:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-13T17:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-3-2027-01-24-queretaro-unam-pumas",
+    "kickoff_utc": "2027-01-24T19:00:00Z",
+    "round": "3",
+    "home_team": "Queretaro",
+    "away_team": "UNAM Pumas",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-10T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-13T19:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-4-2027-01-29-leon-tigres-uanl",
+    "kickoff_utc": "2027-01-29T19:00:00Z",
+    "round": "4",
+    "home_team": "Leon",
+    "away_team": "Tigres UANL",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-15T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-18T19:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-4-2027-01-29-unam-pumas-atlas",
+    "kickoff_utc": "2027-01-29T21:00:00Z",
+    "round": "4",
+    "home_team": "UNAM Pumas",
+    "away_team": "Atlas",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-15T21:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-18T21:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-4-2027-01-29-tijuana-pachuca",
+    "kickoff_utc": "2027-01-29T21:00:00Z",
+    "round": "4",
+    "home_team": "Tijuana",
+    "away_team": "Pachuca",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-15T21:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-18T21:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-4-2027-01-30-guadalajara-puebla",
+    "kickoff_utc": "2027-01-30T17:00:00Z",
+    "round": "4",
+    "home_team": "Guadalajara",
+    "away_team": "Puebla",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-16T17:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-19T17:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-4-2027-01-30-santos-laguna-atletico-san-luis",
+    "kickoff_utc": "2027-01-30T17:00:00Z",
+    "round": "4",
+    "home_team": "Santos Laguna",
+    "away_team": "Atletico San Luis",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-16T17:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-19T17:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-4-2027-01-30-club-america-fc-juarez",
+    "kickoff_utc": "2027-01-30T19:00:00Z",
+    "round": "4",
+    "home_team": "Club America",
+    "away_team": "FC Juarez",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-16T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-19T19:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-4-2027-01-30-toluca-queretaro",
+    "kickoff_utc": "2027-01-30T19:00:00Z",
+    "round": "4",
+    "home_team": "Toluca",
+    "away_team": "Queretaro",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-16T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-19T19:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-4-2027-01-30-monterrey-atlante",
+    "kickoff_utc": "2027-01-30T21:00:00Z",
+    "round": "4",
+    "home_team": "Monterrey",
+    "away_team": "Atlante",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-16T21:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-19T21:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-4-2027-01-31-cruz-azul-necaxa",
+    "kickoff_utc": "2027-01-31T17:00:00Z",
+    "round": "4",
+    "home_team": "Cruz Azul",
+    "away_team": "Necaxa",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-17T17:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-20T17:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-5-2027-02-05-atlante-tijuana",
+    "kickoff_utc": "2027-02-05T19:00:00Z",
+    "round": "5",
+    "home_team": "Atlante",
+    "away_team": "Tijuana",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-22T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-25T19:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-5-2027-02-05-puebla-club-america",
+    "kickoff_utc": "2027-02-05T21:00:00Z",
+    "round": "5",
+    "home_team": "Puebla",
+    "away_team": "Club America",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-22T21:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-25T21:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-5-2027-02-06-guadalajara-pachuca",
+    "kickoff_utc": "2027-02-06T17:00:00Z",
+    "round": "5",
+    "home_team": "Guadalajara",
+    "away_team": "Pachuca",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-23T17:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-26T17:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-5-2027-02-06-necaxa-santos-laguna",
+    "kickoff_utc": "2027-02-06T17:00:00Z",
+    "round": "5",
+    "home_team": "Necaxa",
+    "away_team": "Santos Laguna",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-23T17:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-26T17:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-5-2027-02-06-tigres-uanl-atlas",
+    "kickoff_utc": "2027-02-06T19:00:00Z",
+    "round": "5",
+    "home_team": "Tigres UANL",
+    "away_team": "Atlas",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-23T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-26T19:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-5-2027-02-06-cruz-azul-monterrey",
+    "kickoff_utc": "2027-02-06T21:00:00Z",
+    "round": "5",
+    "home_team": "Cruz Azul",
+    "away_team": "Monterrey",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-23T21:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-26T21:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-5-2027-02-07-atletico-san-luis-toluca",
+    "kickoff_utc": "2027-02-07T17:00:00Z",
+    "round": "5",
+    "home_team": "Atletico San Luis",
+    "away_team": "Toluca",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-24T17:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-27T17:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-5-2027-02-07-queretaro-fc-juarez",
+    "kickoff_utc": "2027-02-07T19:00:00Z",
+    "round": "5",
+    "home_team": "Queretaro",
+    "away_team": "FC Juarez",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-24T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-27T19:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-5-2027-02-07-leon-unam-pumas",
+    "kickoff_utc": "2027-02-07T21:00:00Z",
+    "round": "5",
+    "home_team": "Leon",
+    "away_team": "UNAM Pumas",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-24T21:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-27T21:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-6-2027-02-11-tijuana-necaxa",
+    "kickoff_utc": "2027-02-11T21:00:00Z",
+    "round": "6",
+    "home_team": "Tijuana",
+    "away_team": "Necaxa",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-28T21:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-31T21:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-6-2027-02-12-atlante-tigres-uanl",
+    "kickoff_utc": "2027-02-12T19:00:00Z",
+    "round": "6",
+    "home_team": "Atlante",
+    "away_team": "Tigres UANL",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-29T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-01T19:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-6-2027-02-12-fc-juarez-guadalajara",
+    "kickoff_utc": "2027-02-12T21:00:00Z",
+    "round": "6",
+    "home_team": "FC Juarez",
+    "away_team": "Guadalajara",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-29T21:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-01T21:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-6-2027-02-12-atlas-atletico-san-luis",
+    "kickoff_utc": "2027-02-12T21:00:00Z",
+    "round": "6",
+    "home_team": "Atlas",
+    "away_team": "Atletico San Luis",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-29T21:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-01T21:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-6-2027-02-13-pachuca-unam-pumas",
+    "kickoff_utc": "2027-02-13T17:00:00Z",
+    "round": "6",
+    "home_team": "Pachuca",
+    "away_team": "UNAM Pumas",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-30T17:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-02T17:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-6-2027-02-13-monterrey-puebla",
+    "kickoff_utc": "2027-02-13T17:00:00Z",
+    "round": "6",
+    "home_team": "Monterrey",
+    "away_team": "Puebla",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-30T17:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-02T17:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-6-2027-02-13-santos-laguna-cruz-azul",
+    "kickoff_utc": "2027-02-13T19:00:00Z",
+    "round": "6",
+    "home_team": "Santos Laguna",
+    "away_team": "Cruz Azul",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-30T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-02T19:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-6-2027-02-13-toluca-leon",
+    "kickoff_utc": "2027-02-13T19:00:00Z",
+    "round": "6",
+    "home_team": "Toluca",
+    "away_team": "Leon",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-30T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-02T19:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-6-2027-02-13-club-america-queretaro",
+    "kickoff_utc": "2027-02-13T21:00:00Z",
+    "round": "6",
+    "home_team": "Club America",
+    "away_team": "Queretaro",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-01-30T21:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-02T21:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-7-2027-02-19-necaxa-toluca",
+    "kickoff_utc": "2027-02-19T19:00:00Z",
+    "round": "7",
+    "home_team": "Necaxa",
+    "away_team": "Toluca",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-05T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-08T19:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-7-2027-02-19-puebla-atlas",
+    "kickoff_utc": "2027-02-19T21:00:00Z",
+    "round": "7",
+    "home_team": "Puebla",
+    "away_team": "Atlas",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-05T21:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-08T21:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-7-2027-02-20-guadalajara-santos-laguna",
+    "kickoff_utc": "2027-02-20T17:00:00Z",
+    "round": "7",
+    "home_team": "Guadalajara",
+    "away_team": "Santos Laguna",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-06T17:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-09T17:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-7-2027-02-20-queretaro-tijuana",
+    "kickoff_utc": "2027-02-20T17:00:00Z",
+    "round": "7",
+    "home_team": "Queretaro",
+    "away_team": "Tijuana",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-06T17:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-09T17:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-7-2027-02-20-monterrey-leon",
+    "kickoff_utc": "2027-02-20T19:00:00Z",
+    "round": "7",
+    "home_team": "Monterrey",
+    "away_team": "Leon",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-06T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-09T19:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-7-2027-02-20-cruz-azul-tigres-uanl",
+    "kickoff_utc": "2027-02-20T21:00:00Z",
+    "round": "7",
+    "home_team": "Cruz Azul",
+    "away_team": "Tigres UANL",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-06T21:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-09T21:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-7-2027-02-21-unam-pumas-atlante",
+    "kickoff_utc": "2027-02-21T12:00:00Z",
+    "round": "7",
+    "home_team": "UNAM Pumas",
+    "away_team": "Atlante",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-07T12:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-10T12:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-7-2027-02-21-pachuca-fc-juarez",
+    "kickoff_utc": "2027-02-21T18:00:00Z",
+    "round": "7",
+    "home_team": "Pachuca",
+    "away_team": "FC Juarez",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-07T18:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-10T18:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-7-2027-02-21-atletico-san-luis-club-america",
+    "kickoff_utc": "2027-02-21T20:00:00Z",
+    "round": "7",
+    "home_team": "Atletico San Luis",
+    "away_team": "Club America",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-07T20:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-10T20:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-8-2027-02-26-fc-juarez-monterrey",
+    "kickoff_utc": "2027-02-26T19:00:00Z",
+    "round": "8",
+    "home_team": "FC Juarez",
+    "away_team": "Monterrey",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-12T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-15T19:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-8-2027-02-26-atlante-puebla",
+    "kickoff_utc": "2027-02-26T19:00:00Z",
+    "round": "8",
+    "home_team": "Atlante",
+    "away_team": "Puebla",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-12T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-15T19:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-8-2027-02-26-tigres-uanl-pachuca",
+    "kickoff_utc": "2027-02-26T21:00:00Z",
+    "round": "8",
+    "home_team": "Tigres UANL",
+    "away_team": "Pachuca",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-12T21:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-15T21:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-8-2027-02-27-queretaro-guadalajara",
+    "kickoff_utc": "2027-02-27T17:00:00Z",
+    "round": "8",
+    "home_team": "Queretaro",
+    "away_team": "Guadalajara",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-13T17:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-16T17:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-8-2027-02-27-atlas-toluca",
+    "kickoff_utc": "2027-02-27T19:00:00Z",
+    "round": "8",
+    "home_team": "Atlas",
+    "away_team": "Toluca",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-13T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-16T19:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-8-2027-02-27-club-america-cruz-azul",
+    "kickoff_utc": "2027-02-27T21:00:00Z",
+    "round": "8",
+    "home_team": "Club America",
+    "away_team": "Cruz Azul",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-13T21:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-16T21:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-8-2027-02-28-unam-pumas-santos-laguna",
+    "kickoff_utc": "2027-02-28T17:00:00Z",
+    "round": "8",
+    "home_team": "UNAM Pumas",
+    "away_team": "Santos Laguna",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-14T17:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-17T17:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-8-2027-02-28-leon-necaxa",
+    "kickoff_utc": "2027-02-28T19:00:00Z",
+    "round": "8",
+    "home_team": "Leon",
+    "away_team": "Necaxa",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-14T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-17T19:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-8-2027-02-28-tijuana-atletico-san-luis",
+    "kickoff_utc": "2027-02-28T21:00:00Z",
+    "round": "8",
+    "home_team": "Tijuana",
+    "away_team": "Atletico San Luis",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-14T21:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-17T21:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-9-2027-03-05-atletico-san-luis-tigres-uanl",
+    "kickoff_utc": "2027-03-05T19:00:00Z",
+    "round": "9",
+    "home_team": "Atletico San Luis",
+    "away_team": "Tigres UANL",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-19T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-22T19:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-9-2027-03-05-necaxa-unam-pumas",
+    "kickoff_utc": "2027-03-05T21:00:00Z",
+    "round": "9",
+    "home_team": "Necaxa",
+    "away_team": "UNAM Pumas",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-19T21:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-22T21:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-9-2027-03-05-puebla-fc-juarez",
+    "kickoff_utc": "2027-03-05T21:00:00Z",
+    "round": "9",
+    "home_team": "Puebla",
+    "away_team": "FC Juarez",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-19T21:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-22T21:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-9-2027-03-06-guadalajara-leon",
+    "kickoff_utc": "2027-03-06T17:00:00Z",
+    "round": "9",
+    "home_team": "Guadalajara",
+    "away_team": "Leon",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-20T17:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-23T17:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-9-2027-03-06-club-america-atlas",
+    "kickoff_utc": "2027-03-06T19:00:00Z",
+    "round": "9",
+    "home_team": "Club America",
+    "away_team": "Atlas",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-20T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-23T19:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-9-2027-03-06-toluca-cruz-azul",
+    "kickoff_utc": "2027-03-06T21:00:00Z",
+    "round": "9",
+    "home_team": "Toluca",
+    "away_team": "Cruz Azul",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-20T21:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-23T21:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-9-2027-03-07-santos-laguna-tijuana",
+    "kickoff_utc": "2027-03-07T17:00:00Z",
+    "round": "9",
+    "home_team": "Santos Laguna",
+    "away_team": "Tijuana",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-21T17:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-24T17:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-9-2027-03-07-pachuca-atlante",
+    "kickoff_utc": "2027-03-07T19:00:00Z",
+    "round": "9",
+    "home_team": "Pachuca",
+    "away_team": "Atlante",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-21T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-24T19:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-9-2027-03-07-monterrey-queretaro",
+    "kickoff_utc": "2027-03-07T21:00:00Z",
+    "round": "9",
+    "home_team": "Monterrey",
+    "away_team": "Queretaro",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-21T21:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-24T21:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-10-2027-03-12-atlante-fc-juarez",
+    "kickoff_utc": "2027-03-12T19:00:00Z",
+    "round": "10",
+    "home_team": "Atlante",
+    "away_team": "FC Juarez",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-26T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-03-01T19:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-10-2027-03-12-queretaro-atletico-san-luis",
+    "kickoff_utc": "2027-03-12T19:00:00Z",
+    "round": "10",
+    "home_team": "Queretaro",
+    "away_team": "Atletico San Luis",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-26T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-03-01T19:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-10-2027-03-12-tigres-uanl-unam-pumas",
+    "kickoff_utc": "2027-03-12T21:00:00Z",
+    "round": "10",
+    "home_team": "Tigres UANL",
+    "away_team": "UNAM Pumas",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-26T21:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-03-01T21:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-10-2027-03-13-leon-puebla",
+    "kickoff_utc": "2027-03-13T17:00:00Z",
+    "round": "10",
+    "home_team": "Leon",
+    "away_team": "Puebla",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-27T17:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-03-02T17:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-10-2027-03-13-toluca-club-america",
+    "kickoff_utc": "2027-03-13T19:00:00Z",
+    "round": "10",
+    "home_team": "Toluca",
+    "away_team": "Club America",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-27T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-03-02T19:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-10-2027-03-13-cruz-azul-guadalajara",
+    "kickoff_utc": "2027-03-13T21:00:00Z",
+    "round": "10",
+    "home_team": "Cruz Azul",
+    "away_team": "Guadalajara",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-27T21:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-03-02T21:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-10-2027-03-14-atlas-santos-laguna",
+    "kickoff_utc": "2027-03-14T17:00:00Z",
+    "round": "10",
+    "home_team": "Atlas",
+    "away_team": "Santos Laguna",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-28T17:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-03-03T17:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-10-2027-03-14-necaxa-pachuca",
+    "kickoff_utc": "2027-03-14T19:00:00Z",
+    "round": "10",
+    "home_team": "Necaxa",
+    "away_team": "Pachuca",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-28T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-03-03T19:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-10-2027-03-14-tijuana-monterrey",
+    "kickoff_utc": "2027-03-14T21:00:00Z",
+    "round": "10",
+    "home_team": "Tijuana",
+    "away_team": "Monterrey",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-02-28T21:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-03-03T21:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-11-2027-03-19-tigres-uanl-queretaro",
+    "kickoff_utc": "2027-03-19T19:00:00Z",
+    "round": "11",
+    "home_team": "Tigres UANL",
+    "away_team": "Queretaro",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-03-05T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-03-08T19:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-11-2027-03-19-atletico-san-luis-leon",
+    "kickoff_utc": "2027-03-19T19:00:00Z",
+    "round": "11",
+    "home_team": "Atletico San Luis",
+    "away_team": "Leon",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-03-05T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-03-08T19:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-11-2027-03-19-puebla-cruz-azul",
+    "kickoff_utc": "2027-03-19T21:00:00Z",
+    "round": "11",
+    "home_team": "Puebla",
+    "away_team": "Cruz Azul",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-03-05T21:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-03-08T21:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-11-2027-03-20-pachuca-club-america",
+    "kickoff_utc": "2027-03-20T17:00:00Z",
+    "round": "11",
+    "home_team": "Pachuca",
+    "away_team": "Club America",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-03-06T17:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-03-09T17:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-11-2027-03-20-monterrey-toluca",
+    "kickoff_utc": "2027-03-20T19:00:00Z",
+    "round": "11",
+    "home_team": "Monterrey",
+    "away_team": "Toluca",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-03-06T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-03-09T19:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-11-2027-03-20-fc-juarez-necaxa",
+    "kickoff_utc": "2027-03-20T19:00:00Z",
+    "round": "11",
+    "home_team": "FC Juarez",
+    "away_team": "Necaxa",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-03-06T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-03-09T19:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-11-2027-03-20-guadalajara-atlas",
+    "kickoff_utc": "2027-03-20T21:00:00Z",
+    "round": "11",
+    "home_team": "Guadalajara",
+    "away_team": "Atlas",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-03-06T21:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-03-09T21:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-11-2027-03-21-santos-laguna-atlante",
+    "kickoff_utc": "2027-03-21T17:00:00Z",
+    "round": "11",
+    "home_team": "Santos Laguna",
+    "away_team": "Atlante",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-03-07T17:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-03-10T17:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-11-2027-03-21-unam-pumas-tijuana",
+    "kickoff_utc": "2027-03-21T19:00:00Z",
+    "round": "11",
+    "home_team": "UNAM Pumas",
+    "away_team": "Tijuana",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-03-07T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-03-10T19:00:00Z"
+     }
+    ]
+   },
+   {
+    "fixture_id": "MEX-apertura-2026-12-2027-04-02-fc-juarez-atletico-san-luis",
+    "kickoff_utc": "2027-04-02T19:00:00Z",
+    "round": "12",
+    "home_team": "FC Juarez",
+    "away_team": "Atletico San Luis",
+    "books": [
+     {
+      "book": "duel",
+      "role": "bet",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-03-19T19:00:00Z"
+     },
+     {
+      "book": "pinnacle",
+      "role": "anchor",
+      "status": "outside_window",
+      "captured_at": null,
+      "last_checked_at": null,
+      "window_opens_at": "2027-03-22T19:00:00Z"
+     }
+    ]
+   }
+  ]
  }
 }
