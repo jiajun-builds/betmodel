@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "league": "ligamx",
- "generated_at": "2026-12-16T06:22:14Z",
+ "generated_at": "2026-12-17T06:22:36Z",
  "competition": {
   "code": "MEX",
   "name": "Liga MX",
@@ -12,10 +12,10 @@
  "model": {
   "name": "Weighted Poisson on xG and goals with Dixon-Coles Time Decay",
   "version": "v1.2",
-  "updated_at": "2026-12-16T00:22:13-06:00"
+  "updated_at": "2026-12-17T00:22:35-06:00"
  },
  "data": {
-  "fixtures_updated_at": "2026-12-16T06:20:04+00:00",
+  "fixtures_updated_at": "2026-12-17T06:20:14+00:00",
   "matches_played": 1184,
   "last_completed_match": "2026-12-13",
   "next_fixture": "2027-01-09T01:00:00Z",
@@ -3449,9 +3449,9 @@
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-0-2027-05-01-pachuca-atlas",
+    "fixture_id": "MEX-apertura-2026-16-2027-05-01-pachuca-atlas",
     "kickoff_utc": "2027-05-01T17:00:00Z",
-    "round": "",
+    "round": "16",
     "home_team": "Pachuca",
     "away_team": "Atlas",
     "books": [
@@ -3474,9 +3474,9 @@
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-0-2027-05-01-fc-juarez-leon",
+    "fixture_id": "MEX-apertura-2026-16-2027-05-01-fc-juarez-leon",
     "kickoff_utc": "2027-05-01T17:00:00Z",
-    "round": "",
+    "round": "16",
     "home_team": "FC Juarez",
     "away_team": "Leon",
     "books": [
@@ -3499,9 +3499,9 @@
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-0-2027-05-01-unam-pumas-toluca",
+    "fixture_id": "MEX-apertura-2026-16-2027-05-01-unam-pumas-toluca",
     "kickoff_utc": "2027-05-01T19:00:00Z",
-    "round": "",
+    "round": "16",
     "home_team": "UNAM Pumas",
     "away_team": "Toluca",
     "books": [
@@ -3524,9 +3524,9 @@
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-0-2027-05-01-tigres-uanl-tijuana",
+    "fixture_id": "MEX-apertura-2026-16-2027-05-01-tigres-uanl-tijuana",
     "kickoff_utc": "2027-05-01T19:00:00Z",
-    "round": "",
+    "round": "16",
     "home_team": "Tigres UANL",
     "away_team": "Tijuana",
     "books": [
@@ -3549,9 +3549,9 @@
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-0-2027-05-01-santos-laguna-club-america",
+    "fixture_id": "MEX-apertura-2026-16-2027-05-01-santos-laguna-club-america",
     "kickoff_utc": "2027-05-01T21:00:00Z",
-    "round": "",
+    "round": "16",
     "home_team": "Santos Laguna",
     "away_team": "Club America",
     "books": [
@@ -3574,9 +3574,9 @@
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-0-2027-05-02-guadalajara-monterrey",
+    "fixture_id": "MEX-apertura-2026-16-2027-05-02-guadalajara-monterrey",
     "kickoff_utc": "2027-05-02T17:00:00Z",
-    "round": "",
+    "round": "16",
     "home_team": "Guadalajara",
     "away_team": "Monterrey",
     "books": [
@@ -3599,9 +3599,9 @@
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-0-2027-05-02-cruz-azul-queretaro",
+    "fixture_id": "MEX-apertura-2026-16-2027-05-02-cruz-azul-queretaro",
     "kickoff_utc": "2027-05-02T19:00:00Z",
-    "round": "",
+    "round": "16",
     "home_team": "Cruz Azul",
     "away_team": "Queretaro",
     "books": [
@@ -3624,9 +3624,9 @@
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-0-2027-05-07-puebla-pachuca",
+    "fixture_id": "MEX-apertura-2026-17-2027-05-07-puebla-pachuca",
     "kickoff_utc": "2027-05-07T19:00:00Z",
-    "round": "",
+    "round": "17",
     "home_team": "Puebla",
     "away_team": "Pachuca",
     "books": [
@@ -3649,9 +3649,9 @@
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-0-2027-05-07-toluca-atlante",
+    "fixture_id": "MEX-apertura-2026-17-2027-05-07-toluca-atlante",
     "kickoff_utc": "2027-05-07T21:00:00Z",
-    "round": "",
+    "round": "17",
     "home_team": "Toluca",
     "away_team": "Atlante",
     "books": [
@@ -3674,9 +3674,9 @@
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-0-2027-05-08-atlas-fc-juarez",
+    "fixture_id": "MEX-apertura-2026-17-2027-05-08-atlas-fc-juarez",
     "kickoff_utc": "2027-05-08T17:00:00Z",
-    "round": "",
+    "round": "17",
     "home_team": "Atlas",
     "away_team": "FC Juarez",
     "books": [
@@ -3699,9 +3699,9 @@
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-0-2027-05-08-queretaro-santos-laguna",
+    "fixture_id": "MEX-apertura-2026-17-2027-05-08-queretaro-santos-laguna",
     "kickoff_utc": "2027-05-08T17:00:00Z",
-    "round": "",
+    "round": "17",
     "home_team": "Queretaro",
     "away_team": "Santos Laguna",
     "books": [
@@ -3724,9 +3724,9 @@
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-0-2027-05-08-club-america-tigres-uanl",
+    "fixture_id": "MEX-apertura-2026-17-2027-05-08-club-america-tigres-uanl",
     "kickoff_utc": "2027-05-08T19:00:00Z",
-    "round": "",
+    "round": "17",
     "home_team": "Club America",
     "away_team": "Tigres UANL",
     "books": [
@@ -3749,9 +3749,9 @@
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-0-2027-05-08-monterrey-unam-pumas",
+    "fixture_id": "MEX-apertura-2026-17-2027-05-08-monterrey-unam-pumas",
     "kickoff_utc": "2027-05-08T21:00:00Z",
-    "round": "",
+    "round": "17",
     "home_team": "Monterrey",
     "away_team": "UNAM Pumas",
     "books": [
