@@ -7,8 +7,9 @@ assert new_cfg.model.team_offset.enabled and new_cfg.signals.debias.pool_weight 
 old_cfg = dataclasses.replace(base_config(), signals=dataclasses.replace(
     new_cfg.signals, debias=dataclasses.replace(new_cfg.signals.debias, pool_weight=None)))
 
+# anchor_gate=False: the replay as it stood when this was recorded (before the engine's anchor gate was mirrored)
 fn = wf.predict("ligamx", new_cfg, "2024-01-01"); fo = wf.predict("ligamx", old_cfg, "2024-01-01")
-sn = wf.score("ligamx", new_cfg, fn).set_index(fn.index); so = wf.score("ligamx", old_cfg, fo).set_index(fo.index)
+sn = wf.score("ligamx", new_cfg, fn, anchor_gate=False).set_index(fn.index); so = wf.score("ligamx", old_cfg, fo, anchor_gate=False).set_index(fo.index)
 
 # --- consistency with the research arrays
 F = annotate(load("wf.pkl")[0.0015]); S = pd.read_pickle(os.path.join(HERE, "shift_current_xi.pkl"))
@@ -37,5 +38,5 @@ for era in ("train", "test"):
 
 print("\n[descriptive only] CLV of the rule at ev_min 0.10 on Duel's openers")
 for lab, cfg, f in (("previous", old_cfg, fo), ("new", new_cfg, fn)):
-    t = wf.report(wf.score("ligamx", cfg, f, book="duel"))
+    t = wf.report(wf.score("ligamx", cfg, f, book="duel", anchor_gate=False))
     print(f"  {lab:8s} bets {int(t.loc['all','bets'])}  clv {t.loc['all','clv']:+.4f} [{t.loc['all','clv_low']:+.4f}, {t.loc['all','clv_high']:+.4f}]")

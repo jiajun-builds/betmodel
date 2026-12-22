@@ -10,9 +10,10 @@ GRID = (0.0, 0.1, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.
 BASE = 0.25
 
 
+# anchor_gate=False: the replay as it stood when this was recorded (before the engine's anchor gate was mirrored)
 def run(b):
     cfg = wf.configure(load_league("ligamx"), blend=b)
-    F = annotate(wf.predict("ligamx", cfg, "2024-01-01")); S = wf.score("ligamx", cfg, F)
+    F = annotate(wf.predict("ligamx", cfg, "2024-01-01")); S = wf.score("ligamx", cfg, F, anchor_gate=False)
     P = S[["p_h", "p_d", "p_a"]].to_numpy(); y = np.array(["HDA".index(r) for r in F.Res])
     rps = 0.5 * ((P.cumsum(1)[:, :2] - np.eye(3)[y].cumsum(1)[:, :2]) ** 2).sum(1)
     xent = np.full(len(F), np.nan); c = F.clean.to_numpy()
