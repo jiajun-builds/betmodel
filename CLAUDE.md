@@ -28,6 +28,22 @@ When new data changes the model and a signal is invalidated or no longer clears
 the bar, that is also worth a message — saying what changed and why the signal is
 withdrawn.
 
+## Where things stand (2026-12-23)
+
+Dated on purpose: check it against `leagues/*.yml` and `public/` before relying on it.
+
+- **CSL** is out of season (last match 2026-11-08) and its fixture list is empty, so it
+  publishes no signals. Re-test the 0.38 pool weight before it restarts (D58).
+- **Liga MX is paused** (`signals.paused`, Telegram off): it is priced and every would-be
+  bet is recorded as `paused`, never bet. Clausura 2027 round 1 is 8-10 January; its nine
+  anchors are `exempt`, not `observed` (D60). Round 2 on should earn `observed`.
+- **What can unpause it** is the forward test registered in
+  `research/ligamx_threshold/PLAN.md`: run once, after the Clausura final, no interim
+  look decides anything. It replaces D35's "about 50 bets".
+
+`docs/DECISIONS.md` is a log, so old entries describe old rules. Its "In force today"
+table says which value holds; the YAML wins if they differ.
+
 ## The three captures, and why each exists
 
 A fixture's prices are captured three times, for three unrelated reasons. Confusing
@@ -35,8 +51,8 @@ them is the most expensive mistake available in this repo.
 
 | Capture | Why | Timing |
 |---|---|---|
-| **Pinnacle opening price** | calibrates the model. `debias.apply` combines the model with the anchor's no-vig price (logarithmic-function devig, D32): both leagues pool all three outcomes, `model^0.38 · anchor^0.62`, because the home/away split is where the model's error turned out to be (D38 for CSL; D40 for Liga MX, which borrows CSL's weight because it has openers for one tournament only) | Pinnacle publishes first — measured median 6.1 days before kickoff, max 7.0 |
-| **Betting platform opening prices** (1xBet, Duel) | the price you actually bet. Soft books open slowly and move slowly, and the edge lives in the gap between the calibrated model and that slow opener | measured median ~6 days before kickoff |
+| **Pinnacle opening price** | calibrates the model. `debias.apply` combines the model with the anchor's no-vig price (logarithmic-function devig, D32): both leagues pool all three outcomes, `model^0.38 · anchor^0.62`, because the home/away split is where the model's error turned out to be (D38 for CSL; D40 for Liga MX, which borrows CSL's weight because it has openers for one tournament only) | median about 6 days before kickoff, but the spread is wide: a whole round goes up at once, and Clausura 2027's round 1 was up 16-18 days ahead. **Do not assume Pinnacle is first**: a soft book was captured first on 79 of 107 Liga MX fixtures and 18 of 37 CSL ones (D47) |
+| **Betting platform opening prices** (CSL: 1xBet and Duel; Liga MX: Duel only) | the price you actually bet. The edge lives in the gap between the calibrated model and that opener; at Duel it is nearly all on matches Duel posted *before* Pinnacle (D58) | median 6-7 days before kickoff, up to 13 |
 | **Pinnacle closing price** | after the fact, for CLV. The closing line is the market's final word and the yardstick for whether the strategy has edge | a 15-minute window before kickoff |
 
 **Nothing between open and close is captured.** It is neither bet into nor
@@ -56,6 +72,8 @@ what keeps the tool inside the evidence that validates it: the backtest that
 establishes long-run +CLV on the soft books was run on true opening prices. A
 signal calibrated on a later Pinnacle price is not a weaker version of the
 strategy, it is an untested variant, and nothing says the two are equivalent.
+The only way round it is `ANCHOR_PROOF_EXEMPTIONS` in `signals/engine.py`: one pinned
+price, by the owner's decision, published as `exempt` (D33, D60). Never add one yourself.
 
 **An uncalibrated signal is a fake signal.** It is noise. It does not get a
 warning message, a hint, or a tentative alert — pushing it only adds confusion to
@@ -73,20 +91,20 @@ once. Do not add a filter to one side.
 
 EV above zero is not an edge. The model has error and the vig is a wall, so a
 threshold (CSL 0.20, Liga MX 0.10) selects edges large enough to survive both.
-CSL's number is a backtest result, not a taste; Liga MX's is Betano's and failed
-its test at Duel, so the league is paused (D52). Either way, calibrating
-differently invalidates it.
+Neither is validated under today's calibration. CSL's was a backtest result under the
+old one; D38 changed the calibration, re-tested the bar and kept 0.20 only because no
+other choice was stable. Liga MX's is Betano's and failed its test at Duel, so the
+league is paused (D52). Calibrating differently invalidates a threshold: re-test it.
 
 ## Things that will bite you
 
 **The capture history is the irreplaceable asset, not the model.** An opening
-line exists only while the bookmaker shows it and no provider sells opener
-history at any tier, so `data/<league>/odds_capture_history.csv` is append-only
-and committed. A model can be refitted; a missed price cannot be bought back.
-
-**"No provider sells opener history" is not true of every provider.** The Odds API
-sells snapshots of Pinnacle (untried). odds-api.io documents a price path that names
-Duel, but returned 404 for all 17 finished matches asked (D57). What we did not capture is still gone until one is.
+line exists only while the bookmaker shows it, so
+`data/<league>/odds_capture_history.csv` is append-only and committed. A model can be
+refitted; treat a missed price as gone. Two providers claim to keep history and neither
+has replaced a capture: The Odds API sells snapshots of Pinnacle (untried, and its feed
+runs late), and odds-api.io's price path returned 404 for all 17 finished matches asked
+(D57).
 
 **Pinnacle does not wait for our schedule.** The anchor watches the whole league and
 remembers when each match was first priced (`pinnacle_listing.json`, D54), so a
@@ -98,7 +116,7 @@ knockout pairing or a wrong date no longer costs the proof.
 a (fixture, book) *unpriced* beforehand. `build_signals` then refuses any anchor
 that is not `observed` — the strong proof — for anything captured after
 `ANCHOR_PROOF_CUTOVER`, and an anchor refused means the fixture publishes
-`unanchored` and cannot fire.
+`unanchored` and cannot fire, unless that exact price is exempted by hand.
 
 Expect that gate to be where a missing signal turns out to live. On 2026-09-06 a
 Necaxa v Puebla edge of +15.5% went unpublished because fourteen rows of
@@ -108,21 +126,23 @@ withheld, the real opener was treated as absent, and everything downstream
 behaved exactly as designed. When a signal is missing, read the proof first.
 
 **The bet price is gated far more weakly**, and knowing the difference matters.
-`require_price_proof` accepts any non-empty proof, so `window` passes — and
-`window` says only that the fixture entered the lookahead after capture began,
-which for a pipeline running since July is very nearly a tautology. The polled
-soft books have earned `observed` nought times in 117 opening prices.
+`require_price_proof` is on for Liga MX and off for CSL, and where it is on it accepts
+any non-empty proof, so `window` passes — and `window` says only that the fixture
+entered the lookahead after capture began, which for a pipeline running since July is
+very nearly a tautology. Of the soft-book openers since the proof cutover, 56 of 184 are
+`observed` (2026-12-23); the rest are `window`.
 
 **A tick that could not reach a provider is not an idle tick, and they keep
 looking alike.** Both return no rows, and the workflow step exits green either
-way. Three cases have now had to be told apart by hand, so assume a fourth. The
+way. Four cases have now had to be told apart by hand, so assume a fifth. The
 CSL Odds API account sat under its floor and stopped anchoring the league —
 twice, once for three days; `QuotaRefused` made that one legible. Then
 odds-api.io began returning a listing with none of our fixtures in it and
 `_capture_oddsapiio` returned at `if not matched` saying nothing, six days of it.
 Then a 429 escaped as an unhandled error after fifteen minutes of blind backoff,
 which on a concurrency group shared with the closes cancels the ticks queued
-behind it. Each now says what it is. **Keep it that way: a path that spends a
+behind it. Then PinnAPI answered `0 events` with `stale: false` for hours (D49).
+Each now says what it is. **Keep it that way: a path that spends a
 request and records nothing must log why, and nothing may outlive its
 five-minute tick.**
 
@@ -152,9 +172,9 @@ days out". The window has to reach the round's last match before the round goes
 up, or that match is never seen unpriced and its anchor is refused (D39). A
 book's own `lookahead_days` beats the league's. Pinnacle also starts watching a
 fixture as soon as a soft book opens it, and the tick that captures that opener
-asks Pinnacle there and then (D47): every refused anchor so far was on a fixture a
-soft book opened first, often days before Pinnacle's window. That widens the
-watch, never the proof.
+asks Pinnacle there and then (D47): most refused anchors were on a fixture a soft
+book opened first, often days before Pinnacle's window. That widens the watch, never
+the proof.
 
 **A fixture is a pairing on a matchday, never a pairing.** Every key that
 identifies a fixture carries `dates.local_matchday`. An ordered pair repeats
@@ -198,25 +218,21 @@ send Telegram refuses goes to `data/<league>/alert_outbox.json`, committed with
 the signals file, and is retried next run if it still stands; `notify` still
 exits 0, because a failing step would skip the refresh's data commit.
 
-## Layout
+## Where things are
 
-```
-leagues/<id>.yml        every league-specific parameter; the only file a new league needs
-src/betmodel/           the engine
-  config/ providers/ fixtures/ xg/ models/ odds/ signals/ publish/ notify/
-data/<league>/          committed CSV/JSON; git history IS the database
-public/                 the published contract (docs/CONTRACT.md); the board reads this
-docs/DECISIONS.md       why things are the way they are; read before changing a number
-```
+`leagues/<id>.yml` holds every league-specific parameter; a new league needs that and
+`data/<id>/team_name_mapping.csv`, and nothing under `src/`. `data/` is committed and
+its git history IS the database. `public/` is the published contract the board reads,
+defined in `src/betmodel/publish/contract.py`. Read `docs/DECISIONS.md` before changing
+a number.
 
 ## Commands
 
+`betmodel <league> <stage>`; `betmodel --help` lists the stages. `python` may not be on
+PATH, and the env's `betmodel` is an editable install of the main checkout, so from a
+worktree set `PYTHONPATH` or a script silently runs main's code (pytest is unaffected):
+
 ```bash
-betmodel <league> <stage>        # fixtures xg model reduce signals publish notify
-betmodel <league> discover       # add newly scheduled fixtures (D43)
-betmodel <league> capture-opens  # opening lines
-betmodel <league> capture-anchor # the anchor, when an edge is waiting on one
-betmodel <league> capture-closes # closing lines
-betmodel index                   # rebuild public/index.json
-python -m pytest -q              # the whole suite; conda env `betmodel`
+PYTHONPATH=$PWD/src /opt/homebrew/Caskroom/miniconda/base/envs/betmodel/bin/python -m betmodel.cli <league> <stage> --dry-run
+/opt/homebrew/Caskroom/miniconda/base/envs/betmodel/bin/python -m pytest -q
 ```

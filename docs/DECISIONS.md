@@ -1,12 +1,37 @@
-# Design decisions taken during the merge
+# Design decisions
 
-Each entry records a decision that changes behaviour rather than structure, so
-that a difference against the frozen pre-merge output can be told apart from a
-regression. Anything not listed here must reproduce exactly.
+A log, oldest first. An entry says what was true and decided on its date and is not
+rewritten later, so an old entry can describe a rule that has since been replaced. Where
+that happened, an italic line under its heading names the entry that replaced it. The
+early entries were written during the merge, against its frozen pre-merge output.
+
+## In force today (2026-12-23)
+
+Check `leagues/*.yml` before relying on a number here: the YAML is what runs.
+
+| | CSL | Liga MX | decided in |
+|---|---|---|---|
+| status | live, out of season | **paused**, Telegram off | D35, D52 |
+| `ev_min` | 0.20, not validated under D38's calibration | 0.10, failed its test at Duel | D38, D52, D57 |
+| what would settle it | nothing registered | the Clausura 2027 forward test, run once | D52 |
+| draws | never bet | never bet | D34 |
+| calibration | all three outcomes, `model^0.38 · opener^0.62` | the same | D38, D40 |
+| de-vig | logarithmic function | the same | D32 |
+| team offset | on, `lam` 4 | on, `lam` 2 | D38, D40 |
+| model decay `xi` | 0.004 | 0.0015 | D34, D40 |
+| target blend, xG / goals | 0.7 / 0.3 | 0.5 / 0.5 | D41 |
+| auxiliary evidence | China League One at 0.5 | none | D42 |
+| bet books polled | 1xBet and Duel, 10 min, 21 days out | Duel, 10 min (nine soonest every 5), 21 days out | D55, D60 |
+| Pinnacle openers from | The Odds API, hourly, 8 days out | PinnAPI, 20 min, 21 days out; The Odds API as fallback, prices only | D49, D61 |
+| Pinnacle closes from | The Odds API | The Odds API | D49 |
+| price an edge is judged on | the bet book's opener | the re-quote taken when the anchor lands, else the opener | D56 |
+| anchor admitted if | `observed`, or a pinned exemption | the same | D33, D60 |
 
 ---
 
 ## D1 — The Now line is retired. Only the Pinnacle open anchors the model.
+
+*Superseded in part: Liga MX has been anchored since D30, all three outcomes since D38 and D40, and `public/legacy/` is gone (D26). Pinnacle's opener is on the board since D61. Still true: only the opener anchors.*
 
 **Decided 2026-08-28.**
 
@@ -791,6 +816,8 @@ own failures.
 
 ## D24 — The poll interval was in every config and read by nothing.
 
+*The intervals have changed: see "In force today". The pacing rule stands.*
+
 Every book carried `poll_interval_minutes` — 10 for the bet books, 180 for the
 anchor — and the number was never used. `polled_books` tested it for truthiness
 and threw it away, so a book declared at 180 minutes was polled exactly as often
@@ -869,6 +896,8 @@ actually passed by the workflow.
 
 ## D26 — The compatibility tree is deleted; its renderer is not.
 
+*Superseded: `publish/legacy.py` and gate G3 were deleted on 2026-08-31 (eb2fb920). Unit tests that state the rules replaced them.*
+
 `public/legacy/` existed so the board kept working across the cutover on a
 two-field edit. The board reads `public/index.json` now, so the tree is gone,
 along with the `legacy` publish stage and its place in `all`.
@@ -910,6 +939,8 @@ The module is relabelled so no one mistakes it for a publishing path. Nothing
 should ever be written against those shapes again.
 
 ## D27 — A watchdog inside the thing it watches reports nothing.
+
+*Since then the timer also starts the refresh, so GitHub's scheduler no longer does. The timer checks that the refresh ran; the capture dead-man's switch (D23) runs inside the refresh.*
 
 GitHub's scheduled trigger skipped the daily refresh entirely on 29 and 31
 August. Not delayed, not failed — no run at all. The consequence on the 31st: two
@@ -1018,6 +1049,8 @@ rounds — dividing by zero would make the check itself the failure.
 
 ## D30 — Liga MX anchors the draw too, and the correction runs both ways.
 
+*Superseded in part: Liga MX no longer bets the draw (D34), and the anchor is pooled with all three outcomes (D40).*
+
 The league's config had carried its own precondition since the merge: "Reference
 for now, anchor later… this league has zero Pinnacle opens captured, so there is
 nothing to anchor to until polling accumulates them." It now has an opening line
@@ -1060,6 +1093,8 @@ have it.
 
 
 ## D31 — Liga MX's threshold is validated on closing-line value, not on profit.
+
+*Superseded: this evidence is Betano's, on the uncalibrated rule. The league is unvalidated and paused (D35, D52, D57).*
 
 The league shipped `validated: false` with a caveat naming two blockers. Both were
 downstream: the board hardcoded CSL's 0.20 bar, so a Liga MX signal between its own
@@ -1259,6 +1294,8 @@ line not taken is gone, and no provider sells it back.
 
 ## D34 — CSL's time decay is 0.004. Liga MX's settings were trialled and left. Liga MX stops betting the draw.
 
+*Liga MX's blend moved to 0.5 later, in D41. The rest stands.*
+
 **Decided 2026-09-25.** Every number below comes from `scripts/walkforward.py`,
 which refits the production recipe before every match date and replays the
 signal rule on the historical openers. Each change was chosen on an earlier
@@ -1331,6 +1368,8 @@ the draw EV stays visible on every quote.
 
 
 ## D35 — Liga MX is paused until Duel has evidence of its own.
+
+*Still paused, but the condition for unpausing is replaced: D52 found 50 bets at 0.10 out of reach and registered a forward test instead.*
 
 **Decided 2026-09-26.** Betano stopped answering on 2026-08-13 and was dropped
 from polling, so Duel is the only book this league can bet. The evidence behind
@@ -1628,6 +1667,8 @@ Pooled over the three seasons, EV > 0.20 under this calibration picks 42%
 underdogs, near the base. The 80% in 2026 is four bets out of five.
 
 ## D39 — Liga MX's anchor window is 11 days, because Pinnacle publishes by round.
+
+*Superseded: the window is 21 days since D61, and the anchor reads PinnAPI since D49. That Pinnacle publishes by round still holds.*
 
 On 2026-10-10 the de-bias check reported Liga MX at 0 of 7 published signals
 anchored. Every one of the seven had a Pinnacle opening price on file. Every one
@@ -2007,6 +2048,8 @@ schedule is on TheSportsDB and it has no knockout stage.
 
 ## D45 — The board can ask for a capture now, and it is the same capture.
 
+*Liga MX's Pinnacle is asked every 20 minutes since D49, not two-hourly.*
+
 The opening times moved around too much for a fixed poll to be the only way to
 look. Pinnacle is asked hourly in the CSL and two-hourly in Liga MX, so an opener
 that appears just after a poll waits up to that long to be taken, and the board
@@ -2049,6 +2092,8 @@ refuses below it.
 
 ## D46 — A fixture discovery adds is asked about at once, by every book.
 
+*Liga MX's Pinnacle is asked every 20 minutes since D49, not two-hourly.*
+
 Liga MX's Apertura 2026 semifinal Monterrey v Guadalajara reached the schedule
 through discovery at 11:31 on 2026-11-30. Pinnacle is polled two-hourly, so it
 was first asked at 12:01, and by then it was already quoting the fixture. No
@@ -2084,6 +2129,8 @@ for the next interval as before. Nor does it do anything about a book that
 prices a pairing before SofaScore lists it.
 
 ## D47 — The anchor starts watching a fixture when a bet book opens it.
+
+*Liga MX's windows and spend have changed since: PinnAPI (D49), 21 days (D61). The rule stands in both leagues.*
 
 Every anchor the proof gate refused between the cutover and 2026-12-03 was on a
 fixture a soft book had opened first: CSL 8 of 8, Liga MX 11 of 11. Measured
@@ -2137,6 +2184,8 @@ capture passes the unwritten opens forward (`opened_in`), which relies on
 workflow uses.
 
 ## D48 — PinnAPI watches Pinnacle in the shadow before it is trusted with the anchor.
+
+*Decided for Liga MX by D49. The shadow now watches CSL alone.*
 
 **The Odds API is late with Pinnacle, and the lateness forges proofs.** Pinnacle
 opened Guadalajara v Monterrey (semifinal, second leg) at 09:31 UTC on
@@ -2467,6 +2516,8 @@ the 14 edges Duel posts first, +13.6% at the old price and -1.2% at Pinnacle's. 
 
 ## D59 — Betting Duel's early prices without Pinnacle is not clearly better, so it is not switched on.
 
+*"On this branch", below, has been on `main` since 2026-12-23.*
+
 **Measured 2026-12-23, nothing in the engine changed.** The owner's case: Duel posts before
 Pinnacle, so act on Duel's price at once. `research/anchor_value/scripts/6_early_rules.py`,
 model refitted as of each posting day, clubs below `min_team_evidence` left out. Intervals
@@ -2539,7 +2590,9 @@ is +11.0% on 10 bets (-5.1 to +35.4), +0.3% without the best; waiting, at Duel's
 API, and two of them were winning edges. What that does to the threshold is in D52. On this
 branch Liga MX no longer takes that provider's "unpriced" (D49). CSL's anchor still does.
 
-## D60 — PinnAPI takes Liga MX's openers, The Odds API stays behind it: the overlap measured.
+## D49b — PinnAPI takes Liga MX's openers, The Odds API stays behind it: the overlap measured.
+
+*Renumbered 2026-12-23: this was a second D60. The switch has been on `main` since that day.*
 
 **Verdict 2026-12-23: switch, as D49 built it.** This measures D49 on everything the two
 feeds recorded together, 4 to 14 December: `pinnacle_shadow.csv`, the capture history and

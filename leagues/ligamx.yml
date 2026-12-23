@@ -85,7 +85,7 @@ model:
 
 odds:
   # Low on purpose. The floor is not what keeps the monthly account inside its
-  # budget -- the anchor's own 8-day window is -- so its only job is to stop
+  # budget -- since D49 only the anchor's fallback and the closes spend it -- so its only job is to stop
   # cleanly rather than to hoard. Hoarding was actively harmful: at 48 remaining
   # every anchor slot was refused, and a single request is exactly what buys the
   # calibration a fixture gets one chance at. Fifty credits are not worth one
@@ -243,8 +243,9 @@ odds:
       # five hours. One request covers the whole listing: 72 a day on this grid,
       # leaving 28 of the key's 100 for the off-interval asks.
       poll_interval_minutes: 20
-      # This league's own account. It was lent CSL's from 2026-09-14, when this
-      # one fell under `quota_floor`, until this one reset on 2026-09-24.
+      # This league's own Odds API account, which only the fallback above and the
+      # closes spend now. It resets around the 1st of the month, not on 09-24 as
+      # this once said; believing that cost seven closes (D37).
       credential: ligamx
       schema_prefix: pinnacle
     - key: betfair_ex_eu
@@ -284,8 +285,8 @@ odds:
     lookahead_days: 14
     max_requests: 3
     # What Duel is offering when Pinnacle's opener lands, where Duel's own opener
-    # is older than that. Written to bet_requote.csv and read by nothing that
-    # decides: it is what the threshold's next test needs (D51).
+    # is older than that. Written to bet_requote.csv, and the engine judges the edge
+    # on it where it exists (D56, which replaced D51's "measurement only").
     requote_after_anchor: true
 
 signals:
@@ -326,18 +327,16 @@ signals:
   #
   # Self-expiring, like every threshold here: Atlante is at 5.8 and clears this in
   # roughly half a season. Established clubs sit at 35-52, so this cannot catch one.
-  min_team_evidence: 15      # a signal needs a provably-first price, see capture_watch
+  min_team_evidence: 15
   debias:
-    # The model prices the draw worst and the market prices it best, so the draw
-    # is replaced by Pinnacle's no-vig OPENING draw and the freed mass returned
-    # to home and away pro rata. The opening price, never the current one: by the
+    # All three outcomes are pooled with Pinnacle's no-vig OPENING price (D40; until
+    # then only the draw was replaced). The opening price, never the current one: by the
     # time a current price exists it has absorbed news the model has not, and
     # anchoring on it calibrates today's probability against tomorrow's market.
     #
-    # No-vig by the logarithmic function, engine-wide and not settable here. It
-    # matters most in this league, which is the one that bets the draw: against a
-    # proportional shave the anchored draw comes out 0.2 to 1.1 points lower on
-    # every priced fixture. See D32.
+    # No-vig by the logarithmic function, engine-wide and not settable here: against
+    # a proportional shave the no-vig draw comes out 0.2 to 1.1 points lower on every
+    # priced fixture. See D32. This league no longer bets the draw (D34).
     #
     # Turned on once this league had anchors for every priced fixture. It does
     # change which bets fire -- measured on the Chinese Super League the same

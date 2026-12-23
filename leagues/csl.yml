@@ -153,7 +153,7 @@ odds:
     - key: pinnacle
       label: Pinnacle
       provider: theoddsapi
-      role: anchor               # never bet, never displayed; de-bias input only
+      role: anchor               # never bet; de-bias input, shown for reference (D61)
       # Pinnacle publishes the next round while the current one is still being
       # played -- measured on 75 captures, median 6.1 days before kickoff and a
       # hard ceiling at 7.0. So an 8-day window covers publication with a day of
@@ -239,7 +239,9 @@ signals:
   ev_min: 0.20                   # fraction, never percentage points
   odds_cap: 7.0
   allow_draw: false              # draws are never bet here
-  require_price_proof: false     # no capture_watch history yet; see leagues/ligamx.yml
+  # Off since there was no capture_watch history. There is now; turning it on would
+  # change which bets fire, so it is a strategy decision and not a cleanup.
+  require_price_proof: false
   debias:
     method: market_anchor
     # The model and the anchor's no-vig opener, pooled on all three outcomes:
