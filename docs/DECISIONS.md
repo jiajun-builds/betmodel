@@ -2404,3 +2404,45 @@ provider keeps openers:
    Liga MX included, on paid plans from $30 a month. It does not carry Duel. It could
    recover Pinnacle's openers for the 47, and for the Betano years D31 had to measure
    uncalibrated. Its Pinnacle feed runs late (D48), so what it calls an opener may not be.
+
+## D58 — Pinnacle's opener does the work, the model adds little to it, and the edge is in who posts first.
+
+**Measured 2026-12-23, nothing in the engine changed.** `research/anchor_value/`.
+Exploratory, small samples since July; intervals are 95% bootstraps by fixture.
+
+**Is Pinnacle's opener needed? At Duel, yes.** Model-only bets above EV 0.05 made +0.5%
+CLV on 34 Liga MX bets (-7.1 to +9.6), and pooled with the opener +13.2% on 17 (+3.1 to
++27.3). On CSL at Duel neither works: -12.5% on 39 and -11.6% on 12. It was not always
+so. At the archive books the model alone was enough: 1xBet 2025 on, +5.2% on 228
+against +9.7% on 123 pooled; Betano, which has almost no Pinnacle openers beside it, +13.2% on 94 in
+2024 and +8.7% on 56 since.
+
+**What does the model add once the opener is in? Nothing measurable in Liga MX.** The
+opener alone picks 18 bets at +13.6%, the pool 17 at +13.2%, 14 of them the same, and
+the pool is no closer to the close (-0.14 of 8.0, -1.23 to +0.81, KL x1000). On CSL it
+helped over 2025-26 as a whole (-2.24 of 19.7, -3.24 to -1.27) and has hurt since 15
+July (+2.20 of 16.2, +0.61 to +4.02). The 0.38 weight should be re-tested before CSL
+restarts; it was not re-tuned here, on the data that raised the doubt.
+
+**Do we lose by waiting? The edge is all in the matches Duel posts first.** Those are 60
+of 111, by a median of 65 hours, and hold 16 of the 17 pooled edges. When Pinnacle is
+first, Duel opens on top of it: their openers differ by 0.09 in logit against 0.22.
+
+What waiting costs depends on whether Duel's old price is still there, which the record
+cannot say (D57). On those 16 edges:
+
+| Duel's price when Pinnacle lands | CLV |
+|---|---|
+| unchanged | +15.1% (+4.8 to +29.0) |
+| moved to Pinnacle's, with Duel's margin | -1.4% (-9.0 to +8.6) |
+
+**Acting before Pinnacle is not supported yet.** On the matches Duel posts first the line
+does move toward the model, by +0.63 of the gap (+0.10 to +0.97), and where Pinnacle is
+first it does not (-0.41, -1.05 to +0.19). But bets made at once return +6.8% on 18 (-4.4
+to +21.3), median +1.7%, +0.9% without the best one. With the match-day fit it read
++9.7%: that fit had seen results up to 13 days after the price, so the early question
+must be asked with the model as of the posting. CSL does not repeat it: model-only bets
+at 1xBet, on the matches it posted first, made -17.7% on 6.
+
+So the anchor rule stands. The re-quote (D51) measures the cost of waiting from Clausura
+2027, and F3 in `research/anchor_value/PLAN.md` tests acting early, once, after the final.
