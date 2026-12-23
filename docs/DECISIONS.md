@@ -2446,3 +2446,46 @@ at 1xBet, on the matches it posted first, made -17.7% on 6.
 
 So the anchor rule stands. The re-quote (D51) measures the cost of waiting from Clausura
 2027, and F3 in `research/anchor_value/PLAN.md` tests acting early, once, after the final.
+
+## D59 — Betting Duel's early prices without Pinnacle is not clearly better, so it is not switched on.
+
+**Measured 2026-12-23, nothing in the engine changed.** The owner's case: Duel posts before
+Pinnacle, so act on Duel's price at once. `research/anchor_value/scripts/6_early_rules.py`,
+model refitted as of each posting day, clubs below `min_team_evidence` left out. Intervals
+are 95% bootstraps by fixture. Exploratory.
+
+**Duel does post first**, on 60 of 111 Liga MX matches. On 39 of them we recorded Pinnacle
+still unpriced after Duel's price, on 32 more than six hours after. (The Odds API can report
+that late, D48, but by hours.)
+
+**Posting first does not make the price soft.** Its distance to Pinnacle's close (KL x1000)
+is 10.2 when Duel is first and 9.9 when Pinnacle is. Betano's was 15.1, against 9.4 for the
+model, and that is why the model alone beat Betano. At Duel-first the model is 9.2 against
+10.2: -1.0, -7.0 to +3.2.
+
+**Acting at once against waiting**, EV above 0.05, the same 60 matches:
+
+| | bets | CLV | hours after Duel's price |
+|---|---|---|---|
+| act at once, model only | 16 | +10.2% (-1.5 to +26.5) | 0 |
+| wait, Duel's price still there | 14 | +16.5% (+5.3 to +32.5) | median 66, worst 165 |
+| wait, Duel moved to Pinnacle's, judged again | 7 | +14.3% (-3.6 to +34.4) | the same |
+
+Early's median is +2.0%, and +3.8% without Queretaro v Necaxa, where the line went from 1.52
+to about 2.5. Twelve rules were tried: the model, a rating built only from Pinnacle's past
+closes, a blend, each raw and shrunk toward Duel's price by a weight chosen on Betano. The
+best, the shrunk model, made +18.5% on 10 (+3.7 to +41.3), +8.7% without that match. One of
+twelve, on ten bets, is a lead and not a result. In total CLV, early beats waiting only if
+Duel's old price survives less than about half the time.
+
+**The biggest obstacle is sample size.** Liga MX yields about one early bet a week. Showing
+a true CLV of +10% takes roughly 30 to 60 bets, +5% over 120. No rule for one league can be
+confirmed quickly, whichever rule it is.
+
+**What would be quick is more leagues.** The rating from past closes is as close to the
+close as the xG model (Liga MX +0.08, -0.83 to +1.02; CSL -1.07, -3.03 to +0.90), so another
+league does not need xG. PinnAPI's one request already carries every league, and CSL's
+odds-api.io key is idle until the season restarts. Whether Duel's old price is still there
+when Pinnacle lands needs no model at all. Not built: it is a new capture, the owner's call.
+
+F3 now has three looks instead of one, so a bad rule can be dropped by round 6 or 12.
