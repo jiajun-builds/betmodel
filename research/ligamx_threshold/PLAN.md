@@ -130,3 +130,7 @@ mean CLV of about +0.11 and no less, so a true edge of a few points will most li
 read as "extend". And the 25 to 30 assumes old Duel prices were still on offer: where
 Duel's price was fresh only 3 of 44 fixtures cleared 0.05, so F1 may well find fewer
 than 20. Why the first test failed is D57.
+
+**Corrected 2026-12-23.** Three of the 79 openers were later than the true one (D59 in
+`docs/DECISIONS.md`). Without them, 76 candidates: **T1 fails**, slope +1.483 [-0.222,
++2.079]; T2 is 5 bets, +0.264 [+0.014, +0.650]; T3 still has no bar. The decision is the same.

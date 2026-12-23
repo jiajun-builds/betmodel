@@ -2283,6 +2283,20 @@ fixtures from 2026-10-16 to 11-22 (D40's registered hold-out): the three-outcome
 pool is confirmed (-0.0031, CI -0.0052 to -0.0010), while a slower decay and a
 lighter model weight are not evidenced and are not adopted.
 
+**Corrected 2026-12-23: three of these 79 openers were not openers.** Cruz Azul v Toluca,
+Guadalajara v Monterrey and the final's second leg were certified by a false "unpriced"
+(D48, D59). Without them, 76 fixtures:
+
+| EV above | bets | mean CLV | 95% CI |
+|---|---|---|---|
+| 0 | 35 | +2.5% | -3.7 to +10.3 |
+| 0.05 | 13 | +11.3% | -1.0 to +29.5 |
+| 0.10 | 5 | +26.4% | +1.4 to +65.0 |
+
+The slope of CLV on EV is +1.48 with an interval of -0.22 to +2.08, so **the one registered
+test that passed (T1) no longer does**. Without Queretaro v Necaxa too, 0.05 is +3.4% on 12.
+Unvalidated and paused, as before, on less evidence than was reported.
+
 ## D53 — A fixture's season comes from the match, not from the config.
 
 SofaScore files the whole of Clausura 2027 under a season it calls "Apertura 2026",
@@ -2447,6 +2461,10 @@ at 1xBet, on the matches it posted first, made -17.7% on 6.
 So the anchor rule stands. The re-quote (D51) measures the cost of waiting from Clausura
 2027, and F3 in `research/anchor_value/PLAN.md` tests acting early, once, after the final.
 
+**Corrected 2026-12-23** for the three false openers (D59): pooled edges +11.5% on 15 (+0.5
+to +27.0), the opener alone +12.1% on 16 (+1.6 to +27.3), the model alone -0.4% on 33. On
+the 14 edges Duel posts first, +13.6% at the old price and -1.2% at Pinnacle's. Same reading.
+
 ## D59 — Betting Duel's early prices without Pinnacle is not clearly better, so it is not switched on.
 
 **Measured 2026-12-23, nothing in the engine changed.** The owner's case: Duel posts before
@@ -2505,4 +2523,53 @@ The "39" above is 38: Club America v Monterrey was counted on a sighting made af
 Pinnacle's price. Every sighting here is The Odds API's, seen 4.5 hours late once, so even
 A is evidence and not proof. On A alone, acting at once makes +11.0% on 10 bets (-5.1 to
 +35.4), +0.3% without the best one; waiting, at Duel's old price, +18.7% on 8 (+2.7 to
-+45.1), +6.1%. The decision stands. The owner is checking the list by hand.
++45.1), +6.1%. The decision stands.
+
+**The owner checked the seven weak ones by hand on 2026-12-23** and accepted the 31 on the
+evidence above. Four are right (Puebla v Atlante, Atletico San Luis v Necaxa, Queretaro v
+Leon, and Toluca v Cruz Azul on 3 December). Two are wrong: before Cruz Azul v Toluca (6
+December) and the second leg of the final (14 December) Pinnacle had an earlier price we
+did not capture. With D48's that makes A 35, B 0, C 22, D 3 (kickoffs in UTC).
+
+`scripts/7_checked_list.py` reruns the comparison from the file. On the 35, acting at once
+is +11.0% on 10 bets (-5.1 to +35.4), +0.3% without the best; waiting, at Duel's old price,
++18.7% on 8 (+2.7 to +45.1), +6.1%. The four added matches hold no bet. Nothing changes.
+
+**All three wrong ones carry the proof `observed`**, on a false "unpriced" from The Odds
+API, and two of them were winning edges. What that does to the threshold is in D52. On this
+branch Liga MX no longer takes that provider's "unpriced" (D49). CSL's anchor still does.
+
+## D60 — PinnAPI takes Liga MX's openers, The Odds API stays behind it: the overlap measured.
+
+**Verdict 2026-12-23: switch, as D49 built it.** This measures D49 on everything the two
+feeds recorded together, 4 to 14 December: `pinnacle_shadow.csv`, the capture history and
+605 run logs. It is thin: two openings can be timed, both legs of the final. **On this date
+the switch is on the branch only; `main` still reads Liga MX's anchor from The Odds API.**
+
+**PinnAPI was never the later one** (UTC):
+
+| | PinnAPI | The Odds API | later by |
+|---|---|---|---|
+| Final, leg 1 | 7 Dec 15:41 | "unpriced" at 16:01, quoted by 18:01 | 20 min to 2 h 20 min |
+| Final, leg 2 | 11 Dec 08:21 | 11 Dec 10:01 | 1 h 40 min |
+
+Leg 1 is the provider's own lateness. Leg 2 is explained by asking it every two hours
+against every twenty minutes. The semifinals opened before the shadow ran, so they are no
+evidence for PinnAPI. It also priced leg 2 on 7 December at 08:41 (2.09 / 3.20 / 3.72),
+under the match's earlier date, and had no Liga MX listing at 09:01. The Odds API was not
+asked in between. That may be the earlier price the owner found by hand (D59).
+
+**Its prices are Pinnacle's, as far as can be seen.** Taken in the same tick they are
+identical (2.20 / 3.40 / 3.34), and Guadalajara v Monterrey agrees 3 h 20 min apart.
+Unexplained: Cruz Azul v Toluca at 1.51 on 4 December, where The Odds API had 1.70 the day
+before and 1.74 at the close. Nothing else was captured near that time.
+
+**It goes dark without saying so.** 15 of 262 polls (6%) returned no events with
+`stale=False`, all between 10 December 22:21 and 11 December 08:01, for up to about three
+hours running. The smallest healthy listing was 1,070, so `MIN_SOCCER_EVENTS` = 300 catches
+all 15. This is why The Odds API stays as the fallback, prices only (D49).
+
+**Not decided by this.** Closing lines stay on The Odds API. CSL does too: there is no
+PinnAPI record of a CSL opening, so compare the two when its season restarts. Liga MX's
+Clausura round 1 is the first live test: prices arrive, club names map, and openers earn
+`observed`.

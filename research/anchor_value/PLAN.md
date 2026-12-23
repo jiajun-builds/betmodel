@@ -13,6 +13,7 @@ From the repo root, with `PYTHONPATH=src` and `S` set to a scratch directory:
     python research/anchor_value/scripts/4_who_posted_first.py
     python research/anchor_value/scripts/5_as_of_posting.py              # ligamx, 90 s
     python -W ignore research/anchor_value/scripts/6_early_rules.py      # after 5
+    python -W ignore research/anchor_value/scripts/7_checked_list.py     # hand-checked, after 5
 
 The last argument of step 2 is the widest margin accepted on a Pinnacle close. `START`
 sets the first match day for steps 4 and 5.
