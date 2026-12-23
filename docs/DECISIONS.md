@@ -2178,3 +2178,398 @@ by noon would lose the evening's closes, and those cannot be bought back.
 **Spend.** 72 requests a day on the 20-minute grid, plus the off-interval asks,
 inside 100. A refusal (`RateLimited`, with its window) is logged and records
 nothing.
+
+## D49 — Liga MX's anchor reads PinnAPI, with The Odds API behind it.
+
+**Why.** The shadow (D48) covered both legs of the Apertura final and PinnAPI had
+Pinnacle's price earlier on both. On the first The Odds API was at least 20 minutes
+late; on the second its two-hour cadence alone explains the gap. The Odds API's lateness is not only lost time:
+its late "unpriced" is what certifies a stale price `observed`.
+
+**It was not a clean win.** On 10-11 December PinnAPI also answered `0 prematch
+events` with `stale=False` for hours. An empty feed is never called stale, so the
+flag cannot be relied on. A healthy listing is about 1,500-2,600 events, so one
+below 300 (`MIN_SOCCER_EVENTS`) is treated as an outage. That separates two things
+the shadow had to lump together:
+
+| the listing | means | recorded |
+|---|---|---|
+| stale, or under 300 events | PinnAPI is blind | nothing; the fallback is asked |
+| healthy, no Liga MX events | Pinnacle has nothing up | an unpriced sighting |
+| healthy, our pairing listed elsewhere or on another day | unclear | nothing for that fixture |
+
+**The fallback takes prices, never silences.** While PinnAPI is blind The Odds API
+is asked, on its old two-hour slot. A price it has is real. Its "unpriced" is hours
+late, so it is thrown away. Rows it supplied say `(fallback provider)`.
+
+**The proof is tighter.** `observed` means seen unpriced within 2.5 poll intervals.
+At 20 minutes that is 50 minutes, where The Odds API's two hours allowed five. A
+fallback price is held to the same 50, so after a long outage the anchor is
+refused, which is right. Openers already on file are judged at the interval they
+were captured under (`reduce._proof_gap`), so the switch voids none of them.
+
+**Spend.** 72 requests a day on the grid, 28 of the key's 100 left for off-interval
+asks. The steps of one job share a response (`PINNAPI_SNAPSHOT_DIR`).
+
+**Not moved.** Closing lines stay on The Odds API, for D48's reason. CSL stays on it
+too, and its shadow goes on: PinnAPI has not yet been seen through a CSL opening.
+
+**What is untested.** No key exists outside GitHub's secrets, so this was tested on
+fakes and against the shadow's logs, not on a live call. Only 5 of 19 clubs have a
+confirmed Pinnacle spelling. An unmapped club is identified from its opponent and
+matchday where that is unambiguous, and logged either way. Watch the first round.
+
+## D50 — An unpriced sighting belongs to a matchday, like everything else.
+
+`capture_watch.csv` was keyed on the pairing and the book. When a pair met again,
+the later meeting overwrote the earlier one's sightings, and nothing checked that a
+sighting came *before* the price. **15 of Liga MX's 134 `observed` openers were
+certified by a sighting made after the price**; CSL had none in 51.
+
+The file has a `matchday` column now, and `opener_proof` refuses a sighting later
+than the price. Nine of the fifteen were recovered from git history, as the file
+stood when each price was taken, and added as dated rows. The other six had no such
+sighting. Four of them predate `ANCHOR_PROOF_CUTOVER`. Liga MX has 124 `observed`
+now. No number in D52 moved.
+
+## D51 — The bet book is asked again when the anchor lands, as a measurement.
+
+*Superseded in part by D56: the engine now judges the edge on this price.*
+
+A signal is priced on the bet book's opener but cannot exist before Pinnacle's.
+**When the anchor landed, 51% of Duel's openers were over an hour old, 43% over six
+hours and 34% over a day.** Nothing on file says whether those prices could still be
+taken, so a CLV measured on them may belong to a bet nobody could place.
+
+So when an anchor opener is banked and Duel's opener is more than five minutes
+older, Duel is asked once more and the answer goes to `bet_requote.csv`. It costs
+one request, since the opener's row carries the event id. It is let go after 30
+minutes, because a price from an hour later answers another question.
+
+This is the one exception to "nothing between open and close is captured", and it is
+a measurement: reduce, the engine and the board do not read the file, and a test
+holds that. The bet price of a signal is still the opener. Liga MX only
+(`odds.open.requote_after_anchor`).
+
+## D52 — Liga MX's 0.10 threshold is not validated at Duel, and it stays paused.
+
+Registered in `research/ligamx_threshold/PLAN.md` before it was run. 79 fixtures had
+an admitted Pinnacle opener, a Duel opener and a clean close.
+
+| EV above | bets | mean CLV | 95% CI |
+|---|---|---|---|
+| 0 | 38 | +3.4% | -2.5 to +10.9 |
+| 0.025 | 19 | +11.5% | +2.2 to +25.0 |
+| 0.05 | 15 | +13.2% | +1.4 to +29.3 |
+| 0.075 | 11 | +18.4% | +4.2 to +39.0 |
+| **0.10** | **7** | **+26.1%** | **+6.7 to +55.0** |
+
+- **0.10 fails for want of bets**: 7, where the plan asked for 20. That is "not
+  shown", not "refuted". No lower bar met its own test either.
+- **EV does rank CLV** (slope +1.46, CI +0.06 to +2.06), but one fixture carries it.
+  Without Queretaro v Necaxa (EV +0.44, CLV +1.07) the slope's interval includes
+  zero and 0.10 is 6 bets at +12.6%.
+- **Most of these prices were old when the signal would have fired** (D51). Of
+  those under six hours old, 2 clear 0.10.
+- With the model's weight at zero, Duel against Pinnacle's opener alone, the table
+  looks much the same. The edge, if there is one, is mostly Duel being slow.
+
+**D35's condition for unpausing is out of reach.** About 50 bets at 0.10 is some
+seven times this sample, so years. A forward test for Clausura 2027 is registered in
+the same plan, scored on the price Duel was offering when the anchor landed.
+
+**The calibration was re-tested the same day and does not change.** On the 56
+fixtures from 2026-10-16 to 11-22 (D40's registered hold-out): the three-outcome
+pool is confirmed (-0.0031, CI -0.0052 to -0.0010), while a slower decay and a
+lighter model weight are not evidenced and are not adopted.
+
+**Corrected 2026-12-23: three of these 79 openers were not openers.** Cruz Azul v Toluca,
+Guadalajara v Monterrey and the final's second leg were certified by a false "unpriced"
+(D48, D59). Without them, 76 fixtures:
+
+| EV above | bets | mean CLV | 95% CI |
+|---|---|---|---|
+| 0 | 35 | +2.5% | -3.7 to +10.3 |
+| 0.05 | 13 | +11.3% | -1.0 to +29.5 |
+| 0.10 | 5 | +26.4% | +1.4 to +65.0 |
+
+The slope of CLV on EV is +1.48 with an interval of -0.22 to +2.08, so **the one registered
+test that passed (T1) no longer does**. Without Queretaro v Necaxa too, 0.05 is +3.4% on 12.
+Unvalidated and paused, as before, on less evidence than was reported.
+
+## D53 — A fixture's season comes from the match, not from the config.
+
+SofaScore files the whole of Clausura 2027 under a season it calls "Apertura 2026",
+and the sync copied that label onto all 153 fixtures. The phase now comes from the
+event's own tournament name and the year from the local kickoff. Published fixture
+ids use the row's season, so the id is right in the weeks when one tournament is
+ending and the next is already listed. `season` in the config is the fallback.
+
+## D54 — Pinnacle's openers are caught for the league, not for our schedule.
+
+**Why 67 of 166 Liga MX fixtures had no admitted anchor.**
+
+| cause | fixtures | state |
+|---|---|---|
+| before Pinnacle capture began on 29 August (rounds 1-6) | 47 | gone, unless bought back (D57) |
+| priced before our window opened (round 11) | 8 | D39 widened the window |
+| the liguilla: priced before our schedule had the pairing, or while it had the wrong day | 6 | **open until now** |
+| the Odds API account under its floor, or silent for hours | 4 | D49 moved provider |
+| postponed matches, before the matchday key | 2 | fixed 2026-09-06 |
+
+Fourteen of the twenty we could have had share one cause: we ask about matches *we*
+know of, inside a window *we* chose, and Pinnacle does not wait for either. PinnAPI
+returns the whole league in the request we already make, so the league is what is
+watched now. `pinnacle_listing.json` keeps, for each event, the first price seen, when,
+and the healthy listing just before that did not have it. When the fixture reaches our
+schedule its opener is adopted at its own time with its own proof.
+
+It is the same evidence as before, "absent from a healthy listing", under the same
+50-minute limit. An outage is still not an absence, a match already up in the first
+listing still proves nothing, and one moved to another day is still a new market.
+
+The listing is watched while a fixture is within 14 days either side, because a
+knockout pairing is drawn when nothing is pending. Spend is unchanged at 72 a day.
+
+**It would not have rescued the threshold test.** See D57.
+
+## D55 — Duel's soonest fixtures are asked every five minutes.
+
+**Measured first.** Two different delays were being confused.
+
+- **October's was a blackout.** The 500-a-day key was spent by about 20:15 UTC on the
+  Saturdays and Sundays sampled, and every Duel poll was refused until midnight: close
+  to four hours, in the window when weekend matches end and books post the next round.
+  Counting requests properly (2026-10-31) ended it. No refusal in the samples since.
+- **What was left was the interval.** Since the canary (2026-11-23) an opener
+  on a fixture already being polled was caught one ten-minute poll after its last
+  unpriced sighting; the exceptions are new or re-dated knockout pairings. A third or more of each
+  poll went on buying the event listing again, to learn ids that change weekly.
+
+The listing is remembered now (`oddsapiio_events.json`, an hour at most, twenty minutes
+while a pairing is missing from it), and the request it frees asks about the nine
+soonest fixtures between the full polls. The others take turns.
+
+Same simulated weeks, the code on main against this, on the real Clausura schedule with
+Duel's measured leads and the 500 cap (100 openers):
+
+| minutes from posted to captured | before | after |
+|---|---|---|
+| mean | 4.9 | **2.8** |
+| 95th percentile | 9.5 | **4.9** |
+| worst | 10.0 | 12.8 |
+| most requests in a day | 432 | 432 |
+
+The worst case is a later-round fixture whose turn was taken by the hourly listing; 4
+of 100 waited longer than five minutes. The proof is still judged by the ten-minute
+interval, so nothing on file is re-judged.
+
+## D56 — The edge is judged on a price that could be taken.
+
+This reverses "the bet price of a signal is the opener", for Liga MX.
+
+**That rule assumed the two openers are near each other in time. At Duel they are
+not.** Of the 15 fixtures above EV 0.05, 12 rested on a Duel price at least 4.5 hours
+old when Pinnacle's opener arrived, and the median was four days. The largest, Queretaro
+v Necaxa, was 129 hours old. An old soft price against a new sharp one is what an edge
+that no longer exists looks like.
+
+So where a re-quote exists (D51) the engine uses it for the odds and the EV. The
+opener's proof still stands, since it is about having watched the market from the
+start. With no re-quote, because the opener was fresh or Duel did not answer, nothing
+changes. `matches.csv` keeps openers. The forward test is scored on the same price, so
+what is tested and what would fire are one rule. CSL is unchanged: it is live, and its
+threshold was measured on openers.
+
+## D57 — Why the threshold test failed, and what would settle it.
+
+**Not the missing anchors.** Admitting every refused one adds 18 usable fixtures and no
+bet above 0.10. At the rate seen, all 166 fixtures would have given about 15 bets, and
+the plan needed 20.
+
+**0.10 was never a bar for this number.** D31 measured it on the model's *raw* EV at
+Betano, where it fired on 38% of openers. D40 then pooled the model 38/62 with
+Pinnacle's opener, which pulls every EV toward the market, and the bar stayed. On the
+calibrated EV at Duel it fires on 9%. The raw rule D31 validated does not hold here
+either: +8.1% CLV on 13 bets, interval -6.8 to +28.1, and nothing without its best bet.
+
+**Lowering the bar is not the fix.** At 0.05 Liga MX shows +13.2%, but the same rule on
+CSL's Duel openers, the only independent evidence there is, shows +2.1% on 8 bets
+(-8.8 to +14.0).
+
+**The bets it did find are mostly old prices.** Above EV 0.05, Duel fires on 12 of the
+35 fixtures whose price was 4.5 hours old or more when the anchor landed, and on 3 of
+the 44 where it was fresher: 34% against 7%. Either Duel is slow and the old price was
+still there, which is the strategy working, or it had moved and the edge was never
+available. The record cannot say which, and that is the question everything else waits
+on.
+
+`ev_min` therefore stays 0.10 and the league stays paused. Two things could settle it
+sooner than the end of Clausura 2027, and both contradict this repo's belief that no
+provider keeps openers:
+
+1. **odds-api.io's `/odds/movements`** documents an opening price, its time and later
+   changes, and names Duel. If it answers for finished matches it says which of those
+   edges were still there. `scripts/probe_movements.py` asks, read-only.
+   **Asked 2026-12-23: it does not.** All 17 finished matches tried, from August to the
+   final nine days earlier, returned 404. Not a 403, so the key was not what was
+   refused. Whether it answers for a match still to be played is untested.
+2. **The Odds API sells history**: snapshots every five minutes since September 2022,
+   Liga MX included, on paid plans from $30 a month. It does not carry Duel. It could
+   recover Pinnacle's openers for the 47, and for the Betano years D31 had to measure
+   uncalibrated. Its Pinnacle feed runs late (D48), so what it calls an opener may not be.
+
+## D58 — Pinnacle's opener does the work, the model adds little to it, and the edge is in who posts first.
+
+**Measured 2026-12-23, nothing in the engine changed.** `research/anchor_value/`.
+Exploratory, small samples since July; intervals are 95% bootstraps by fixture.
+
+**Is Pinnacle's opener needed? At Duel, yes.** Model-only bets above EV 0.05 made +0.5%
+CLV on 34 Liga MX bets (-7.1 to +9.6), and pooled with the opener +13.2% on 17 (+3.1 to
++27.3). On CSL at Duel neither works: -12.5% on 39 and -11.6% on 12. It was not always
+so. At the archive books the model alone was enough: 1xBet 2025 on, +5.2% on 228
+against +9.7% on 123 pooled; Betano, which has almost no Pinnacle openers beside it, +13.2% on 94 in
+2024 and +8.7% on 56 since.
+
+**What does the model add once the opener is in? Nothing measurable in Liga MX.** The
+opener alone picks 18 bets at +13.6%, the pool 17 at +13.2%, 14 of them the same, and
+the pool is no closer to the close (-0.14 of 8.0, -1.23 to +0.81, KL x1000). On CSL it
+helped over 2025-26 as a whole (-2.24 of 19.7, -3.24 to -1.27) and has hurt since 15
+July (+2.20 of 16.2, +0.61 to +4.02). The 0.38 weight should be re-tested before CSL
+restarts; it was not re-tuned here, on the data that raised the doubt.
+
+**Do we lose by waiting? The edge is all in the matches Duel posts first.** Those are 60
+of 111, by a median of 65 hours, and hold 16 of the 17 pooled edges. When Pinnacle is
+first, Duel opens on top of it: their openers differ by 0.09 in logit against 0.22.
+
+What waiting costs depends on whether Duel's old price is still there, which the record
+cannot say (D57). On those 16 edges:
+
+| Duel's price when Pinnacle lands | CLV |
+|---|---|
+| unchanged | +15.1% (+4.8 to +29.0) |
+| moved to Pinnacle's, with Duel's margin | -1.4% (-9.0 to +8.6) |
+
+**Acting before Pinnacle is not supported yet.** On the matches Duel posts first the line
+does move toward the model, by +0.63 of the gap (+0.10 to +0.97), and where Pinnacle is
+first it does not (-0.41, -1.05 to +0.19). But bets made at once return +6.8% on 18 (-4.4
+to +21.3), median +1.7%, +0.9% without the best one. With the match-day fit it read
++9.7%: that fit had seen results up to 13 days after the price, so the early question
+must be asked with the model as of the posting. CSL does not repeat it: model-only bets
+at 1xBet, on the matches it posted first, made -17.7% on 6.
+
+So the anchor rule stands. The re-quote (D51) measures the cost of waiting from Clausura
+2027, and F3 in `research/anchor_value/PLAN.md` tests acting early, once, after the final.
+
+**Corrected 2026-12-23** for the three false openers (D59): pooled edges +11.5% on 15 (+0.5
+to +27.0), the opener alone +12.1% on 16 (+1.6 to +27.3), the model alone -0.4% on 33. On
+the 14 edges Duel posts first, +13.6% at the old price and -1.2% at Pinnacle's. Same reading.
+
+## D59 — Betting Duel's early prices without Pinnacle is not clearly better, so it is not switched on.
+
+**Measured 2026-12-23, nothing in the engine changed.** The owner's case: Duel posts before
+Pinnacle, so act on Duel's price at once. `research/anchor_value/scripts/6_early_rules.py`,
+model refitted as of each posting day, clubs below `min_team_evidence` left out. Intervals
+are 95% bootstraps by fixture. Exploratory.
+
+**Duel does post first**, on 60 of 111 Liga MX matches. On 39 of them we recorded Pinnacle
+still unpriced after Duel's price, on 32 more than six hours after. (The Odds API can report
+that late, D48, but by hours.)
+
+**Posting first does not make the price soft.** Its distance to Pinnacle's close (KL x1000)
+is 10.2 when Duel is first and 9.9 when Pinnacle is. Betano's was 15.1, against 9.4 for the
+model, and that is why the model alone beat Betano. At Duel-first the model is 9.2 against
+10.2: -1.0, -7.0 to +3.2.
+
+**Acting at once against waiting**, EV above 0.05, the same 60 matches:
+
+| | bets | CLV | hours after Duel's price |
+|---|---|---|---|
+| act at once, model only | 16 | +10.2% (-1.5 to +26.5) | 0 |
+| wait, Duel's price still there | 14 | +16.5% (+5.3 to +32.5) | median 66, worst 165 |
+| wait, Duel moved to Pinnacle's, judged again | 7 | +14.3% (-3.6 to +34.4) | the same |
+
+Early's median is +2.0%, and +3.8% without Queretaro v Necaxa, where the line went from 1.52
+to about 2.5. Twelve rules were tried: the model, a rating built only from Pinnacle's past
+closes, a blend, each raw and shrunk toward Duel's price by a weight chosen on Betano. The
+best, the shrunk model, made +18.5% on 10 (+3.7 to +41.3), +8.7% without that match. One of
+twelve, on ten bets, is a lead and not a result. In total CLV, early beats waiting only if
+Duel's old price survives less than about half the time.
+
+**The biggest obstacle is sample size.** Liga MX yields about one early bet a week. Showing
+a true CLV of +10% takes roughly 30 to 60 bets, +5% over 120. No rule for one league can be
+confirmed quickly, whichever rule it is.
+
+**What would be quick is more leagues.** The rating from past closes is as close to the
+close as the xG model (Liga MX +0.08, -0.83 to +1.02; CSL -1.07, -3.03 to +0.90), so another
+league does not need xG. PinnAPI's one request already carries every league, and CSL's
+odds-api.io key is idle until the season restarts. Whether Duel's old price is still there
+when Pinnacle lands needs no model at all. Not built: it is a new capture, the owner's call.
+
+F3 now has three looks instead of one, so a bad rule can be dropped by round 6 or 12.
+
+**Corrected later on 2026-12-23: "Duel first" is solid on 31 matches, not 60.** The 60 only
+compare our two capture times. Checked against the unpriced sightings, one by one
+(`research/anchor_value/duel_first_check.csv`):
+
+| | matches |
+|---|---|
+| A. Pinnacle seen unpriced more than 6 hours after Duel's price | 31 |
+| B. seen unpriced after it, by less | 6 |
+| C. never seen unpriced after it, or the two within 1.5 hours | 22 |
+| D. wrong: Guadalajara v Monterrey, 6 December, opened together (D48) | 1 |
+
+The "39" above is 38: Club America v Monterrey was counted on a sighting made after
+Pinnacle's price. Every sighting here is The Odds API's, seen 4.5 hours late once, so even
+A is evidence and not proof. On A alone, acting at once makes +11.0% on 10 bets (-5.1 to
++35.4), +0.3% without the best one; waiting, at Duel's old price, +18.7% on 8 (+2.7 to
++45.1), +6.1%. The decision stands.
+
+**The owner checked the seven weak ones by hand on 2026-12-23** and accepted the 31 on the
+evidence above. Four are right (Puebla v Atlante, Atletico San Luis v Necaxa, Queretaro v
+Leon, and Toluca v Cruz Azul on 3 December). Two are wrong: before Cruz Azul v Toluca (6
+December) and the second leg of the final (14 December) Pinnacle had an earlier price we
+did not capture. With D48's that makes A 35, B 0, C 22, D 3 (kickoffs in UTC).
+
+`scripts/7_checked_list.py` reruns the comparison from the file. On the 35, acting at once
+is +11.0% on 10 bets (-5.1 to +35.4), +0.3% without the best; waiting, at Duel's old price,
++18.7% on 8 (+2.7 to +45.1), +6.1%. The four added matches hold no bet. Nothing changes.
+
+**All three wrong ones carry the proof `observed`**, on a false "unpriced" from The Odds
+API, and two of them were winning edges. What that does to the threshold is in D52. On this
+branch Liga MX no longer takes that provider's "unpriced" (D49). CSL's anchor still does.
+
+## D60 — PinnAPI takes Liga MX's openers, The Odds API stays behind it: the overlap measured.
+
+**Verdict 2026-12-23: switch, as D49 built it.** This measures D49 on everything the two
+feeds recorded together, 4 to 14 December: `pinnacle_shadow.csv`, the capture history and
+605 run logs. It is thin: two openings can be timed, both legs of the final. **On this date
+the switch is on the branch only; `main` still reads Liga MX's anchor from The Odds API.**
+
+**PinnAPI was never the later one** (UTC):
+
+| | PinnAPI | The Odds API | later by |
+|---|---|---|---|
+| Final, leg 1 | 7 Dec 15:41 | "unpriced" at 16:01, quoted by 18:01 | 20 min to 2 h 20 min |
+| Final, leg 2 | 11 Dec 08:21 | 11 Dec 10:01 | 1 h 40 min |
+
+Leg 1 is the provider's own lateness. Leg 2 is explained by asking it every two hours
+against every twenty minutes. The semifinals opened before the shadow ran, so they are no
+evidence for PinnAPI. It also priced leg 2 on 7 December at 08:41 (2.09 / 3.20 / 3.72),
+under the match's earlier date, and had no Liga MX listing at 09:01. The Odds API was not
+asked in between. That may be the earlier price the owner found by hand (D59).
+
+**Its prices are Pinnacle's, as far as can be seen.** Taken in the same tick they are
+identical (2.20 / 3.40 / 3.34), and Guadalajara v Monterrey agrees 3 h 20 min apart.
+Unexplained: Cruz Azul v Toluca at 1.51 on 4 December, where The Odds API had 1.70 the day
+before and 1.74 at the close. Nothing else was captured near that time.
+
+**It goes dark without saying so.** 15 of 262 polls (6%) returned no events with
+`stale=False`, all between 10 December 22:21 and 11 December 08:01, for up to about three
+hours running. The smallest healthy listing was 1,070, so `MIN_SOCCER_EVENTS` = 300 catches
+all 15. This is why The Odds API stays as the fallback, prices only (D49).
+
+**Not decided by this.** Closing lines stay on The Odds API. CSL does too: there is no
+PinnAPI record of a CSL opening, so compare the two when its season restarts. Liga MX's
+Clausura round 1 is the first live test: prices arrive, club names map, and openers earn
+`observed`.

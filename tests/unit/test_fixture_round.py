@@ -62,6 +62,6 @@ def test_a_signal_id_now_joins_the_result_id_for_the_same_match(tmp_path):
     from datetime import date
     # What publish.public.results_payload builds from matches.csv's Round and the
     # kickoff's local date for the same match.
-    result_id = make_fixture_id(config.code, config.season, "15", date(2026, 10, 30),
+    result_id = make_fixture_id(config.code, "Apertura 2026", "15", date(2026, 10, 30),
                                 "FC Juarez", "Queretaro")
     assert fixture_id(config, fixture) == result_id

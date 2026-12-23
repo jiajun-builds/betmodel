@@ -222,6 +222,24 @@ def _report_unmapped(config: LeagueConfig, source: str, *pairs) -> None:
             teams.report_unmapped(config.id, source, raw)
 
 
+def season_label(event: dict, listed_under: str, labels, kickoff: datetime,
+                 timezone_name: str) -> str:
+    """"Clausura 2027": the tournament the event names, and its local year.
+
+    **From the event, not from the season it is listed under.** SofaScore filed
+    the whole 2026-27 year as one season called "Liga MX, Apertura 2026" (id
+    96191), Clausura included, and labelling by the season put 153 Clausura 2027
+    fixtures on the list as Apertura 2026, round 1 beside a round 1 already
+    played. The event's own ``tournament.name`` still says which half it is.
+
+    The year is the one it is played in, because that is what the history holds;
+    SofaScore's spelling of it has been "25/26" and "2026" for the same column.
+    """
+    name = str((event.get("tournament") or {}).get("name") or "").casefold()
+    phase = next((l for l in labels if str(l).casefold() in name), listed_under)
+    return f"{str(phase).title()} {kickoff.astimezone(ZoneInfo(timezone_name)).year}"
+
+
 def _from_sofascore(config: LeagueConfig, source: SourceConfig,
                     kinds: tuple[str, ...] = ("last", "next")) -> list[Match]:
     from betmodel.providers.sofascore import (
@@ -239,10 +257,7 @@ def _from_sofascore(config: LeagueConfig, source: SourceConfig,
             log.warning("no seasons for tournament %s", tournament)
             continue
         season_id = seasons[0]["id"]
-        # "Apertura 2026", not "Apertura". The history stores the year, and a
-        # label without it collapses every edition of the tournament into one.
-        year = str(seasons[0].get("year") or "").strip()
-        season_label = f"{str(label).title()} {year}".strip()
+        labels = tuple(source.require("tournaments"))
         for kind in kinds:
             for event in client.season_events(int(tournament), season_id, kind):
                 kickoff = _from_timestamp(event.get("startTimestamp"))
@@ -256,7 +271,9 @@ def _from_sofascore(config: LeagueConfig, source: SourceConfig,
                     continue
                 home_goals, away_goals = event_goals(event)
                 matches.append(Match(
-                    season=season_label, round=round_label(event),
+                    season=season_label(event, str(label), labels, kickoff,
+                                        config.timezone),
+                    round=round_label(event),
                     kickoff=kickoff, home=home, away=away,
                     home_goals=home_goals, away_goals=away_goals,
                     finished=status_finished((event.get("status") or {}).get("type")),

@@ -207,6 +207,10 @@ jobs:
           THE_ODDS_API_KEY_CSL: ${{ secrets.THE_ODDS_API_KEY_CSL }}
           THE_ODDS_API_KEY_LIGAMX: ${{ secrets.THE_ODDS_API_KEY_LIGAMX }}
           FORCE: ${{ steps.plan.outputs.force }}
+          # Liga MX's Pinnacle openers (D49). The folder lets this job's steps
+          # share one PinnAPI response instead of each spending a request.
+          PINNAPI_KEY: ${{ secrets.PINNAPI_KEY }}
+          PINNAPI_SNAPSHOT_DIR: ${{ runner.temp }}
           # Leagues discovery just added fixtures to: their books are asked now,
           # not at their next interval, so a pairing priced within the hour is
           # still seen unpriced first (D46). Written by the CLI from league ids.
@@ -242,6 +246,8 @@ jobs:
           THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
           THE_ODDS_API_KEY_CSL: ${{ secrets.THE_ODDS_API_KEY_CSL }}
           THE_ODDS_API_KEY_LIGAMX: ${{ secrets.THE_ODDS_API_KEY_LIGAMX }}
+          PINNAPI_KEY: ${{ secrets.PINNAPI_KEY }}
+          PINNAPI_SNAPSHOT_DIR: ${{ runner.temp }}
         run: betmodel ${{ steps.plan.outputs.league }} capture-anchor
              ${{ inputs.dry_run && '--dry-run' || '' }}
 
@@ -254,7 +260,8 @@ jobs:
           paths: data
 
       # Pinnacle as PinnAPI shows it, beside The Odds API, so the two can be
-      # compared before PinnAPI is trusted with the anchor (D48). Writes only
+      # compared before PinnAPI is trusted with the anchor (D48). Liga MX's anchor
+      # has moved (D49), so this now watches CSL alone. Writes only
       # pinnacle_shadow.csv, which nothing that decides reads, and so it may fail
       # without failing the tick. Asked off its interval whenever the books were:
       # a Fetch, a discovery, or a price that just landed.
@@ -263,6 +270,7 @@ jobs:
         continue-on-error: true
         env:
           PINNAPI_KEY: ${{ secrets.PINNAPI_KEY }}
+          PINNAPI_SNAPSHOT_DIR: ${{ runner.temp }}
           FORCE: ${{ steps.plan.outputs.force }}
           DISCOVERED: ${{ steps.discover.outputs.discovered }}
         run: betmodel ${{ steps.plan.outputs.league }} capture-shadow

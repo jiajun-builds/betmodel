@@ -114,10 +114,10 @@ def rescue(
     # behind the same silence the rescue was written to break.
     if stats.get("refused"):
         log.error(
-            "%s: %d edge(s) stranded and the anchor could not be bought -- %s is "
-            "under its quota floor. No code change fixes this; the account needs "
-            "credit, and until it has some this league is also losing closing "
-            "lines, which are unrecoverable.",
+            "%s: %d edge(s) stranded and the anchor could not be bought -- %s "
+            "refused or could not answer; the warnings above say which. If it is "
+            "the Odds API account under its floor, no code change fixes it, and "
+            "this league is also losing closing lines, which are unrecoverable.",
             league, len(stranded), anchor.provider,
         )
         return {"stranded": len(stranded), "fetched": 0, **stats}

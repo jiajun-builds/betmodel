@@ -42,6 +42,10 @@ on:
       anchor_books:
         description: Regions to ask The Odds API which bookmakers it carries (e.g. eu,uk)
         default: ""
+      movements:
+        description: Ask odds-api.io for Duel's price path on past openers (about 20 requests)
+        type: boolean
+        default: false
       quota_only:
         description: Only report each account's remaining allowance. Spends nothing.
         type: boolean
@@ -80,8 +84,15 @@ jobs:
           THE_ODDS_API_KEY_LIGAMX: ${{ secrets.THE_ODDS_API_KEY_LIGAMX }}
         run: python scripts/check_quota.py
 
+      - name: Price path of past openers
+        if: ${{ inputs.movements }}
+        env:
+          ODDS_API_IO_KEY_LIGAMX: ${{ secrets.ODDS_API_IO_KEY_LIGAMX }}
+          ODDS_API_IO_KEY_CSL: ${{ secrets.ODDS_API_IO_KEY_CSL }}
+        run: python scripts/probe_movements.py "${{ inputs.league }}"
+
       - name: Event listing
-        if: ${{ !inputs.quota_only }}
+        if: ${{ !inputs.quota_only && !inputs.movements }}
         env:
           ODDS_API_IO_KEY_CSL: ${{ secrets.ODDS_API_IO_KEY_CSL }}
           ODDS_API_IO_KEY_LIGAMX: ${{ secrets.ODDS_API_IO_KEY_LIGAMX }}

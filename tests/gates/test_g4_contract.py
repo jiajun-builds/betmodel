@@ -8,14 +8,17 @@ gate checks the properties a consumer is entitled to assume.
 from __future__ import annotations
 
 import json
+import pathlib
 from datetime import datetime, timezone
 
+import pandas as pd
 import pytest
 
 from betmodel.config import available_leagues, load_all, load_league
 from betmodel.publish import contract, public
 from betmodel.signals.engine import build_signals, make_fixture_id
 
+GOLDEN = pathlib.Path(__file__).parents[1] / "golden"
 AT = datetime(2026, 8, 28, 12, 0, tzinfo=timezone.utc)
 
 
@@ -33,8 +36,22 @@ def _has_model(league: str) -> bool:
     return os.path.exists(_paths.for_league(league).simulations_csv)
 
 
+def _frozen_fixtures(inputs: pathlib.Path, folder: pathlib.Path) -> str:
+    """The fixtures the frozen captures priced and had not kicked off by ``AT``.
+
+    From the captures, because CSL's frozen list predates ``kickoff_utc``.
+    """
+    seen = pd.read_csv(inputs / "odds_capture_history.csv", dtype=str)
+    seen = seen[pd.to_datetime(seen["commence_time"], utc=True) > AT]
+    listed = seen.drop_duplicates(["home_team", "away_team", "commence_time"])
+    path = folder / "upcoming.csv"
+    pd.DataFrame({"Home": listed["home_team"], "Away": listed["away_team"],
+                  "kickoff_utc": listed["commence_time"]}).to_csv(path, index=False)
+    return str(path)
+
+
 @pytest.fixture(scope="module")
-def published():
+def published(tmp_path_factory):
     payloads = {}
     skipped = []
     for league in available_leagues():
@@ -42,7 +59,15 @@ def published():
             skipped.append(league)
             continue
         config = load_league(league)
-        signals = build_signals(league, config, now=AT)
+        # The frozen fixtures and prices, not the live ones: in the off-season no
+        # league has a quote, and three of these gates then had nothing to check
+        # and failed. The model is the live one.
+        inputs = GOLDEN / league / "inputs"
+        signals = build_signals(
+            league, config, now=AT,
+            fixtures_path=_frozen_fixtures(inputs, tmp_path_factory.mktemp(league)),
+            history_path=str(inputs / "odds_capture_history.csv"),
+            watch_path=str(inputs / "capture_watch.csv"))
         payloads[league] = {
             "signals": public.signals_payload(config, signals, AT),
             "results": public.results_payload(league, config, AT),
@@ -177,7 +202,7 @@ def test_signals_and_results_build_identity_the_same_way():
     config = load_league("ligamx")
     from datetime import date
     built = make_fixture_id(
-        config.code, config.season, "6", date(2026, 8, 28), "Necaxa", "Cruz Azul"
+        config.code, "Apertura 2026", "6", date(2026, 8, 28), "Necaxa", "Cruz Azul"
     )
     assert built == "MEX-apertura-2026-6-2026-08-28-necaxa-cruz-azul"
 

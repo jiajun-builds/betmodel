@@ -15,10 +15,26 @@ calibrates them. Each season is then scored three ways:
 
 It imports the recipe rather than restating it -- the fit, the blend, the devig
 and the draw anchor -- because a copy is free to drift, and five copies of the
-fit once agreed on a 27% error. The replay has two known gaps against
-production. Historical openers carry no capture proof, so `require_price_proof`
-is not applied. Fixtures with no Pinnacle opener are priced raw rather than
-refused, which is how the uncalibrated rule was measured in D31.
+fit once agreed on a 27% error.
+
+**Once the league's capture began, the anchor is admitted as the engine admits
+it.** Such a fixture is anchored only by the captured opener
+`engine._anchor_admission` accepts -- `observed` after `ANCHOR_PROOF_CUTOVER`,
+any proof (`legacy`) before it, or an exemption -- and a fixture left without
+one does not bet, as production publishes it `unanchored`. Before this, the
+replay read every opener in the match table, `window` ones included, and priced
+an unanchored fixture raw. In Liga MX's Duel replay every bet came from exactly
+those fixtures, so the tally that decides the unpause (D35) was counting bets
+production could never make.
+
+The boundary is the first capture and not the cutover, because the cutover only
+sets how strong the proof must be; refusing an unanchored fixture has no date.
+
+Earlier fixtures keep the historical replay, its gaps included: their openers
+carry no capture proof, so `require_price_proof` is not applied, and a fixture
+with no Pinnacle opener is priced raw rather than refused, which is how the
+uncalibrated rule was measured in D31. ``score(..., anchor_gate=False)`` replays
+every fixture that way, which is what the research recorded before this used.
 
     python scripts/walkforward.py csl --xi 0.004
     python scripts/walkforward.py ligamx --blend 0.5 --start 2024-01-01
@@ -44,10 +60,14 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 from betmodel import paths  # noqa: E402
 from betmodel.config import load_league  # noqa: E402
 from betmodel.config.schema import LeagueConfig  # noqa: E402
+from betmodel.dates import local_matchday  # noqa: E402
 from betmodel.dates import parse_date_only_series  # noqa: E402,F401  (tests use it)
 from betmodel.models import auxiliary, team_offset  # noqa: E402
 from betmodel.models.poisson import Outcome  # noqa: E402
+from betmodel.odds import capture_store, capture_watch  # noqa: E402
+from betmodel.odds.reduce import collapse_opens  # noqa: E402
 from betmodel.signals import debias  # noqa: E402
+from betmodel.signals import engine  # noqa: E402
 from betmodel.signals.ev import devig  # noqa: E402
 from betmodel.xg.blend import recompute  # noqa: E402
 
@@ -160,29 +180,75 @@ def _prices(row, prefix: str, phase: str):
     return odds if all(pd.notna(o) and o > 1.0 for o in odds) else None
 
 
+def _live_kickoff(row, gate_from):
+    """The kickoff, when it falls under the engine's anchor gate; else None."""
+    kickoff = pd.to_datetime(row.get("kickoff_utc"), utc=True, errors="coerce")
+    if pd.isna(kickoff) or gate_from is None or kickoff < gate_from:
+        return None
+    return kickoff
+
+
+def _admitted_anchor(league: str, config: LeagueConfig, row, kickoff, opens: dict):
+    """The anchor production would calibrate this fixture with, or None.
+
+    The captured opener, not the match table's copy of it: the table keeps any
+    opener with a proof, `window` included, and the engine refuses `window`
+    after the cutover. A private helper of the engine's, used rather than
+    restated for the same reason the fit is.
+    """
+    book = config.signals.debias.anchor_book
+    day = local_matchday(kickoff.to_pydatetime(), config.timezone)
+    record = opens.get((row["Home"], row["Away"], day, book))
+    if record is None or not engine._anchor_admission(
+            (league, row["Home"], row["Away"], day, book), record):
+        return None
+    return (record["home_odds"], record["draw_odds"], record["away_odds"])
+
+
 def score(league: str, config: LeagueConfig, frame: pd.DataFrame,
-          book: str | None = None) -> pd.DataFrame:
+          book: str | None = None, *, anchor_gate: bool = True,
+          opens: dict | None = None, gate_from=None) -> pd.DataFrame:
     """One row per fixture: calibrated probabilities, the close, and any bet.
 
     ``book`` replays the rule on that one bet book's prices, rather than on the
     best of all of them -- how a league earns back a book it was paused on (D35).
+
+    ``anchor_gate`` applies the engine's anchor admission to fixtures kicking off
+    from ``gate_from`` on; see the module docstring. ``opens`` is the captured
+    openers keyed as `reduce.collapse_opens` keys them, and ``gate_from`` the
+    moment capture began; each is read from the league's capture files when not
+    given.
     """
     anchor = config.odds.book(config.signals.debias.anchor_book).schema_prefix \
         if config.signals.debias.anchor_book else None
     books = [b.schema_prefix for b in config.odds.bet_books
              if b.schema_prefix and (book is None or b.key == book)]
     signals = config.signals
+    gated = anchor_gate and anchor is not None
+    if gated and opens is None:
+        opens = collapse_opens(league, config)
+    if gated and gate_from is None:
+        gate_from = capture_watch.watching_since(capture_store.load_history(
+            paths.for_league(league).capture_history_csv))
     rows = []
     for _, row in frame.iterrows():
         raw = (row["raw_h"], row["raw_d"], row["raw_a"])
-        opener = _prices(row, anchor, "open") if anchor else None
-        probs, _ = debias.apply(raw, signals.debias, anchor_odds=opener)
+        kickoff = _live_kickoff(row, gate_from) if gated else None
+        if kickoff is not None:
+            opener = _admitted_anchor(league, config, row, kickoff, opens)
+        else:
+            opener = _prices(row, anchor, "open") if anchor else None
+        probs, method = debias.apply(raw, signals.debias, anchor_odds=opener)
+        # As `engine._decide`: judged on the wrong probabilities, so never a bet.
+        unanchored = (kickoff is not None
+                      and signals.debias.method == debias.MARKET_ANCHOR
+                      and method != debias.MARKET_ANCHOR)
         close_odds = _prices(row, "pinnacle", "close")
         close = devig(close_odds) if close_odds else None
         out = {"season": row["Season"], "result": RESULT[row["Res"]],
                "p_h": probs[0], "p_d": probs[1], "p_a": probs[2],
                "c_h": np.nan, "c_d": np.nan, "c_a": np.nan, "clv": np.nan, "pnl": np.nan,
-               "side": ""}
+               "side": "", "unanchored": unanchored}
         if close:
             out.update(c_h=close[0], c_d=close[1], c_a=close[2])
             # The rule, as `engine._decide` applies it: best price per side,
@@ -199,7 +265,8 @@ def score(league: str, config: LeagueConfig, frame: pd.DataFrame,
                 pick = max(best, key=lambda i: probs[i] * best[i])
                 odds = best[pick]
                 fires = (
-                    probs[pick] * odds - 1.0 > signals.ev_min
+                    not unanchored
+                    and probs[pick] * odds - 1.0 > signals.ev_min
                     and (signals.odds_cap is None or odds <= signals.odds_cap)
                     and row["evidence"] >= signals.min_team_evidence
                 )
@@ -230,6 +297,7 @@ def report(scored: pd.DataFrame) -> pd.DataFrame:
         low, high = _interval(bets["clv"].to_numpy())
         return {
             "fixtures": len(group), "with_close": len(closed),
+            "unanchored": int(group["unanchored"].sum()),
             "xent_close": float(-(target * np.log(share)
                                   + (1 - target) * np.log(1 - share)).mean()),
             "log_loss": float(-np.log(taken).mean()),

@@ -418,3 +418,19 @@ def test_a_dry_run_reports_a_finished_season_and_writes_nothing(tmp_path, monkey
                     dry_run=True)
     assert stats["season_complete"] == 1
     assert len(pd.read_csv(tmp_path / "upcoming.csv")) == 1
+
+
+def test_a_season_is_the_tournament_the_event_names_not_the_one_it_is_filed_under():
+    """SofaScore filed all of 2026-27 under a season called Apertura 2026, and the
+    153 Clausura 2027 fixtures were listed, round 1 upward, as Apertura 2026."""
+    from datetime import datetime, timezone
+    from betmodel.fixtures.sync import season_label
+    labels, zone = ("apertura", "clausura"), "America/Mexico_City"
+    at = lambda *a: datetime(*a, tzinfo=timezone.utc)
+    named = lambda name: {"tournament": {"name": name}}
+    assert season_label(named("Liga MX, Clausura"), "apertura", labels,
+                        at(2027, 1, 9, 1), zone) == "Clausura 2027"
+    assert season_label(named("Liga MX, Apertura"), "apertura", labels,
+                        at(2026, 12, 14, 2), zone) == "Apertura 2026"
+    # An event that does not say keeps the tournament it was listed under.
+    assert season_label({}, "clausura", labels, at(2026, 1, 10), zone) == "Clausura 2026"

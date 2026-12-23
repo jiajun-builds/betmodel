@@ -40,7 +40,9 @@ them is the most expensive mistake available in this repo.
 | **Pinnacle closing price** | after the fact, for CLV. The closing line is the market's final word and the yardstick for whether the strategy has edge | a 15-minute window before kickoff |
 
 **Nothing between open and close is captured.** It is neither bet into nor
-calibrated against.
+calibrated against. One exception: Liga MX asks Duel again
+when Pinnacle's opener lands (`bet_requote.csv`, D51) and judges the edge on that
+answer, because Duel's opener is often days old by then (D56).
 
 The board's **Fetch** button runs the opening-price capture for one league now
 instead of at its interval (D45). It is the same capture, under the same proof,
@@ -71,7 +73,8 @@ once. Do not add a filter to one side.
 
 EV above zero is not an edge. The model has error and the vig is a wall, so a
 threshold (CSL 0.20, Liga MX 0.10) selects edges large enough to survive both.
-The number is a backtest result, not a taste, which is also why calibrating
+CSL's number is a backtest result, not a taste; Liga MX's is Betano's and failed
+its test at Duel, so the league is paused (D52). Either way, calibrating
 differently invalidates it.
 
 ## Things that will bite you
@@ -80,6 +83,14 @@ differently invalidates it.
 line exists only while the bookmaker shows it and no provider sells opener
 history at any tier, so `data/<league>/odds_capture_history.csv` is append-only
 and committed. A model can be refitted; a missed price cannot be bought back.
+
+**"No provider sells opener history" is not true of every provider.** The Odds API
+sells snapshots of Pinnacle (untried). odds-api.io documents a price path that names
+Duel, but returned 404 for all 17 finished matches asked (D57). What we did not capture is still gone until one is.
+
+**Pinnacle does not wait for our schedule.** The anchor watches the whole league and
+remembers when each match was first priced (`pinnacle_listing.json`, D54), so a
+knockout pairing or a wrong date no longer costs the proof.
 
 **The anchor's proof is checked, and it is the strictest gate in the tool.**
 `reduce.py` derives a `proof` for every opening price via
@@ -117,12 +128,17 @@ five-minute tick.**
 
 **The Odds API is hours late with Pinnacle, and a late "unpriced" forges the
 proof.** On 2026-12-04 Pinnacle opened a semifinal at 09:31; The Odds API still
-listed it unpriced at 12:01, and the 14:01 capture passed as `observed`. PinnAPI
-is being watched beside it in the shadow (`capture-shadow`,
-`pinnacle_shadow.csv`, D48) to measure that lag before the anchor moves.
+listed it unpriced at 12:01, and the 14:01 capture passed as `observed`. **Liga
+MX's anchor reads PinnAPI now (D49)**, every 20 minutes, with The Odds API as the
+fallback while PinnAPI is blind: the fallback's price is taken, its "unpriced" never
+is. PinnAPI does not flag its own outages -- an empty feed says `stale: false` -- so
+a listing under 300 events is an outage and a healthy one without the league is a
+real sighting. CSL's anchor is still The Odds API, with PinnAPI in the shadow
+(`capture-shadow`, `pinnacle_shadow.csv`, D48).
 
-**The two providers have opposite economics.** odds-api.io bills 500 per *day* per
-league; each Odds API account bills 500 per *month*. Polling them at one rate
+**The providers have opposite economics.** odds-api.io bills 500 per *day* per
+league; each Odds API account bills 500 per *month*; PinnAPI allows 100 a *day* for
+everything, and one request is the whole soccer listing. Polling them at one rate
 either starves the cheap one or drains the expensive one. See D25 in
 `docs/DECISIONS.md`.
 
@@ -148,6 +164,10 @@ that was cancelled. Four fixtures were doing exactly that, one from six weeks
 earlier. It is a *day* and not a kickoff on purpose: providers nudge kickoff
 times by minutes, and a key that treats drift as a new fixture sends the capture
 to write today's mid-market line into an open slot.
+
+**So does an unpriced sighting (D50).** `capture_watch.csv` was keyed without the day,
+and 15 of Liga MX's openers were certified by a sighting of the pair's *next*
+meeting, made after the price. A sighting later than the price proves nothing.
 
 **A rescheduled fixture cannot inherit its old opener's proof, and should not.**
 It re-enters the pending set under its new date with nothing on file, so it is

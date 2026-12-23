@@ -41,6 +41,7 @@ from betmodel.config import load_league
 from betmodel.config.schema import LeagueConfig
 from betmodel.dates import local_matchday, parse_date_only_series
 from betmodel.odds import capture_store, capture_watch, provenance
+from betmodel.odds.capture_open import FALLBACK_REASON_SUFFIX
 
 log = logging.getLogger(__name__)
 
@@ -102,17 +103,27 @@ def _prepared(history: pd.DataFrame, config: LeagueConfig) -> pd.DataFrame:
 PROOF_GAP_INTERVALS = 2.5
 
 
-def _proof_gap(config: LeagueConfig, book: str) -> pd.Timedelta | None:
+def _proof_gap(config: LeagueConfig, book: str, source: str = "",
+               reason: str = "") -> pd.Timedelta | None:
     """The tolerated silence for one book, or None when it is not polled.
 
     None means the old, unchecked behaviour, which is correct for a book whose
     opens nobody polls for: there is no cadence to measure a gap against.
+
+    **By the cadence that took the price.** ``source`` is the row's provider. An
+    anchor that moved from a two-hourly provider to a twenty-minute one (D49)
+    would otherwise have every opener already on file re-judged by a gap nobody
+    was polling at, and lose the proof it had earned. A row the fallback took
+    *since* the move says so in its ``reason`` and is held to the primary's gap:
+    the last sighting it is measured from is the primary's.
     """
     for candidate in config.odds.books:
         if candidate.key == book and candidate.poll_interval_minutes:
-            return pd.Timedelta(
-                minutes=candidate.poll_interval_minutes * PROOF_GAP_INTERVALS
-            )
+            minutes = candidate.poll_interval_minutes
+            if (candidate.fallback_provider and source == candidate.fallback_provider
+                    and FALLBACK_REASON_SUFFIX not in reason):
+                minutes = candidate.fallback_interval_minutes
+            return pd.Timedelta(minutes=minutes * PROOF_GAP_INTERVALS)
     return None
 
 
@@ -167,7 +178,9 @@ def collapse_opens(
             home=home, away=away, bookmaker=book,
             captured_at=first["_at"], kickoff=kickoff,
             watched=watched, since=since, horizon=horizon,
-            watched_last=watched_last, max_gap=_proof_gap(config, str(book)),
+            watched_last=watched_last, matchday=str(day),
+            max_gap=_proof_gap(config, str(book), str(first.regions),
+                               str(first.capture_reason)),
         )
         out[(str(home), str(away), str(day), str(book))] = {
             "home_odds": float(first.home_odds),
@@ -249,8 +262,9 @@ def build_records(
                 home=home, away=away, bookmaker=first.bookmaker,
                 captured_at=first["_at"], kickoff=kickoff,
                 watched=watched, since=since, horizon=horizon,
-                watched_last=watched_last,
-                max_gap=_proof_gap(config, str(first.bookmaker)),
+                watched_last=watched_last, matchday=str(day),
+                max_gap=_proof_gap(config, str(first.bookmaker), str(first.regions),
+                                   str(first.capture_reason)),
             )
             record["open_proof"] = proof
             record["open_trusted"] = bool(proof)
