@@ -56,9 +56,10 @@ def world(tmp_path, monkeypatch):
         def __init__(self, *_, **__):
             self.requests = 0
 
-        def upcoming_events(self, *_, **__):
+        def upcoming_events(self, days, **__):
             self.requests += 1; w.spent += 1; w.listings += 1
-            return list(w.events)
+            return [e for e in w.events
+                    if e["id"] == "canary" or pd.Timestamp(e["date"]) <= w.now + timedelta(days=days)]
 
         def iter_batches(self, ids):
             return [ids[i:i + 10] for i in range(0, len(ids), 10)]
@@ -100,6 +101,16 @@ def test_an_opener_is_banked_on_the_tick_after_it_appears(world):
     world.day(ticks=20)
     (row,) = world.history().itertuples()
     assert row.fetched_at == "2027-01-04T01:05:45Z"
+
+
+def test_duel_is_watched_three_weeks_out_and_the_listing_reaches_as_far(world):
+    """D60. Either limit left at the league's fortnight hides the fixture."""
+    world.rounds(1)                                    # first kickoff 9 January, 10:00
+    world.day(start=datetime(2026, 12, 20, tzinfo=timezone.utc), ticks=3)
+    assert world.asked["0-0"] == 3
+    world.asked.clear()
+    world.day(start=datetime(2026, 12, 18, tzinfo=timezone.utc), ticks=3)
+    assert not world.asked
 
 
 def test_an_unlisted_pairing_is_looked_for_again_soon(world):

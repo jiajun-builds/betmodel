@@ -611,6 +611,18 @@ def test_every_exemption_states_what_was_examined():
         assert ex.blind_hours > 0, key
 
 
+def _remembered(league, home, away, day):
+    from betmodel import paths, teams
+    from betmodel.odds import pinnacle_listing
+    names = teams.for_league(league)
+    for e in pinnacle_listing.load(paths.for_league(league).pinnacle_listing_json)["events"]:
+        if (names.to_standard(e["home"]), names.to_standard(e["away"]), e["matchday"]) == (home, away, day):
+            return {**dict(zip(("home_odds", "draw_odds", "away_odds"), e["odds"])),
+                    "captured_at": datetime.fromisoformat(e["first_priced_at"].replace("Z", "+00:00")),
+                    "proof": "observed" if e["last_absent_at"] else "window"}
+    return None
+
+
 def test_every_exemption_still_matches_the_data_it_was_written_against():
     """A pin that has quietly detached is doing nothing, and looks identical to
     one that is working. Reducing the real capture history is what tells them
@@ -624,6 +636,10 @@ def test_every_exemption_still_matches_the_data_it_was_written_against():
         if league not in by_league:
             by_league[league] = reduce_module.collapse_opens(league, load_league(league))
         anchor = by_league[league].get((home, away, day, book))
+        if anchor is None:
+            # Not adopted yet: the league listing still holds it, and that is the
+            # row the capture will bank (D54).
+            anchor = _remembered(league, home, away, day)
         assert anchor is not None, f"{league} {home} v {away} {day}: no anchor on file"
         assert anchor["captured_at"] == ex.captured_at, f"{home} v {away}: captured_at moved"
         held = (anchor["home_odds"], anchor["draw_odds"], anchor["away_odds"])

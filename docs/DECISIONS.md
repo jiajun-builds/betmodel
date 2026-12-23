@@ -2573,3 +2573,29 @@ all 15. This is why The Odds API stays as the fallback, prices only (D49).
 PinnAPI record of a CSL opening, so compare the two when its season restarts. Liga MX's
 Clausura round 1 is the first live test: prices arrive, club names map, and openers earn
 `observed`.
+
+## D60 — Round 1's Pinnacle prices count as observed, on the owner's word; Duel is watched from 21 days.
+
+**PinnAPI's first live listing, 2026-12-23 13:21 UTC, already had all nine round 1 matches
+of Clausura 2027 priced**, 16.5 to 18.5 days ahead. The round before a season has no
+previous round to wait for, so D39's lead times do not describe it. Nothing of ours saw
+them unpriced, so the gate would have refused all nine.
+
+**The owner checked by hand that Pinnacle posted the round at 09:43 that morning, and asked
+for the price we hold to count as observed, this once.** Done with the existing pinned
+exemption (`ANCHOR_PROOF_EXEMPTIONS`): one price, taken at one moment, per match. They
+calibrate exactly like an observed opener and are published as `exempt`. Each lapses if the
+match moves to another day or the price on file is not the one listed at 13:21.
+
+What this rests on, plainly: the price is up to 3.6 hours later than the opener and may have
+moved in between. 09:43 is read as UTC. It is not a precedent: the bar for an exemption
+is that *we* stopped watching, and here the book was already quoting.
+
+They count in the forward test of `research/ligamx_threshold/PLAN.md`, which takes what the
+engine admits. None can enter F3, which needs Duel to post first.
+
+**Duel had not posted the round when the owner looked the same day, and we were not looking.**
+Its window was the league's 14 days, and five of its 150 openers were taken more than 13
+days out, so that edge was already near. It is 21 now, and the odds-api.io listing reaches as far as the book that asks for
+most; before, it stopped at the league's 14 whatever a book's own window said. The daily
+ceiling is per tick and stays 432.

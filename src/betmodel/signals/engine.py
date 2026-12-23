@@ -315,6 +315,38 @@ ANCHOR_PROOF_EXEMPTIONS: dict[tuple[str, str, str, str, str], AnchorExemption] =
     ),
 }
 
+#: Clausura 2027, round 1: ``(home, away, local matchday, odds)`` as first listed.
+_CLAUSURA_2027_ROUND_1 = (
+    ("Atlante", "Queretaro", "2027-01-08", (2.21, 3.52, 3.21)),
+    ("Atlas", "Leon", "2027-01-08", (2.38, 3.48, 2.94)),
+    ("FC Juarez", "Cruz Azul", "2027-01-08", (4.91, 4.47, 1.5988)),
+    ("Atletico San Luis", "UNAM Pumas", "2027-01-09", (2.56, 3.46, 2.72)),
+    ("Tigres UANL", "Santos Laguna", "2027-01-09", (1.8621, 3.9, 3.91)),
+    ("Club America", "Necaxa", "2027-01-09", (1.4695, 4.94, 5.86)),
+    ("Tijuana", "Guadalajara", "2027-01-09", (3.62, 3.54, 2.04)),
+    ("Toluca", "Puebla", "2027-01-10", (1.3333, 5.75, 7.67)),
+    ("Pachuca", "Monterrey", "2027-01-10", (2.32, 3.53, 3.01)),
+)
+#: **The owner's decision (D60), and outside the bar above**: here the book was
+#: already quoting when we first looked. What stands in for our sighting is the
+#: owner's own, of when the round went up.
+ANCHOR_PROOF_EXEMPTIONS.update({
+    ("ligamx", home, away, day, "pinnacle"): AnchorExemption(
+        captured_at=datetime(2026, 12, 23, 13, 21, 14, tzinfo=timezone.utc),
+        odds=odds,
+        last_seen_unpriced=datetime(2026, 12, 23, 9, 43, tzinfo=timezone.utc),
+        why=(
+            "The owner checked by hand on 2026-12-23 that Pinnacle posted round 1 "
+            "at 09:43 that morning, and asked for the price we hold to count as "
+            "observed this once. It is the first one PinnAPI gave us, at 13:21:14Z "
+            "on its first live listing for this league, so it is up to 3.6 hours "
+            "later than the opener and may have moved from it. 09:43 is the posting "
+            "time as reported, not a sighting of ours, and is read as UTC."
+        ),
+    )
+    for home, away, day, odds in _CLAUSURA_2027_ROUND_1
+})
+
 #: Why an anchor was admitted, published so a consumer can tell the cases apart.
 ANCHOR_OBSERVED = capture_watch.OBSERVED
 ANCHOR_EXEMPT = "exempt"

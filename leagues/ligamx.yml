@@ -172,6 +172,10 @@ odds:
       # The nine soonest fixtures every tick, on the request the listing used to
       # take. Same 432-a-day ceiling. See D55.
       fast_interval_minutes: 5
+      # Pinnacle put Clausura 2027's round 1 up 16.6 days ahead, before the
+      # league's 14 days had us asking Duel. The daily ceiling is per tick, not
+      # per fixture, so looking further costs none of it. See D60.
+      lookahead_days: 21
       schema_prefix: duel
     - key: pinnacle
       label: Pinnacle

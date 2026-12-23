@@ -566,8 +566,11 @@ def _capture_oddsapiio(
             events = None
     if events is None:
         try:
+            # As far as the furthest-looking book that is owed one: a listing cut at
+            # the league's own lookahead would hide what a longer one asks about.
             events = client.upcoming_events(
-                config.odds.open.lookahead_days,
+                max(b.lookahead_days or config.odds.open.lookahead_days
+                    for p in pending for b in p.missing),
                 slugs=_slug_order(client.league_slugs, pending),
                 accept=ours,
             )
