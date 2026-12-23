@@ -26,13 +26,22 @@ from betmodel.odds import capture_open as co
 from betmodel.odds import capture_status as cs
 from betmodel.odds.capture_store import HISTORY_COLUMNS
 
-LIGAMX = load_league("ligamx")
+def _windowed(config, days=11):
+    """``config`` with a Pinnacle window shorter than Duel's, which is what D47 is about.
+
+    Liga MX's own is as long as Duel's since D61; CSL's is not."""
+    books = tuple(dataclasses.replace(b, lookahead_days=days) if b.key == "pinnacle" else b
+                  for b in config.odds.books)
+    return dataclasses.replace(config, odds=dataclasses.replace(config.odds, books=books))
+
+
+LIGAMX = _windowed(load_league("ligamx"))
 PINNACLE = LIGAMX.odds.book("pinnacle")
 DUEL = LIGAMX.odds.book("duel")
 
 #: 12:10 UTC: Duel (every 10 minutes) is due, Pinnacle (every 20) is not.
 NOW = datetime(2026, 12, 2, 12, 10, tzinfo=timezone.utc)
-#: 12.6 days out: inside Duel's 14-day window, outside Pinnacle's 11.
+#: 12.6 days out: inside Duel's window, outside a Pinnacle one of 11 days.
 FAR = "2026-12-15T02:00:00Z"
 #: 5.6 days out: inside both.
 NEAR = "2026-12-08T02:00:00Z"

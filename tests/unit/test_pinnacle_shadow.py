@@ -27,7 +27,7 @@ def _on_the_odds_api(config):
     """Liga MX as it stood in the shadow: a league whose anchor is on PinnAPI is
     not shadowed (D49), and these fixtures are Liga MX's."""
     books = tuple(
-        dataclasses.replace(b, provider="theoddsapi", fallback_provider="",
+        dataclasses.replace(b, provider="theoddsapi", fallback_provider="", lookahead_days=11,
                             fallback_interval_minutes=None) if b.key == "pinnacle" else b
         for b in config.odds.books)
     return dataclasses.replace(config, odds=dataclasses.replace(config.odds, books=books))

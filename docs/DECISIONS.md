@@ -2599,3 +2599,19 @@ Its window was the league's 14 days, and five of its 150 openers were taken more
 days out, so that edge was already near. It is 21 now, and the odds-api.io listing reaches as far as the book that asks for
 most; before, it stopped at the league's 14 whatever a book's own window said. The daily
 ceiling is per tick and stays 432.
+
+## D61 — Pinnacle's price reaches the board, and is filed when it is seen.
+
+The owner looked for round 1's Pinnacle prices on the tracker and they were not there,
+though PinnAPI had shown them to us an hour before. Two gaps, and either one hid them.
+
+- **No Pinnacle price was ever published.** `signals.json` quotes only the books we bet at,
+  and `meta.json`'s capture entry said when the opener was taken, not what it was. The
+  tracker already had a row waiting for it. The entry carries `odds` now, for every book.
+  Display only: the anchor is still never a price to take.
+- **The opener was remembered, not filed.** `pinnacle_listing.json` (D54) holds what Pinnacle
+  showed first, and it entered the capture history only once the match came inside Pinnacle's
+  11 days. That window was set to save a monthly allowance (D39). PinnAPI answers for the
+  whole league in one request, so there it saved nothing. It is 21 days, like Duel's.
+
+A price filed earlier is the same price: it keeps the time it was first listed.

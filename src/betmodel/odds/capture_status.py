@@ -11,7 +11,9 @@ and `capture_watch.csv`; it never feeds a signal, a proof or a calibration.
 Statuses, per (fixture, book):
 
 ``open``
-    An opening price is on file. ``captured_at`` is when it was taken.
+    An opening price is on file. ``captured_at`` is when it was taken and ``odds``
+    is the price, for every book: `signals.json` quotes only the books we bet at,
+    so without it the anchor's opener was published nowhere.
 ``unpriced``
     Asked inside the book's window and not yet quoting. ``last_checked_at`` is
     the latest sighting.
@@ -55,8 +57,8 @@ def _utc(moment) -> str | None:
 
 def _opened_at(
     config: LeagueConfig, history_path: str
-) -> dict[tuple[str, str, str, str], pd.Timestamp]:
-    """``(home, away, local matchday, book) -> when its open was taken``."""
+) -> dict[tuple[str, str, str, str], tuple[pd.Timestamp | None, dict]]:
+    """``(home, away, local matchday, book) -> (when its open was taken, its odds)``."""
     history = capture_store.load_history(history_path)
     if history.empty:
         return {}
@@ -65,18 +67,24 @@ def _opened_at(
                               format="ISO8601", errors="coerce")
     fetched = pd.to_datetime(opens["fetched_at"], utc=True,
                              format="ISO8601", errors="coerce")
-    out: dict[tuple[str, str, str, str], pd.Timestamp] = {}
-    for home, away, book, kickoff, at in zip(
-        opens["home_team"], opens["away_team"], opens["bookmaker"], kickoffs, fetched
+    prices = [pd.to_numeric(opens[f"{side}_odds"], errors="coerce")
+              for side in ("home", "draw", "away")]
+    out: dict[tuple[str, str, str, str], tuple[pd.Timestamp | None, dict]] = {}
+    for home, away, book, kickoff, at, *line in zip(
+        opens["home_team"], opens["away_team"], opens["bookmaker"], kickoffs, fetched,
+        *prices
     ):
         if pd.isna(kickoff):
             continue
         key = (str(home), str(away),
                local_matchday(kickoff.to_pydatetime(), config.timezone), str(book))
+        odds = {side: None if pd.isna(price) else float(price)
+                for side, price in zip(("home", "draw", "away"), line)}
+        held = out.get(key)
         if pd.isna(at):
-            out.setdefault(key, None)
-        elif out.get(key) is None or at < out[key]:
-            out[key] = at
+            out.setdefault(key, (None, odds))
+        elif held is None or held[0] is None or at < held[0]:
+            out[key] = (at, odds)
     return out
 
 
@@ -111,11 +119,12 @@ def capture_status(
         for book in config.odds.polled_books:
             entry = {"book": book.key, "role": book.role, "status": "",
                      "captured_at": None, "last_checked_at": None,
-                     "window_opens_at": None}
+                     "window_opens_at": None, "odds": None}
             key = (fixture.home, fixture.away, day, book.key)
             if key in opened:
                 entry["status"] = STATUS_OPEN
-                entry["captured_at"] = _utc(opened[key])
+                at, entry["odds"] = opened[key]
+                entry["captured_at"] = _utc(at)
             else:
                 days = book.lookahead_days or config.odds.open.lookahead_days
                 opens_at = fixture.kickoff - timedelta(days=days)

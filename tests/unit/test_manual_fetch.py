@@ -148,12 +148,14 @@ def test_each_book_reports_where_it_stands(tmp_path):
     first = {b["book"]: b for b in by_fixture[("Toluca", "Cruz Azul")]["books"]}
     assert first["duel"]["status"] == cs.STATUS_OPEN
     assert first["duel"]["captured_at"] == "2026-12-01T09:00:00Z"
+    assert first["duel"]["odds"] == {"home": 2.0, "draw": 3.4, "away": 3.6}
+    assert first["pinnacle"]["odds"] is None, "no price is not a price"
     assert first["pinnacle"]["status"] == cs.STATUS_UNPRICED
     assert first["pinnacle"]["last_checked_at"] == "2026-12-02T11:00:00Z"
 
     later = {b["book"]: b for b in by_fixture[("Cruz Azul", "Toluca")]["books"]}
     assert later["pinnacle"]["status"] == cs.STATUS_OUTSIDE
-    assert later["pinnacle"]["window_opens_at"] == "2026-12-20T02:00:00Z"  # 11 days out
+    assert later["pinnacle"]["window_opens_at"] == "2026-12-10T02:00:00Z"  # 21 days out
     assert later["duel"]["status"] == cs.STATUS_OUTSIDE
 
 

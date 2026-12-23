@@ -143,9 +143,10 @@ either starves the cheap one or drains the expensive one. See D25 in
 `docs/DECISIONS.md`.
 
 **The open lookahead is per book now.** The league-wide value (21 days for CSL,
-14 for Liga MX) is the default, and Pinnacle overrides it — 8 for CSL, 11 for
-Liga MX. A longer window spent the monthly allowance asking questions whose
-answer was known. Duel's is 21 (D60). A shorter one goes blind after an international break.
+14 for Liga MX) is the default. Pinnacle overrides it with 8 for CSL, where a
+longer window spent the monthly allowance asking questions whose answer was
+known. For Liga MX both Duel (D60) and Pinnacle (D61) look 21 days out: neither
+provider bills by the question. A shorter one goes blind after an international break.
 Pinnacle prices a whole *round* at once, so a fixture is not priced "about 7
 days out". The window has to reach the round's last match before the round goes
 up, or that match is never seen unpriced and its anchor is refused (D39). A
