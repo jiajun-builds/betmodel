@@ -28,8 +28,10 @@ opening now.
 
 from __future__ import annotations
 
+import json
 import logging
 import math
+import os
 from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta, timezone
 
@@ -39,7 +41,7 @@ from betmodel import paths, teams
 from betmodel.dates import local_matchday, stamp
 from betmodel.config.schema import BookConfig, LeagueConfig
 from betmodel.fixtures.upcoming import Fixture, load_upcoming
-from betmodel.odds import capture_store, capture_watch
+from betmodel.odds import capture_store, capture_watch, pinnacle_listing
 from betmodel.providers import http, oddsapiio, pinnapi, theoddsapi
 
 log = logging.getLogger(__name__)
@@ -75,6 +77,9 @@ class Haul:
     requests: int = 0
     #: Taken from a fallback provider; says so in ``capture_reason``.
     fallback: bool = False
+    #: Openers read back from the league listing's memory (D54): each row with the
+    #: sighting that proves it and when that was. Written under their own times.
+    recalled: list[tuple[dict, tuple[str, str, str, str], str]] = field(default_factory=list)
 
 
 @dataclass(frozen=True)
@@ -260,6 +265,31 @@ MANUAL_REASON_SUFFIX = " (manual fetch)"
 #: tolerated gap, not by the slower cadence the fallback once ran at.
 FALLBACK_REASON_SUFFIX = " (fallback provider)"
 
+#: And for an opener the league listing had seen before our schedule asked (D54).
+#: Followed by when it was adopted, which is when a signal could first exist.
+RECALLED_REASON_SUFFIX = " from the league listing, adopted"
+
+#: How near a fixture, ahead or just played, keeps the league listing watched while
+#: nothing is pending. The liguilla's pairings are drawn after the round before.
+SEASON_AHEAD_DAYS = 14
+SEASON_BEHIND_DAYS = 14
+
+
+def _in_season(league: str, now: datetime, history_path: str | None,
+               fixtures_path: str | None) -> bool:
+    lp = paths.for_league(league)
+    ahead = now + timedelta(days=SEASON_AHEAD_DAYS)
+    if any(now < f.kickoff <= ahead
+           for f in load_upcoming(fixtures_path or lp.upcoming_fixtures_csv)):
+        return True
+    history = capture_store.load_history(history_path or lp.capture_history_csv)
+    if history.empty:
+        return False
+    kickoffs = pd.to_datetime(history["commence_time"], utc=True, format="ISO8601",
+                              errors="coerce")
+    return bool(((kickoffs <= now)
+                 & (kickoffs > now - timedelta(days=SEASON_BEHIND_DAYS))).any())
+
 
 #: The timer's dispatch grid. Must match the Worker's cron in
 #: ``tools/capture-timer/wrangler.toml``: the pacing below snaps the clock back to
@@ -314,7 +344,7 @@ def books_due(
     slot = minutes - (minutes % TIMER_TICK_MINUTES)
     due = tuple(
         b for b in books_for(config, provider)
-        if slot % b.poll_interval_minutes == 0
+        if slot % (b.fast_interval_minutes or b.poll_interval_minutes) == 0
     )
     log.debug("%s: %02d:%02d resolves to slot %02d:%02d, due: %s",
               provider, now.hour, now.minute, slot // 60, slot % 60,
@@ -362,6 +392,45 @@ def _slug_order(slugs: tuple[str, ...], pending: list[Pending]) -> list[str]:
     """
     playoffs_first = any(_knockout(p.fixture) for p in pending)
     return sorted(slugs, key=lambda slug: ("playoffs" in slug) != playoffs_first)
+
+
+#: How old a remembered listing may be. Fixtures join it days or weeks ahead.
+LISTING_MAX_MINUTES = 60
+#: And while a pending fixture is missing from it, as a new pairing is at first.
+LISTING_RETRY_MINUTES = 20
+
+
+def _remembered_events(path: str, now: datetime) -> dict | None:
+    """The last listing bought, ``{"at": datetime, "events": [...]}``, or ``None`` (D55).
+
+    A poll used to buy the listing every time to learn ids that change about once a
+    week, and that was a third or more of what it spent.
+    """
+    try:
+        with open(path, encoding="utf-8") as handle:
+            doc = json.load(handle)
+        at = datetime.fromisoformat(doc["listed_at"].replace("Z", "+00:00"))
+        events = [{k: str(e[k]) for k in ("id", "home", "away", "date")}
+                  for e in doc["events"]]
+    except FileNotFoundError:
+        return None
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        log.warning("%s unreadable (%s); listing again", os.path.basename(path), exc)
+        return None
+    # Too old to trust at any price: a match may have moved. Asking about it by a
+    # stale date is how a price ends up under the wrong meeting.
+    if not timedelta(0) <= now - at <= timedelta(minutes=2 * LISTING_MAX_MINUTES):
+        return None
+    return {"at": at, "events": events}
+
+
+def _remember_events(path: str, events: list[dict], now: datetime) -> None:
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as handle:
+        json.dump({"listed_at": stamp(now), "events": [
+            {k: str(e.get(k) or "") for k in ("id", "home", "away", "date")}
+            for e in events]}, handle, indent=0, ensure_ascii=False)
+        handle.write("\n")
 
 
 def _canary(events: list[dict], targets: set[str], now: datetime) -> str | None:
@@ -453,6 +522,8 @@ def _capture_oddsapiio(
     now: datetime,
     dry_run: bool,
     haul: Haul | None = None,
+    events_path: str | None = None,
+    forced: bool = True,
 ) -> tuple[list[dict], list[tuple[str, str, str, str]], int]:
     haul = Haul() if haul is None else haul
     if dry_run:
@@ -477,16 +548,37 @@ def _capture_oddsapiio(
             for e in listing
         )
 
-    try:
-        events = client.upcoming_events(
-            config.odds.open.lookahead_days,
-            slugs=_slug_order(client.league_slugs, pending),
-            accept=ours,
-        )
-    finally:
-        # Read off the client, never counted here: the listing walks the
-        # league's slugs and is one request or several. See `requests` there.
-        haul.requests = client.requests
+    fast = not forced and any(b.fast_interval_minutes for b in config.odds.bet_books)
+    events_path = events_path or paths.for_league(league).oddsapiio_events_json
+    minutes = now.hour * 60 + now.minute
+    slot = minutes - minutes % TIMER_TICK_MINUTES
+    #: A tick only the fast interval brought here: one request, soonest fixtures.
+    between = fast and all(
+        slot % b.poll_interval_minutes for p in pending for b in p.missing
+        if b.poll_interval_minutes)
+    events = _remembered_events(events_path, now) if fast else None
+    if events is not None and not between:
+        named = {(mapping.to_standard(e["home"]), mapping.to_standard(e["away"]))
+                 for e in events["events"]}
+        unlisted = [p for p in pending if p.fixture.key not in named]
+        age = (now - events["at"]).total_seconds() / 60
+        if age >= LISTING_MAX_MINUTES - 1 or (unlisted and age >= LISTING_RETRY_MINUTES - 1):
+            events = None
+    if events is None:
+        try:
+            events = client.upcoming_events(
+                config.odds.open.lookahead_days,
+                slugs=_slug_order(client.league_slugs, pending),
+                accept=ours,
+            )
+        finally:
+            # Read off the client, never counted here: the listing walks the
+            # league's slugs and is one request or several. See `requests` there.
+            haul.requests = client.requests
+        if fast and events:
+            _remember_events(events_path, events, now)
+    else:
+        events = events["events"]
 
     by_key: dict[tuple[str, str], list[dict]] = {}
     unmapped: list[str] = []
@@ -542,6 +634,10 @@ def _capture_oddsapiio(
 
     fetched_at = stamp(now)
     budget = config.odds.open.max_requests
+    if fast:
+        # Two on the book's own slot and one between, so ten minutes cost what a
+        # ten-minute poll was already allowed: 3, or 432 a day of the key's 500.
+        budget = min(budget, 1 if between else 2)
 
     ids = [str(event.get("id")) for _, event in matched]
     matched_by_id = {str(event.get("id")): (p, event) for p, event in matched}
@@ -553,6 +649,14 @@ def _capture_oddsapiio(
         size = oddsapiio.MULTI_BATCH_SIZE - 1
         batches = (ids[i:i + size] + [canary] for i in range(0, len(ids), size))
         log.info("%s/oddsapiio: canary event %s rides with each batch", league, canary)
+    if fast:
+        # The soonest fixtures are the ones about to open, so they are asked every
+        # tick. Whatever is left of a slot's budget goes round the others in turn:
+        # in order, the last ones would never be reached.
+        batches = list(batches)
+        first, rest = batches[:1], batches[1:]
+        turn = (slot // 10) % len(rest) if rest else 0
+        batches = first + rest[turn:] + rest[:turn]
     #: Fixtures in a batch the endpoint answered with nothing at all. See below.
     blank: list[str] = []
     done = 0
@@ -825,6 +929,7 @@ def _capture_pinnapi(
     now: datetime,
     dry_run: bool,
     haul: Haul | None = None,
+    listing_path: str | None = None,
 ) -> tuple[list[dict], list[tuple[str, str, str, str]], int]:
     """Pinnacle's openers from PinnAPI. One request covers every league.
 
@@ -849,6 +954,11 @@ def _capture_pinnapi(
     mapping = teams.for_league(league)
     events = pinnapi.league_events(payload, league_id=provider.get("league_id"),
                                    league_name=provider.get("league_name"))
+    listing_path = listing_path or paths.for_league(league).pinnacle_listing_json
+    listing = pinnacle_listing.remember(
+        pinnacle_listing.load(listing_path), events, now=now,
+        day_of=lambda starts: _event_matchday(starts, zone))
+    pinnacle_listing.save(listing_path, listing)
     withheld: set[tuple[str, str]] = set()
     if not events:
         wanted = {p.fixture.key for p in pending}
@@ -891,8 +1001,32 @@ def _capture_pinnapi(
         event = next((e for e in mine if pinnapi.moneyline(e)), None)
         owed = [b for b in p.missing if b in books]
         if event is not None:
+            day = local_matchday(fixture.kickoff, zone)
+            first = pinnacle_listing.first_priced(
+                listing, mine, day)
+            if first is not None and first["first_priced_at"] < fetched_at:
+                # Pinnacle opened this before our schedule was asking about it, and
+                # the listing's memory saw that happen. The opener is that price at
+                # that time, not today's.
+                log.info("%s/pinnapi: %s was first priced at %s, before it was being "
+                         "asked about; that price is the opener", league, fixture.label,
+                         first["first_priced_at"])
+                home_odds, draw_odds, away_odds = first["odds"]
+                haul.recalled += [(
+                    _row(fixture=fixture, book=book, fetched_at=first["first_priced_at"],
+                         event={"id": first["event_id"], "home": first["home"],
+                                "away": first["away"]},
+                         prices={"home_odds": home_odds, "draw_odds": draw_odds,
+                                 "away_odds": away_odds,
+                                 "last_update": first["first_priced_at"]}),
+                    _sighting(fixture, book, config), first["last_absent_at"])
+                    for book in owed]
+                continue
             home_odds, draw_odds, away_odds = pinnapi.moneyline(event)
             for book in owed:
+                if first is not None and first["last_absent_at"]:
+                    haul.recalled.append(
+                        ({}, _sighting(fixture, book, config), first["last_absent_at"]))
                 haul.rows.append(_row(
                     fixture=fixture, book=book, fetched_at=fetched_at,
                     event={"id": event.get("event_id"), "home": event.get("home"),
@@ -1021,6 +1155,8 @@ def capture_opens(
     history_path: str | None = None,
     watch_path: str | None = None,
     fixtures_path: str | None = None,
+    listing_path: str | None = None,
+    events_path: str | None = None,
 ) -> dict[str, int]:
     """One capture tick. Returns what it did.
 
@@ -1038,6 +1174,12 @@ def capture_opens(
         raise ValueError(f"unknown capture trigger {trigger!r}; one of {TRIGGERS}")
     now = now or datetime.now(timezone.utc)
     lp = paths.for_league(league)
+    # Beside the history in use, so a replay on copies never writes the live ones.
+    beside = os.path.dirname(history_path) if history_path else lp.root
+    listing_path = listing_path or os.path.join(
+        beside, os.path.basename(lp.pinnacle_listing_json))
+    events_path = events_path or os.path.join(
+        beside, os.path.basename(lp.oddsapiio_events_json))
     history_path = history_path or lp.capture_history_csv
     watch_path = watch_path or lp.capture_watch_csv
     stats = {"pending": 0, "captured": 0, "appended": 0, "unpriced": 0,
@@ -1082,7 +1224,8 @@ def capture_opens(
                 opened=opened,
             )
             stats["pending"] += len(pending)
-            if not pending:
+            if not pending and not (provider == "pinnapi" and not dry_run and _in_season(
+                    league, now, history_path, fixtures_path)):
                 log.info("%s/%s: nothing pending, spending nothing", league, provider)
                 continue
             haul = Haul()
@@ -1090,11 +1233,12 @@ def capture_opens(
             try:
                 if provider == "oddsapiio":
                     rows, unpriced, used = _capture_oddsapiio(
-                        league, config, pending, now=now, dry_run=dry_run, haul=haul)
+                        league, config, pending, now=now, dry_run=dry_run, haul=haul,
+                        events_path=events_path, forced=ignore_schedule)
                 elif provider == "pinnapi":
                     rows, unpriced, used = _capture_pinnapi(
                         league, config, pending, books, now=now, dry_run=dry_run,
-                        haul=haul)
+                        haul=haul, listing_path=listing_path)
                 else:
                     rows, unpriced, used = _capture_theoddsapi(
                         league, config, pending, books, now=now, dry_run=dry_run,
@@ -1152,7 +1296,8 @@ def capture_opens(
                           len(haul.rows), len(haul.unpriced))
                 raise
     finally:
-        all_rows = [r for h in hauls for r in h.rows]
+        recalled = [x for h in hauls for x in h.recalled]
+        all_rows = [r for h in hauls for r in h.rows] + [r for r, _, _ in recalled if r]
         all_unpriced = [u for h in hauls for u in h.unpriced]
         stats["requests"] = sum(h.requests for h in hauls)
         stats["captured"] = len(all_rows)
@@ -1163,6 +1308,17 @@ def capture_opens(
                     all_unpriced, path=watch_path,
                     observed_at=stamp(now),
                 )
+            for _, sighting, seen_at in recalled:
+                if seen_at:
+                    capture_watch.record_recalled(sighting, path=watch_path,
+                                                  observed_at=seen_at)
+            for row, _, _ in recalled:
+                if row:
+                    _, appended = capture_store.append_snapshots(
+                        pd.DataFrame([row]), path=history_path, snapshot_type="open",
+                        capture_reason=(f"first-seen open price @ {row['fetched_at']}"
+                                        f"{RECALLED_REASON_SUFFIX} {stamp(now)}"))
+                    stats["appended"] += appended
             for fallback in (False, True):
                 rows = [r for h in hauls if h.fallback is fallback for r in h.rows]
                 if not rows:

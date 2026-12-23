@@ -42,6 +42,7 @@ from betmodel.dates import local_matchday
 from betmodel.fixtures.upcoming import Fixture, load_upcoming
 from betmodel.odds import capture_watch
 from betmodel.odds import reduce as reduce_module
+from betmodel.odds import requote as requote_module
 from betmodel.signals import debias as debias_module
 from betmodel.signals.ev import expected_value
 
@@ -371,6 +372,7 @@ def build_signals(
     history_path: str | None = None,
     watch_path: str | None = None,
     team_stats_path: str | None = None,
+    requote_path: str | None = None,
 ) -> list[Signal]:
     """Every upcoming fixture that some book has priced.
 
@@ -388,6 +390,13 @@ def build_signals(
         league, config, history_path=history_path, watch_path=watch_path
     )
     anchor_key = config.signals.debias.anchor_book
+    default_requotes = paths.for_league(league).bet_requote_csv
+    if history_path:      # a replay on frozen captures must not read live re-quotes
+        default_requotes = os.path.join(os.path.dirname(history_path),
+                                        os.path.basename(default_requotes))
+    requoted = requote_module.latest(
+        requote_path or default_requotes
+    ) if config.odds.open.requote_after_anchor else {}
 
     signals: list[Signal] = []
     fixtures = fixtures_path or paths.for_league(league).upcoming_fixtures_csv
@@ -454,6 +463,12 @@ def build_signals(
             record = opens.get((fixture.home, fixture.away, day, book.key))
             if record is None:
                 continue  # no price is not a price
+            # What the book was offering when the anchor landed, where its opener
+            # was already old by then. The edge is judged on a price that could be
+            # taken when the edge first existed; the opener's proof still stands
+            # for having watched this market from the start (D56).
+            record = {**record, **requoted.get(
+                (fixture.home, fixture.away, day, book.key), {})}
             for side in ("home", "draw", "away"):
                 odds = record[f"{side}_odds"]
                 value = expected_value(probabilities[_side_index(side)], odds)

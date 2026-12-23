@@ -193,6 +193,26 @@ def record_unpriced(
     return len(deduped)
 
 
+def record_recalled(sighting: tuple[str, str, str, str], *, path: str,
+                    observed_at: str) -> None:
+    """An unpriced sighting made earlier, before the fixture was being asked about (D54).
+
+    Only ever *adds*: the first sighting may move earlier and the last later. The
+    fixture's own sightings, if it has any, are as good as this one.
+    """
+    frame = load_watch(path)
+    if not frame.empty:
+        hit = frame[KEY_COLUMNS].apply(tuple, axis=1) == tuple(map(str, sighting))
+        if hit.any():
+            row = frame.index[hit][0]
+            first, last = "first_seen_unpriced_at", "last_seen_unpriced_at"
+            frame.loc[row, first] = min(frame.loc[row, first], observed_at)
+            frame.loc[row, last] = max(frame.loc[row, last], observed_at)
+            frame.to_csv(path, index=False, encoding="utf-8")
+            return
+    record_unpriced([sighting], path=path, observed_at=observed_at)
+
+
 def watching_since(history: pd.DataFrame) -> pd.Timestamp | None:
     """The earliest moment we ever captured anything for this league.
 

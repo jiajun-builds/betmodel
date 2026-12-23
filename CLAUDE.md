@@ -40,9 +40,9 @@ them is the most expensive mistake available in this repo.
 | **Pinnacle closing price** | after the fact, for CLV. The closing line is the market's final word and the yardstick for whether the strategy has edge | a 15-minute window before kickoff |
 
 **Nothing between open and close is captured.** It is neither bet into nor
-calibrated against. One exception, and it is a measurement: Liga MX asks Duel again
-when Pinnacle's opener lands (`bet_requote.csv`, D51), and nothing that decides
-reads it.
+calibrated against. One exception: Liga MX asks Duel again
+when Pinnacle's opener lands (`bet_requote.csv`, D51) and judges the edge on that
+answer, because Duel's opener is often days old by then (D56).
 
 The board's **Fetch** button runs the opening-price capture for one league now
 instead of at its interval (D45). It is the same capture, under the same proof,
@@ -83,6 +83,14 @@ differently invalidates it.
 line exists only while the bookmaker shows it and no provider sells opener
 history at any tier, so `data/<league>/odds_capture_history.csv` is append-only
 and committed. A model can be refitted; a missed price cannot be bought back.
+
+**"No provider sells opener history" is not true of every provider.** The Odds API
+sells snapshots of Pinnacle, and odds-api.io documents a price path that names Duel.
+Neither has been tried (D57). What we did not capture is still gone until one is.
+
+**Pinnacle does not wait for our schedule.** The anchor watches the whole league and
+remembers when each match was first priced (`pinnacle_listing.json`, D54), so a
+knockout pairing or a wrong date no longer costs the proof.
 
 **The anchor's proof is checked, and it is the strictest gate in the tool.**
 `reduce.py` derives a `proof` for every opening price via

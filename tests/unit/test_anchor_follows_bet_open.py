@@ -141,10 +141,10 @@ def _tick(monkeypatch, files, soft_rows, **kw):
     """Run one capture tick; return what the anchor provider was asked, if anything."""
     asked = {}
 
-    def soft(league, config, pending, *, now, dry_run, haul):
+    def soft(league, config, pending, *, now, dry_run, haul, **_):
         return list(soft_rows), [], 1
 
-    def anchor(league, config, pending, books, *, now, dry_run, haul):
+    def anchor(league, config, pending, books, *, now, dry_run, haul, **_):
         asked["books"] = tuple(b.key for b in books)
         asked["fixtures"] = [p.fixture.key for p in pending]
         return [], [], 1

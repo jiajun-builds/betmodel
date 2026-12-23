@@ -1,4 +1,4 @@
-"""Ask a bet book its price again when the anchor lands, and change nothing (D51).
+"""Ask a bet book its price again when the anchor lands (D51), and judge on it (D56).
 
 A signal exists from the moment Pinnacle's opener arrives, but it is priced on
 the bet book's *opener*, which may be days older. On the Liga MX record to
@@ -7,9 +7,9 @@ December 2026, 43% of Duel's openers were more than six hours old by then and
 the record can answer, so its CLV may be measured against a price nobody could
 have bet. This writes down what the book was actually offering at that moment.
 
-**It is a measurement.** Rows go to ``bet_requote.csv`` and nothing that decides
-reads them: not reduce, not the engine, not the board. The bet price of a signal
-is still the opener.
+**The engine judges the edge on it.** Rows go to ``bet_requote.csv``, and where one
+exists its price replaces the opener's in the signal. The match table and CLV
+research keep the opener: `reduce` does not read this.
 
 **Only where the opener is stale.** A book that opened with the anchor, or after
 it, needs no second look; its opener is the price that was on offer.
@@ -32,6 +32,7 @@ from betmodel import paths
 from betmodel.config.schema import LeagueConfig
 from betmodel.dates import local_matchday, stamp
 from betmodel.odds import capture_store
+from betmodel.odds.capture_open import RECALLED_REASON_SUFFIX
 from betmodel.providers import http, oddsapiio
 
 log = logging.getLogger(__name__)
@@ -56,6 +57,29 @@ def load(path: str) -> pd.DataFrame:
     return pd.read_csv(path, dtype=str, keep_default_na=False).reindex(columns=COLUMNS)
 
 
+def latest(path: str) -> dict[tuple[str, str, str, str], dict]:
+    """``(home, away, matchday, book) -> `` prices, in the shape `collapse_opens` uses."""
+    out = {}
+    for r in load(path).itertuples():
+        prices = [pd.to_numeric(v, errors="coerce")
+                  for v in (r.home_odds, r.draw_odds, r.away_odds)]
+        at = pd.to_datetime(r.requoted_at, utc=True, errors="coerce")
+        if pd.isna(at) or any(pd.isna(p) or p <= 1 for p in prices):
+            continue
+        out[(r.home_team, r.away_team, r.matchday, r.bookmaker)] = {
+            **dict(zip(("home_odds", "draw_odds", "away_odds"), map(float, prices))),
+            "captured_at": at, "last_update": r.last_update,
+        }
+    return out
+
+
+def _landed(row) -> pd.Timestamp:
+    """When we first held the anchor: its capture, or its adoption (D54)."""
+    _, found, adopted = str(row.capture_reason).partition(RECALLED_REASON_SUFFIX)
+    at = pd.to_datetime(adopted.strip(), utc=True, errors="coerce") if found else pd.NaT
+    return row.fetched_at if pd.isna(at) else at
+
+
 def wanted(config: LeagueConfig, history: pd.DataFrame, done: pd.DataFrame,
            now: datetime) -> list[dict]:
     """Bet-book openers that were already stale when the anchor landed just now."""
@@ -75,9 +99,9 @@ def wanted(config: LeagueConfig, history: pd.DataFrame, done: pd.DataFrame,
     opens = opens.drop_duplicates(key, keep="first")
 
     anchors = {
-        (r.home_team, r.away_team, r.matchday): r.fetched_at
+        (r.home_team, r.away_team, r.matchday): _landed(r)
         for r in opens[opens["bookmaker"] == config.signals.debias.anchor_book].itertuples()
-        if timedelta(0) <= now - r.fetched_at <= timedelta(minutes=WINDOW_MINUTES)
+        if timedelta(0) <= now - _landed(r) <= timedelta(minutes=WINDOW_MINUTES)
     }
     books = {b.key for b in config.odds.bet_books if b.provider == PROVIDER and b.poll_interval_minutes}
     have = set(done[key].itertuples(index=False, name=None))

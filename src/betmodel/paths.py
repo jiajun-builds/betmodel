@@ -168,6 +168,16 @@ class LeaguePaths:
         return os.path.join(self.root, "pinnacle_shadow.csv")
 
     @property
+    def pinnacle_listing_json(self) -> str:
+        """Pinnacle's openers for the whole league, known to our schedule or not (D54)."""
+        return os.path.join(self.root, "pinnacle_listing.json")
+
+    @property
+    def oddsapiio_events_json(self) -> str:
+        """The last odds-api.io event listing, so a poll need not buy it again (D55)."""
+        return os.path.join(self.root, "oddsapiio_events.json")
+
+    @property
     def bet_requote_csv(self) -> str:
         """What a bet book was offering when the anchor landed (D51).
 

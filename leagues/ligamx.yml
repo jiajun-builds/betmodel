@@ -169,6 +169,9 @@ odds:
       provider_name: Duel
       role: bet
       poll_interval_minutes: 10
+      # The nine soonest fixtures every tick, on the request the listing used to
+      # take. Same 432-a-day ceiling. See D55.
+      fast_interval_minutes: 5
       schema_prefix: duel
     - key: pinnacle
       label: Pinnacle

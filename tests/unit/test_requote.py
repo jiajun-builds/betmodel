@@ -1,4 +1,4 @@
-"""The bet book's price when the anchor lands: recorded once, deciding nothing (D51)."""
+"""The bet book's price when the anchor lands: recorded once, and judged on (D51, D56)."""
 
 from __future__ import annotations
 
@@ -90,8 +90,24 @@ def test_a_league_that_did_not_ask_for_it_spends_nothing(run):
     assert run(STALE, ANCHOR, config=load_league("csl"))[1].requests == 0
 
 
-def test_nothing_that_decides_reads_it():
+def test_an_anchor_recalled_from_the_listing_counts_from_when_it_was_adopted(run):
+    recalled = {**ANCHOR, "fetched_at": "2027-01-02T04:00:00Z", "capture_reason":
+                "first-seen open price @ 2027-01-02T04:00:00Z from the league listing, "
+                "adopted 2027-01-02T12:20:00Z"}
+    assert run(STALE, recalled)[0]["requoted"] == 1
+
+
+def test_latest_is_keyed_and_shaped_like_an_opener(run, tmp_path):
+    run(STALE, ANCHOR)
+    got = rq.latest(str(tmp_path / "bet_requote.csv"))
+    (key, value), = got.items()
+    assert key == ("FC Juarez", "Cruz Azul", "2027-01-08", "duel")
+    assert (value["home_odds"], value["away_odds"]) == (2.7, 2.6) and "proof" not in value
+
+
+def test_the_match_table_keeps_the_opener():
+    """The engine judges on the re-quote (D56); research and `matches.csv` do not."""
     src = Path(rq.__file__).resolve().parents[1]
     readers = {p.name for p in src.rglob("*.py")
-               if "bet_requote" in p.read_text() or "odds.requote" in p.read_text()}
-    assert readers == {"paths.py", "requote.py", "cli.py"}
+               if "bet_requote" in p.read_text() or "import requote" in p.read_text()}
+    assert readers == {"paths.py", "requote.py", "cli.py", "engine.py"}

@@ -50,7 +50,8 @@ outputs:
     value: ${{ steps.push.outputs.appended }}
   priced:
     description: >
-      "true" only when the pushed commit touched an odds_capture_history.csv --
+      "true" only when the pushed commit touched an odds_capture_history.csv or a
+      bet_requote.csv (the price a signal is judged on, D56) --
       a new price, not merely a refreshed unpriced sighting. Every polled tick
       rewrites capture_watch.csv, so `appended` is true on almost every tick;
       gating on it ran the anchor rescue (a billed request) and the republish
@@ -96,7 +97,7 @@ runs:
         # Decided before the rebase, from what this commit carries. Not `grep -q`:
         # under pipefail an early exit can SIGPIPE git and read as no match.
         priced=false
-        if git diff --cached --name-only | grep 'odds_capture_history\.csv$' > /dev/null; then
+        if git diff --cached --name-only | grep -E '(odds_capture_history|bet_requote)\.csv$' > /dev/null; then
           priced=true
         fi
 

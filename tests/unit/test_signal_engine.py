@@ -10,6 +10,7 @@ from __future__ import annotations
 import math
 from datetime import datetime, timezone
 
+import pandas as pd
 import pytest
 from scipy.optimize import brentq
 
@@ -454,6 +455,37 @@ def test_a_proven_anchor_still_calibrates(monkeypatch):
 
     built = engine.build_signals("csl", config)
     assert built and built[0].debias_method == debias.MARKET_ANCHOR
+
+
+def test_an_edge_that_was_gone_when_the_anchor_landed_is_not_an_edge(monkeypatch, tmp_path):
+    """Duel opened at 6.0 days before Pinnacle and was at 3.6 when Pinnacle opened (D56)."""
+    from betmodel.signals import engine
+
+    at = pd.Timestamp.now(tz="UTC").floor("s") - pd.Timedelta(minutes=10)
+    base = {"home_odds": 2.0, "draw_odds": 3.4, "away_odds": 4.0, "last_update": "",
+            "provenance": "", "lead_h": 120.0, "proof": "observed"}
+    config, row = load_league("ligamx"), _fixture_row()
+    day = local_matchday(row.kickoff, config.timezone)
+    monkeypatch.setattr(engine.reduce_module, "collapse_opens", lambda *_a, **_k: {
+        ("A", "B", day, "pinnacle"): {**base, "captured_at": at},
+        ("A", "B", day, "duel"): {**base, "away_odds": 6.0,
+                                  "captured_at": at - pd.Timedelta(days=3)}})
+    monkeypatch.setattr(engine, "load_upcoming", lambda *_a, **_k: [row])
+    monkeypatch.setattr(engine, "_model_probabilities",
+                        lambda *a, **k: {("A", "B"): (0.45, 0.28, 0.27)})
+    monkeypatch.setattr(engine, "team_evidence", lambda *_a, **_k: {})
+    path = tmp_path / "bet_requote.csv"
+
+    def judged():
+        built = engine.build_signals("ligamx", config, requote_path=str(path))[0]
+        quote = next(q for q in built.quotes if q.side == "away")
+        return built.state, quote.odds, quote.proof
+
+    assert judged() == ("paused", 6.0, "observed")              # the would-be bet
+    path.write_text(
+        "home_team,away_team,matchday,bookmaker,requoted_at,home_odds,draw_odds,away_odds\n"
+        f"A,B,{day},duel,{at.isoformat()},2.1,3.4,3.6\n")
+    assert judged() == (engine.STATE_NONE, 3.6, "observed")
 
 
 # --------------------------------------------------------------------------- #

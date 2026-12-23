@@ -122,3 +122,11 @@ at the re-quote, on the same bets; and the T4 comparison with the model's weight
 | fewer than 20 bets | stay paused; extend to Apertura 2027 and pool, without a new bar |
 
 Run once, after the Clausura final. No interim look decides anything.
+
+**Note, 2026-12-23, still before any price.** Production now judges the edge on the same
+price this test does (D56), and more anchors should be admitted (D54). Neither changes a
+rule above. F1 is not a powerful test: with the spread seen here, 25 to 30 bets resolve a
+mean CLV of about +0.11 and no less, so a true edge of a few points will most likely
+read as "extend". And the 25 to 30 assumes old Duel prices were still on offer: where
+Duel's price was fresh only 3 of 44 fixtures cleared 0.05, so F1 may well find fewer
+than 20. Why the first test failed is D57.

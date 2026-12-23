@@ -385,6 +385,10 @@ class BookConfig:
     #: Where to ask when ``provider`` cannot answer, and how often (D49). Its
     #: prices are taken; its silence is never recorded as an unpriced sighting.
     fallback_provider: str = ""
+    #: Ask about the soonest fixtures this often, between the full polls (D55).
+    #: ``poll_interval_minutes`` stays the interval every fixture is owed, and the
+    #: one the opener proof is judged by. odds-api.io books only.
+    fast_interval_minutes: int | None = None
     fallback_interval_minutes: int | None = None
     credential: str = "default"    # which API account to spend
     schema_prefix: str | None = None   # column prefix in matches.csv; None = store only
@@ -413,6 +417,13 @@ class BookConfig:
                 or self.fallback_interval_minutes % 5):
             raise ConfigError(f"{where}.fallback_interval_minutes must divide 1440 "
                               "evenly and be a multiple of 5")
+        if self.fast_interval_minutes is not None and (
+                self.provider != "oddsapiio" or not self.poll_interval_minutes
+                or self.fast_interval_minutes <= 0 or self.fast_interval_minutes % 5
+                or self.poll_interval_minutes <= self.fast_interval_minutes
+                or self.poll_interval_minutes % self.fast_interval_minutes):
+            raise ConfigError(f"{where}.fast_interval_minutes must be a multiple of 5 that "
+                              "divides a longer poll_interval_minutes, on odds-api.io")
         if self.poll_interval_minutes is not None:
             if self.poll_interval_minutes <= 0:
                 raise ConfigError(f"{where}.poll_interval_minutes must be > 0")
@@ -457,6 +468,10 @@ class BookConfig:
             fallback_interval_minutes=(
                 int(raw["fallback_interval_minutes"])
                 if raw.get("fallback_interval_minutes") is not None else None
+            ),
+            fast_interval_minutes=(
+                int(raw["fast_interval_minutes"])
+                if raw.get("fast_interval_minutes") is not None else None
             ),
             credential=str(raw.get("credential", "default")),
             schema_prefix=raw.get("schema_prefix", key),
@@ -514,7 +529,8 @@ class OpenConfig:
 
     lookahead_days: int = 21
     max_requests: int = 4
-    #: Ask the bet books again when the anchor lands. A measurement only (D51).
+    #: Ask the bet books again when the anchor lands, and judge the edge on the
+    #: answer instead of an opener that may be days old (D51, D56).
     requote_after_anchor: bool = False
 
     def __post_init__(self) -> None:
