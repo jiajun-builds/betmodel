@@ -85,8 +85,8 @@ history at any tier, so `data/<league>/odds_capture_history.csv` is append-only
 and committed. A model can be refitted; a missed price cannot be bought back.
 
 **"No provider sells opener history" is not true of every provider.** The Odds API
-sells snapshots of Pinnacle, and odds-api.io documents a price path that names Duel.
-Neither has been tried (D57). What we did not capture is still gone until one is.
+sells snapshots of Pinnacle (untried). odds-api.io documents a price path that names
+Duel, but returned 404 for all 17 finished matches asked (D57). What we did not capture is still gone until one is.
 
 **Pinnacle does not wait for our schedule.** The anchor watches the whole league and
 remembers when each match was first priced (`pinnacle_listing.json`, D54), so a

@@ -2397,6 +2397,9 @@ provider keeps openers:
 1. **odds-api.io's `/odds/movements`** documents an opening price, its time and later
    changes, and names Duel. If it answers for finished matches it says which of those
    edges were still there. `scripts/probe_movements.py` asks, read-only.
+   **Asked 2026-12-23: it does not.** All 17 finished matches tried, from August to the
+   final nine days earlier, returned 404. Not a 403, so the key was not what was
+   refused. Whether it answers for a match still to be played is untested.
 2. **The Odds API sells history**: snapshots every five minutes since September 2022,
    Liga MX included, on paid plans from $30 a month. It does not carry Duel. It could
    recover Pinnacle's openers for the 47, and for the Betano years D31 had to measure
