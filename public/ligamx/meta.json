@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "league": "ligamx",
- "generated_at": "2026-12-23T20:16:26Z",
+ "generated_at": "2026-12-23T20:19:06Z",
  "competition": {
   "code": "MEX",
   "name": "Liga MX",
@@ -35,7 +35,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-23T20:16:22Z",
+      "last_checked_at": "2026-12-23T20:19:01Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -66,7 +66,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-23T20:16:22Z",
+      "last_checked_at": "2026-12-23T20:19:01Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -97,7 +97,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-23T20:16:22Z",
+      "last_checked_at": "2026-12-23T20:19:01Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -128,7 +128,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-23T20:16:22Z",
+      "last_checked_at": "2026-12-23T20:19:01Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -159,7 +159,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-23T20:16:22Z",
+      "last_checked_at": "2026-12-23T20:19:01Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -190,7 +190,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-23T20:16:22Z",
+      "last_checked_at": "2026-12-23T20:19:01Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -221,7 +221,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-23T20:16:22Z",
+      "last_checked_at": "2026-12-23T20:19:01Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -252,7 +252,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-23T20:16:22Z",
+      "last_checked_at": "2026-12-23T20:19:01Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -283,7 +283,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-23T20:16:22Z",
+      "last_checked_at": "2026-12-23T20:19:01Z",
       "window_opens_at": null,
       "odds": null
      },
