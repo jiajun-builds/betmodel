@@ -2489,3 +2489,20 @@ odds-api.io key is idle until the season restarts. Whether Duel's old price is s
 when Pinnacle lands needs no model at all. Not built: it is a new capture, the owner's call.
 
 F3 now has three looks instead of one, so a bad rule can be dropped by round 6 or 12.
+
+**Corrected later on 2026-12-23: "Duel first" is solid on 31 matches, not 60.** The 60 only
+compare our two capture times. Checked against the unpriced sightings, one by one
+(`research/anchor_value/duel_first_check.csv`):
+
+| | matches |
+|---|---|
+| A. Pinnacle seen unpriced more than 6 hours after Duel's price | 31 |
+| B. seen unpriced after it, by less | 6 |
+| C. never seen unpriced after it, or the two within 1.5 hours | 22 |
+| D. wrong: Guadalajara v Monterrey, 6 December, opened together (D48) | 1 |
+
+The "39" above is 38: Club America v Monterrey was counted on a sighting made after
+Pinnacle's price. Every sighting here is The Odds API's, seen 4.5 hours late once, so even
+A is evidence and not proof. On A alone, acting at once makes +11.0% on 10 bets (-5.1 to
++35.4), +0.3% without the best one; waiting, at Duel's old price, +18.7% on 8 (+2.7 to
++45.1), +6.1%. The decision stands. The owner is checking the list by hand.
