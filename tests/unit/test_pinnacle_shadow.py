@@ -9,6 +9,7 @@ if a missing league, a stale feed or an unmapped name cannot pass for "unpriced"
 
 from __future__ import annotations
 
+import dataclasses
 import pathlib
 from datetime import datetime, timezone
 
@@ -22,7 +23,17 @@ from betmodel.odds import pinnacle_shadow as shadow
 from betmodel.odds.capture_store import HISTORY_COLUMNS
 from betmodel.providers import http, pinnapi
 
-LIGAMX = load_league("ligamx")
+def _on_the_odds_api(config):
+    """Liga MX as it stood in the shadow: a league whose anchor is on PinnAPI is
+    not shadowed (D49), and these fixtures are Liga MX's."""
+    books = tuple(
+        dataclasses.replace(b, provider="theoddsapi", fallback_provider="",
+                            fallback_interval_minutes=None) if b.key == "pinnacle" else b
+        for b in config.odds.books)
+    return dataclasses.replace(config, odds=dataclasses.replace(config.odds, books=books))
+
+
+LIGAMX = _on_the_odds_api(load_league("ligamx"))
 WORKFLOW = pathlib.Path(__file__).parents[2] / ".github/workflows/capture.yml"
 #: 12:00 UTC, on the 20-minute grid.
 NOW = datetime(2026, 12, 5, 12, 0, tzinfo=timezone.utc)

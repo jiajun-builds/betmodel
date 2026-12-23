@@ -136,7 +136,7 @@ def test_the_anchor_window_covers_a_whole_round_before_pinnacle_posts_it(tmp_pat
     ]
     pending = co.pending_fixtures(
         "ligamx", config,
-        books=co.books_for(config, "theoddsapi"),
+        books=(config.odds.book("pinnacle"),),
         now=last_unpriced,
         fixtures_path=_fixtures(tmp_path, round_11),
         history_path=_history(tmp_path, []),
@@ -594,7 +594,7 @@ def test_an_unnamed_event_that_cannot_be_the_fixture_withholds_nothing(
     """A side that maps to a different club rules the fixture out."""
     _, unpriced, _ = _run_anchor(
         monkeypatch, tmp_path, [_event("Unknown FC", "Shanghai Port")])
-    assert unpriced == [("Wuhan Three Towns", "Henan Songshan Longmen", "pinnacle")]
+    assert unpriced == [("Wuhan Three Towns", "Henan Songshan Longmen", "pinnacle", "2026-09-03")]
 
 
 def test_an_empty_response_still_records_the_sighting(monkeypatch, tmp_path, caplog):
@@ -606,7 +606,7 @@ def test_an_empty_response_still_records_the_sighting(monkeypatch, tmp_path, cap
     with caplog.at_level("INFO"):
         rows, unpriced, _ = _run_anchor(monkeypatch, tmp_path, [])
     assert rows == []
-    assert unpriced == [("Wuhan Three Towns", "Henan Songshan Longmen", "pinnacle")]
+    assert unpriced == [("Wuhan Three Towns", "Henan Songshan Longmen", "pinnacle", "2026-09-03")]
     assert "carried no events" in caplog.text
 
 
@@ -1023,7 +1023,7 @@ def test_a_pairing_listed_unpriced_on_another_day_is_still_unpriced(monkeypatch,
     event = _event("Wuhan Three Towns", "Henan Songshan Longmen")
     event["commence_time"] = "2026-09-05T11:00:00Z"
     _, unpriced, _ = _run_anchor(monkeypatch, tmp_path, [event])
-    assert unpriced == [("Wuhan Three Towns", "Henan Songshan Longmen", "pinnacle")]
+    assert unpriced == [("Wuhan Three Towns", "Henan Songshan Longmen", "pinnacle", "2026-09-03")]
 
 
 def test_a_quote_on_the_fixture_s_own_day_is_still_banked(monkeypatch, tmp_path):

@@ -27,6 +27,7 @@ is why it is recorded inline and tracked in git.
 
 from __future__ import annotations
 
+import csv
 import logging
 import os
 
@@ -45,7 +46,14 @@ COLUMNS = [
     # book still had no price. A price captured long after the last confirmed
     # sighting may have been posted at any point in that gap.
     "last_seen_unpriced_at",
+    # The fixture's local matchday (D50). Empty on rows written before it existed,
+    # which stand for the pairing as a whole.
+    "matchday",
 ]
+
+#: ``(home, away, book)`` for an undated row, ``(home, away, book, matchday)`` for
+#: a dated one. One dict holds both; the length tells them apart.
+Key = tuple
 
 #: Proof strengths, strongest first.
 OBSERVED = "observed"
@@ -58,16 +66,36 @@ def watch_path(league: str) -> str:
 
 
 def load_watch(path: str) -> pd.DataFrame:
+    """The file, by position: columns are only ever added at the end.
+
+    It is merged with git's union driver, so a branch that added a column and a
+    tick that wrote the older header can leave both headers in it, and rows of
+    both widths. Read by name, the wider rows would shift into the wrong columns.
+    """
     if not os.path.isfile(path):
         return pd.DataFrame(columns=COLUMNS)
-    frame = pd.read_csv(path, dtype=str, keep_default_na=False)
-    for column in COLUMNS:
-        if column not in frame.columns:
-            frame[column] = ""
-    return frame[COLUMNS]
+    with open(path, newline="", encoding="utf-8-sig") as handle:
+        rows = [r for r in csv.reader(handle) if r and r[0] != COLUMNS[0]]
+    width = len(COLUMNS)
+    return pd.DataFrame([(r + [""] * width)[:width] for r in rows], columns=COLUMNS,
+                        dtype=str)
 
 
-def _stamps(path: str, column: str, how: str) -> dict[tuple[str, str, str], pd.Timestamp]:
+KEY_COLUMNS = ["home_team", "away_team", "bookmaker", "matchday"]
+
+
+def _key(home, away, book, matchday="") -> Key:
+    base = (str(home), str(away), str(book))
+    return (*base, str(matchday)) if matchday else base
+
+
+def lookup(stamps: dict[Key, pd.Timestamp], home, away, book, matchday=""):
+    """This fixture's own sighting, else the undated one for the pairing."""
+    found = stamps.get(_key(home, away, book, matchday))
+    return found if found is not None else stamps.get(_key(home, away, book))
+
+
+def _stamps(path: str, column: str, how: str) -> dict[Key, pd.Timestamp]:
     frame = load_watch(path)
     if frame.empty:
         return {}
@@ -87,17 +115,17 @@ def _stamps(path: str, column: str, how: str) -> dict[tuple[str, str, str], pd.T
         frame[column], utc=True, format="ISO8601", errors="coerce"
     )
     frame = frame.dropna(subset=["seen"])
-    grouped = getattr(frame.groupby(["home_team", "away_team", "bookmaker"])["seen"], how)()
-    return {key: value for key, value in grouped.items()}
+    grouped = getattr(frame.groupby(KEY_COLUMNS)["seen"], how)()
+    return {_key(*key): value for key, value in grouped.items()}
 
 
-def watched_before(path: str) -> dict[tuple[str, str, str], pd.Timestamp]:
-    """``(home, away, book) -> earliest moment seen unpriced``."""
+def watched_before(path: str) -> dict[Key, pd.Timestamp]:
+    """`Key` -> earliest moment seen unpriced."""
     return _stamps(path, "first_seen_unpriced_at", "min")
 
 
-def watched_until(path: str) -> dict[tuple[str, str, str], pd.Timestamp]:
-    """``(home, away, book) -> latest moment confirmed still unpriced``.
+def watched_until(path: str) -> dict[Key, pd.Timestamp]:
+    """`Key` -> latest moment confirmed still unpriced.
 
     This is the one that proves an opener. Rows written before the column
     existed have no value here, which is the safe direction: an absent last
@@ -111,7 +139,7 @@ def record_unpriced(
 ) -> int:
     """Log each (fixture, book) seen without a price. Returns rows added.
 
-    One row per triple, never more. The first sighting is written once and never
+    ``observations`` are ``(home, away, book, matchday)``. One row each, never more. The first sighting is written once and never
     moves; the last is overwritten on every tick. Keeping every observation as its
     own row would grow the file by every unpriced fixture on every tick forever,
     and the only thing the intermediate ones add is already carried by the last.
@@ -128,26 +156,27 @@ def record_unpriced(
             "bookmaker": str(book),
             "first_seen_unpriced_at": observed_at,
             "last_seen_unpriced_at": observed_at,
+            "matchday": str(day[0]) if day else "",
         }
-        for home, away, book in observations
+        for home, away, book, *day in observations
     ]
     if not rows:
         return 0
 
     existing = load_watch(path)
     known = set(
-        existing[["home_team", "away_team", "bookmaker"]].apply(tuple, axis=1)
+        existing[KEY_COLUMNS].apply(tuple, axis=1)
     ) if not existing.empty else set()
 
     # Two ticks in one run can see the same pair; de-duplicate within the batch.
-    batch: dict[tuple[str, str, str], dict] = {}
+    batch: dict[tuple, dict] = {}
     for row in rows:
-        batch[(row["home_team"], row["away_team"], row["bookmaker"])] = row
+        batch[tuple(row[c] for c in KEY_COLUMNS)] = row
 
     # Refresh the last sighting on pairs already on file, and append the rest.
     touched = 0
     if not existing.empty:
-        keys = existing[["home_team", "away_team", "bookmaker"]].apply(tuple, axis=1)
+        keys = existing[KEY_COLUMNS].apply(tuple, axis=1)
         hit = keys.isin(batch.keys())
         touched = int(hit.sum())
         existing.loc[hit, "last_seen_unpriced_at"] = observed_at
@@ -179,7 +208,7 @@ def watching_since(history: pd.DataFrame) -> pd.Timestamp | None:
 
 def opener_proof(
     *, home, away, bookmaker, captured_at, kickoff, watched, since, horizon,
-    watched_last=None, max_gap=None,
+    watched_last=None, max_gap=None, matchday="",
 ) -> str:
     """Why a captured price may be called this book's opener.
 
@@ -200,16 +229,21 @@ def opener_proof(
     nor ``max_gap`` get the old behaviour, which is why the anchor path passes
     both.
 
+    **A sighting made after the price proves nothing about it.** Without the
+    matchday, a pairing that met again overwrote its own last sighting, and the
+    gap to the earlier price came out negative and passed: 15 of Liga MX's 134
+    ``observed`` openers were certified that way (D50). ``matchday`` picks this
+    fixture's own sightings, and a later one is refused.
+
     One implementation because two callers need the same verdict, and a second
     copy would be free to drift.
     """
-    key = (home, away, str(bookmaker))
-    seen = watched.get(key)
+    seen = lookup(watched, home, away, bookmaker, matchday)
     if seen is not None and captured_at is not None and seen < captured_at:
         if max_gap is None:
             return OBSERVED
-        last = (watched_last or {}).get(key)
-        if last is not None and (captured_at - last) <= max_gap:
+        last = lookup(watched_last or {}, home, away, bookmaker, matchday)
+        if last is not None and pd.Timedelta(0) <= captured_at - last <= max_gap:
             return OBSERVED
         # Watched once, then not recently enough for the price to be pinned to a
         # window we had eyes on. Falls through rather than returning: the window

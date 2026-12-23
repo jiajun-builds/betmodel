@@ -168,6 +168,15 @@ class LeaguePaths:
         return os.path.join(self.root, "pinnacle_shadow.csv")
 
     @property
+    def bet_requote_csv(self) -> str:
+        """What a bet book was offering when the anchor landed (D51).
+
+        Append-only and unrepeatable, like the captures. Read by research alone:
+        never by reduce, the engine or the board.
+        """
+        return os.path.join(self.root, "bet_requote.csv")
+
+    @property
     def close_report_csv(self) -> str:
         """Which kicked-off fixtures have already been reported on, and how.
 

@@ -1,7 +1,8 @@
 """PinnAPI: Pinnacle's own prematch feed, relayed (https://pinnapi.com/docs).
 
-Read only by the shadow watch (D48) until it has earned more. It exists because
-The Odds API is late with Pinnacle: on 2026-12-04 Pinnacle opened Guadalajara v
+Liga MX's anchor reads its openers here (D49); the shadow watch (D48) still
+compares it with The Odds API for CSL. It exists because The Odds API is late
+with Pinnacle: on 2026-12-04 Pinnacle opened Guadalajara v
 Monterrey at 09:31 UTC, The Odds API still listed it unpriced at 12:01, and the
 opener was taken at 14:01 -- and certified `observed` on the strength of that
 12:01 sighting, which was wrong.
@@ -25,6 +26,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import time
 from datetime import datetime
 from typing import Any
 
@@ -54,7 +56,25 @@ class RateLimited(RuntimeError):
 
 
 class Unavailable(RuntimeError):
-    """PinnAPI answered, but has no prematch feed to give (503)."""
+    """PinnAPI answered, but with no prematch feed that can be believed."""
+
+
+#: A soccer listing shorter than this is an outage, not a quiet day. Healthy ones
+#: held 1,495 to 2,600 events. On 2026-12-10/11 fifteen polls came back with none
+#: at all and ``stale: false``: the flag says when prices last moved, and by its
+#: own documentation an empty feed is never called stale.
+MIN_SOCCER_EVENTS = 300
+
+
+def require_healthy(payload: dict[str, Any]) -> None:
+    """Raise :class:`Unavailable` if an absence from this payload proves nothing."""
+    count = len(payload.get("events") or [])
+    if payload.get("stale"):
+        raise Unavailable(f"the prematch feed is stale (last change "
+                          f"{payload.get('last_change')})")
+    if count < MIN_SOCCER_EVENTS:
+        raise Unavailable(f"the prematch listing holds {count} soccer events, "
+                          f"under {MIN_SOCCER_EVENTS}; that is an outage")
 
 
 def api_key(*, required: bool = True) -> str:
@@ -103,22 +123,59 @@ class PinnapiClient:
 #: One payload per tick, shared by every league the tick runs.
 _SNAPSHOTS: dict[str, dict[str, Any]] = {}
 
+#: Where a tick's separate steps share one payload. The capture workflow runs the
+#: opens, the rescue and the shadow as separate processes, and at 72 polls a day
+#: on a 100-a-day key a second request per tick does not fit.
+SNAPSHOT_DIR_ENV = "PINNAPI_SNAPSHOT_DIR"
+SNAPSHOT_TTL_SECONDS = 240
+
+
+def _shared_path() -> str | None:
+    folder = os.environ.get(SNAPSHOT_DIR_ENV, "").strip()
+    return os.path.join(folder, "pinnapi_soccer.json") if folder else None
+
+
+def _read_shared() -> dict[str, Any] | None:
+    path = _shared_path()
+    try:
+        if not path or time.time() - os.path.getmtime(path) > SNAPSHOT_TTL_SECONDS:
+            return None
+        with open(path, encoding="utf-8") as handle:
+            return json.load(handle)
+    except (OSError, ValueError):
+        return None
+
+
+def _write_shared(payload: dict[str, Any]) -> None:
+    path = _shared_path()
+    if not path:
+        return
+    try:
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump(payload, handle)
+    except OSError as exc:
+        log.warning("pinnapi: could not share the snapshot: %s", exc)
+
 
 def soccer_snapshot(now: datetime, *, client: PinnapiClient | None = None
                     ) -> tuple[dict[str, Any], int]:
     """The tick's soccer payload and the requests spent getting it (0 or 1).
 
     Keyed by the tick's minute, so ``betmodel all ...`` asks once for every
-    league and a later tick in the same process asks again.
+    league and a later tick in the same process asks again. Across the steps of
+    one workflow run it is shared through a file (`SNAPSHOT_DIR_ENV`).
     """
     key = now.strftime("%Y-%m-%dT%H:%M")
     if key in _SNAPSHOTS:
         return _SNAPSHOTS[key], 0
-    client = client or PinnapiClient()
-    payload = client.prematch(SOCCER)
+    payload, spent = _read_shared(), 0
+    if payload is None:
+        client = client or PinnapiClient()
+        payload, spent = client.prematch(SOCCER), 1
+        _write_shared(payload)
     _SNAPSHOTS.clear()
     _SNAPSHOTS[key] = payload
-    return payload, 1
+    return payload, spent
 
 
 def league_events(payload: dict[str, Any], *, league_id: int | None,

@@ -2178,3 +2178,113 @@ by noon would lose the evening's closes, and those cannot be bought back.
 **Spend.** 72 requests a day on the 20-minute grid, plus the off-interval asks,
 inside 100. A refusal (`RateLimited`, with its window) is logged and records
 nothing.
+
+## D49 — Liga MX's anchor reads PinnAPI, with The Odds API behind it.
+
+**Why.** The shadow (D48) covered both legs of the Apertura final and PinnAPI had
+Pinnacle's price earlier on both. On the first The Odds API was at least 20 minutes
+late; on the second its two-hour cadence alone explains the gap. The Odds API's lateness is not only lost time:
+its late "unpriced" is what certifies a stale price `observed`.
+
+**It was not a clean win.** On 10-11 December PinnAPI also answered `0 prematch
+events` with `stale=False` for hours. An empty feed is never called stale, so the
+flag cannot be relied on. A healthy listing is about 1,500-2,600 events, so one
+below 300 (`MIN_SOCCER_EVENTS`) is treated as an outage. That separates two things
+the shadow had to lump together:
+
+| the listing | means | recorded |
+|---|---|---|
+| stale, or under 300 events | PinnAPI is blind | nothing; the fallback is asked |
+| healthy, no Liga MX events | Pinnacle has nothing up | an unpriced sighting |
+| healthy, our pairing listed elsewhere or on another day | unclear | nothing for that fixture |
+
+**The fallback takes prices, never silences.** While PinnAPI is blind The Odds API
+is asked, on its old two-hour slot. A price it has is real. Its "unpriced" is hours
+late, so it is thrown away. Rows it supplied say `(fallback provider)`.
+
+**The proof is tighter.** `observed` means seen unpriced within 2.5 poll intervals.
+At 20 minutes that is 50 minutes, where The Odds API's two hours allowed five. A
+fallback price is held to the same 50, so after a long outage the anchor is
+refused, which is right. Openers already on file are judged at the interval they
+were captured under (`reduce._proof_gap`), so the switch voids none of them.
+
+**Spend.** 72 requests a day on the grid, 28 of the key's 100 left for off-interval
+asks. The steps of one job share a response (`PINNAPI_SNAPSHOT_DIR`).
+
+**Not moved.** Closing lines stay on The Odds API, for D48's reason. CSL stays on it
+too, and its shadow goes on: PinnAPI has not yet been seen through a CSL opening.
+
+**What is untested.** No key exists outside GitHub's secrets, so this was tested on
+fakes and against the shadow's logs, not on a live call. Only 5 of 19 clubs have a
+confirmed Pinnacle spelling. An unmapped club is identified from its opponent and
+matchday where that is unambiguous, and logged either way. Watch the first round.
+
+## D50 — An unpriced sighting belongs to a matchday, like everything else.
+
+`capture_watch.csv` was keyed on the pairing and the book. When a pair met again,
+the later meeting overwrote the earlier one's sightings, and nothing checked that a
+sighting came *before* the price. **15 of Liga MX's 134 `observed` openers were
+certified by a sighting made after the price**; CSL had none in 51.
+
+The file has a `matchday` column now, and `opener_proof` refuses a sighting later
+than the price. Nine of the fifteen were recovered from git history, as the file
+stood when each price was taken, and added as dated rows. The other six had no such
+sighting. Four of them predate `ANCHOR_PROOF_CUTOVER`. Liga MX has 124 `observed`
+now. No number in D52 moved.
+
+## D51 — The bet book is asked again when the anchor lands, as a measurement.
+
+A signal is priced on the bet book's opener but cannot exist before Pinnacle's.
+**When the anchor landed, 51% of Duel's openers were over an hour old, 43% over six
+hours and 34% over a day.** Nothing on file says whether those prices could still be
+taken, so a CLV measured on them may belong to a bet nobody could place.
+
+So when an anchor opener is banked and Duel's opener is more than five minutes
+older, Duel is asked once more and the answer goes to `bet_requote.csv`. It costs
+one request, since the opener's row carries the event id. It is let go after 30
+minutes, because a price from an hour later answers another question.
+
+This is the one exception to "nothing between open and close is captured", and it is
+a measurement: reduce, the engine and the board do not read the file, and a test
+holds that. The bet price of a signal is still the opener. Liga MX only
+(`odds.open.requote_after_anchor`).
+
+## D52 — Liga MX's 0.10 threshold is not validated at Duel, and it stays paused.
+
+Registered in `research/ligamx_threshold/PLAN.md` before it was run. 79 fixtures had
+an admitted Pinnacle opener, a Duel opener and a clean close.
+
+| EV above | bets | mean CLV | 95% CI |
+|---|---|---|---|
+| 0 | 38 | +3.4% | -2.5 to +10.9 |
+| 0.025 | 19 | +11.5% | +2.2 to +25.0 |
+| 0.05 | 15 | +13.2% | +1.4 to +29.3 |
+| 0.075 | 11 | +18.4% | +4.2 to +39.0 |
+| **0.10** | **7** | **+26.1%** | **+6.7 to +55.0** |
+
+- **0.10 fails for want of bets**: 7, where the plan asked for 20. That is "not
+  shown", not "refuted". No lower bar met its own test either.
+- **EV does rank CLV** (slope +1.46, CI +0.06 to +2.06), but one fixture carries it.
+  Without Queretaro v Necaxa (EV +0.44, CLV +1.07) the slope's interval includes
+  zero and 0.10 is 6 bets at +12.6%.
+- **Most of these prices were old when the signal would have fired** (D51). Of
+  those under six hours old, 2 clear 0.10.
+- With the model's weight at zero, Duel against Pinnacle's opener alone, the table
+  looks much the same. The edge, if there is one, is mostly Duel being slow.
+
+**D35's condition for unpausing is out of reach.** About 50 bets at 0.10 is some
+seven times this sample, so years. A forward test for Clausura 2027 is registered in
+the same plan, scored on the price Duel was offering when the anchor landed.
+
+**The calibration was re-tested the same day and does not change.** On the 56
+fixtures from 2026-10-16 to 11-22 (D40's registered hold-out): the three-outcome
+pool is confirmed (-0.0031, CI -0.0052 to -0.0010), while a slower decay and a
+lighter model weight are not evidenced and are not adopted.
+
+## D53 — A fixture's season comes from the match, not from the config.
+
+SofaScore files the whole of Clausura 2027 under a season it calls "Apertura 2026",
+and the sync copied that label onto all 153 fixtures. The phase now comes from the
+event's own tournament name and the year from the local kickoff. Published fixture
+ids use the row's season, so the id is right in the weeks when one tournament is
+ending and the next is already listed. `season` in the config is the fallback.

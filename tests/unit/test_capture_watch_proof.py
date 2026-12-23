@@ -137,3 +137,51 @@ def test_a_value_nothing_can_parse_withholds_a_proof_rather_than_raising(tmp_pat
     seen = cw.watched_before(path)
     assert ("A", "B", "pinnacle") not in seen
     assert ("C", "D", "pinnacle") in seen
+
+
+# --------------------------------------------------------------------------- #
+# a sighting belongs to one meeting, not to the pairing (D50)
+# --------------------------------------------------------------------------- #
+
+def _meeting_proof(path, captured, day):
+    return cw.opener_proof(
+        home="A", away="B", bookmaker="pinnacle", captured_at=pd.Timestamp(captured),
+        kickoff=pd.Timestamp(captured) + pd.Timedelta(days=5), since=None,
+        horizon=pd.Timedelta(days=11), watched=cw.watched_before(path),
+        watched_last=cw.watched_until(path), max_gap=pd.Timedelta(minutes=50), matchday=day)
+
+
+def test_a_later_meeting_neither_certifies_nor_unproves_an_earlier_one(tmp_path):
+    path = str(tmp_path / "w.csv")
+    cw.record_unpriced([("A", "B", "pinnacle", "2026-11-01")], path=path,
+                       observed_at="2026-10-26T01:00:00Z")
+    cw.record_unpriced([("A", "B", "pinnacle", "2026-11-29")], path=path,
+                       observed_at="2026-11-27T09:40:00Z")
+    assert _meeting_proof(path, "2026-10-26T01:20:00Z", "2026-11-01") == cw.OBSERVED
+    assert _meeting_proof(path, "2026-11-27T10:00:00Z", "2026-11-29") == cw.OBSERVED
+    assert _meeting_proof(path, "2026-11-27T10:00:00Z", "2026-11-01") == cw.NONE
+
+
+def test_a_sighting_after_the_price_proves_nothing(tmp_path):
+    """Undated rows, as every row was: the negative gap used to pass."""
+    path = str(tmp_path / "w.csv")
+    for at in ("2026-10-20T01:00:00Z", "2026-11-27T09:40:00Z"):
+        cw.record_unpriced([("A", "B", "pinnacle")], path=path, observed_at=at)
+    assert _meeting_proof(path, "2026-10-26T01:20:00Z", "2026-11-01") == cw.NONE
+
+
+def test_an_undated_sighting_still_covers_a_fixture_in_flight(tmp_path):
+    path = str(tmp_path / "w.csv")
+    cw.record_unpriced([("A", "B", "pinnacle")], path=path, observed_at="2026-10-26T01:00:00Z")
+    assert _meeting_proof(path, "2026-10-26T01:20:00Z", "2026-11-01") == cw.OBSERVED
+
+
+def test_a_union_merge_of_two_headers_is_still_readable(tmp_path):
+    path = tmp_path / "w.csv"
+    path.write_text(
+        "home_team,away_team,bookmaker,first_seen_unpriced_at,last_seen_unpriced_at\n"
+        "A,B,duel,2026-10-26T01:00:00Z,2026-10-26T02:00:00Z\n"
+        "home_team,away_team,bookmaker,first_seen_unpriced_at,last_seen_unpriced_at,matchday\n"
+        "C,D,duel,2026-10-26T01:00:00Z,2026-10-26T03:00:00Z,2026-11-01\n")
+    last = cw.watched_until(str(path))
+    assert set(last) == {("A", "B", "duel"), ("C", "D", "duel", "2026-11-01")}

@@ -119,8 +119,9 @@ def capture_status(
             else:
                 days = book.lookahead_days or config.odds.open.lookahead_days
                 opens_at = fixture.kickoff - timedelta(days=days)
-                watch_key = (fixture.home, fixture.away, book.key)
-                seen = last_seen.get(watch_key) or first_seen.get(watch_key)
+                watch_key = (fixture.home, fixture.away, book.key, day)
+                seen = (capture_watch.lookup(last_seen, *watch_key)
+                        or capture_watch.lookup(first_seen, *watch_key))
                 # The capture's own rule, so a book that follows the bet books
                 # is not shown as outside its window while it is being asked.
                 if not in_window(book, config, kickoff=fixture.kickoff, now=now,

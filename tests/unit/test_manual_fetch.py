@@ -66,7 +66,7 @@ def _capture_one_row(monkeypatch, tmp_path, trigger):
     pending = [co.Pending(fixture=None, missing=(LIGAMX.odds.book("pinnacle"),))]
     monkeypatch.setattr(co, "pending_fixtures", lambda *a, **k: pending)
     monkeypatch.setattr(co, "_capture_oddsapiio", lambda *a, **k: ([], [], 0))
-    monkeypatch.setattr(co, "_capture_theoddsapi",
+    monkeypatch.setattr(co, "_capture_pinnapi",
                         lambda *a, **k: ([{"home_team": "A", "away_team": "B"}], [], 1))
     seen = {}
 
@@ -178,7 +178,8 @@ def test_the_id_is_the_one_signals_json_uses(tmp_path):
 
     status = cs.capture_status("ligamx", LIGAMX, now=NOW, **_files(tmp_path))
     expected = fixture_id(LIGAMX, Fixture(
-        "Toluca", "Cruz Azul", datetime(2026, 12, 4, 2, tzinfo=timezone.utc), "Semifinals"))
+        "Toluca", "Cruz Azul", datetime(2026, 12, 4, 2, tzinfo=timezone.utc), "Semifinals",
+        "Apertura 2026"))
     assert status[0]["fixture_id"] == expected
 
 

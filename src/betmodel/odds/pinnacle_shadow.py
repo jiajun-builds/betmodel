@@ -127,6 +127,10 @@ def watch(
     provider = config.odds.providers.get(PROVIDER)
     if provider is None:
         return stats
+    anchor = config.signals.debias.anchor_book
+    if anchor and config.odds.book(anchor).provider == PROVIDER:
+        log.info("%s/pinnapi: the anchor itself reads PinnAPI (D49); no shadow", league)
+        return stats
     interval = int(provider.get("poll_interval_minutes", DEFAULT_INTERVAL))
     if not force and not due(now, interval):
         log.info("%s/pinnapi: not due this tick, spending nothing", league)

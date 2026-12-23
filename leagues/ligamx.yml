@@ -8,7 +8,8 @@
 id: ligamx
 name: Liga MX
 code: MEX
-season: Apertura 2026
+# Display only. A fixture's season, and so its published id, comes from its own row.
+season: Clausura 2027
 timezone: America/Mexico_City
 total_rounds: 17
 
@@ -125,16 +126,16 @@ odds:
       batch_size: 10
       window_days: 30
     pinnapi:
-      # The shadow anchor source (D48): read beside The Odds API and compared
-      # with it, never used for a price or a proof. Probed 2026-12-04: league
+      # Where the anchor reads its openers (D49), after a shadow run beside The
+      # Odds API (D48). Probed 2026-12-04: league
       # id 2242, "Mexico - Liga MX"; its price for Guadalajara v Monterrey
       # matched The Odds API's Pinnacle opener to the cent. That opener was
       # posted at 09:31 and The Odds API showed it only at 14:01.
       league_id: 2242
       league_name: Mexico - Liga MX
       # One request a tick covers every league; 72 a day of a 100-a-day key,
-      # leaving the rest for the off-interval asks.
-      poll_interval_minutes: 20
+      # leaving the rest for the off-interval asks. The cadence is the book's own
+      # `poll_interval_minutes`, below.
     polymarket:
       gamma_base: https://gamma-api.polymarket.com
       clob_base: https://clob.polymarket.com
@@ -171,7 +172,17 @@ odds:
       schema_prefix: duel
     - key: pinnacle
       label: Pinnacle
-      provider: theoddsapi
+      # Pinnacle's own feed, not The Odds API's copy of it, which listed openers
+      # as unpriced for hours after they were up and so certified late prices as
+      # openers. Closing lines stay on The Odds API (`odds.close`): a daily
+      # allowance spent by noon would lose the evening's closes. See D49.
+      provider: pinnapi
+      # Asked only on a tick PinnAPI cannot answer: refused, down, stale, or an
+      # empty feed. Its price is taken; its silence is never a sighting. The
+      # interval is also the cadence every opener taken before the move is judged
+      # by.
+      fallback_provider: theoddsapi
+      fallback_interval_minutes: 120
       # The de-bias anchor. Held at `reference` until this league had Pinnacle
       # opens to anchor to; it now has them for every priced fixture, which was
       # the stated precondition. Role only decides what is bettable, and an
@@ -212,21 +223,12 @@ odds:
       # opener starts this book's watch at its own interval, and the tick that
       # captures it asks this book at once.
       watch_after_bet_open: true
-      # Every two hours inside that window. What the cadence buys is being
-      # already watching when the line appears, so `capture_watch` records the
-      # fixture unpriced beforehand and the price we then take is a *proven*
-      # opener -- a day of pending at this rate is ~12 unpriced sightings, and
-      # the proof's tolerated gap scales with the interval (2.5 of them).
-      #
-      # Was hourly, sized on a simulation that put it at 219 requests a month.
-      # Measured 2026-09-18, that was wrong: reconstructing the pending set hour
-      # by hour over 09-01..09-14, it was non-empty every hour from 09-04 on, so
-      # hourly cost 24 requests a day. A request is billed per tick and not per
-      # fixture, and at this league's fixture density one is always waiting.
-      # That emptied the account on 09-14. Two-hourly is 12 a day, ~360 a month,
-      # plus ~96 for closes: inside 500 with room for the rescue, which since
-      # the `priced` gate spends only when a stranded edge has no anchor at all.
-      poll_interval_minutes: 120
+      # Every twenty minutes inside that window. The cadence is what makes a
+      # price a *proven* opener: it has to have been seen unpriced within 2.5
+      # intervals, so 50 minutes, where The Odds API's two-hourly polling allowed
+      # five hours. One request covers the whole listing: 72 a day on this grid,
+      # leaving 28 of the key's 100 for the off-interval asks.
+      poll_interval_minutes: 20
       # This league's own account. It was lent CSL's from 2026-09-14, when this
       # one fell under `quota_floor`, until this one reset on 2026-09-24.
       credential: ligamx
@@ -267,9 +269,13 @@ odds:
   open:
     lookahead_days: 14
     max_requests: 3
+    # What Duel is offering when Pinnacle's opener lands, where Duel's own opener
+    # is older than that. Written to bet_requote.csv and read by nothing that
+    # decides: it is what the threshold's next test needs (D51).
+    requote_after_anchor: true
 
 signals:
-  ev_min: 0.10                   # fraction; backed by a 427-opener walk-forward test
+  ev_min: 0.10                   # fraction; Betano's evidence, NOT validated at Duel (D52)
   odds_cap: null                 # no cap here
   # Off until a draw bet has evidence of its own. Under the anchor the draw IS
   # Pinnacle's no-vig opening draw, so a draw signal is only Betano or Duel
@@ -284,9 +290,12 @@ signals:
   # bets and -2.1% on 15 Duel bets, with the live Duel bets since 09-01 at -7.6%
   # on the 8 with a captured close. Every fixture is still priced and every would-be
   # bet is still published, as `paused`, so the record that decides this keeps
-  # growing. Unpause when `scripts/walkforward.py ligamx` shows about 50 Duel
-  # bets with a CLV interval clear of zero, or a validated book answers again.
-  # See D35.
+  # growing. See D35.
+  #
+  # Tested 2026-12-23 and still paused: 7 Duel bets clear 0.10 where the plan
+  # needed 20, and many of those prices were hours old when the anchor landed
+  # (D52). The forward test on Clausura 2027 that could end this is registered in
+  # research/ligamx_threshold/PLAN.md.
   paused: true
   # Fifteen weighted matches before a club's fixtures may fire.
   #

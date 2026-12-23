@@ -89,7 +89,9 @@ def _model(league: str, args) -> int:
 
 
 def _capture_opens(league: str, args) -> int:
-    from betmodel.odds.capture_open import TRIGGER_MANUAL, TRIGGER_SCHEDULE, capture_opens
+    from betmodel.odds.capture_open import (
+        PROVIDER_ORDER, TRIGGER_MANUAL, TRIGGER_SCHEDULE, capture_opens,
+    )
 
     # The board's Fetch button names one league. Only that league skips its
     # pacing; every other league in the same tick keeps its own schedule.
@@ -103,11 +105,15 @@ def _capture_opens(league: str, args) -> int:
         log.info("%s: new fixtures on the schedule; asking every book now", league)
     stats = capture_opens(
         league, load_league(league), dry_run=args.dry_run,
-        providers=tuple(args.providers) if args.providers else ("oddsapiio", "theoddsapi"),
+        providers=tuple(args.providers) if args.providers else PROVIDER_ORDER,
         ignore_schedule=args.ignore_schedule or forced or newly_listed,
         trigger=TRIGGER_MANUAL if forced else TRIGGER_SCHEDULE,
     )
     log.info("%s: opens %s", league, stats)
+    from betmodel.odds.requote import requote
+
+    # After the capture has been written, so nothing it does can cost an opener.
+    log.info("%s: requote %s", league, requote(league, load_league(league), dry_run=args.dry_run))
     return 0
 
 

@@ -382,6 +382,10 @@ class BookConfig:
     #: A soft opener is a dated, free signal that the market on this fixture has
     #: started, so the anchor starts watching it then, at its own interval.
     watch_after_bet_open: bool = False
+    #: Where to ask when ``provider`` cannot answer, and how often (D49). Its
+    #: prices are taken; its silence is never recorded as an unpriced sighting.
+    fallback_provider: str = ""
+    fallback_interval_minutes: int | None = None
     credential: str = "default"    # which API account to spend
     schema_prefix: str | None = None   # column prefix in matches.csv; None = store only
     url: str = ""                      # where a human would go to take this price
@@ -398,6 +402,17 @@ class BookConfig:
             # the flag can only mean a misreading of what it is for.
             raise ConfigError(f"{where}.watch_after_bet_open is for a book that is "
                               "not itself a bet book")
+        if self.fallback_provider == self.provider:
+            raise ConfigError(f"{where}.fallback_provider repeats its provider")
+        if bool(self.fallback_provider) != (self.fallback_interval_minutes is not None):
+            raise ConfigError(f"{where}: fallback_provider and "
+                              "fallback_interval_minutes are declared together")
+        if self.fallback_interval_minutes is not None and (
+                self.fallback_interval_minutes <= 0
+                or 1440 % self.fallback_interval_minutes
+                or self.fallback_interval_minutes % 5):
+            raise ConfigError(f"{where}.fallback_interval_minutes must divide 1440 "
+                              "evenly and be a multiple of 5")
         if self.poll_interval_minutes is not None:
             if self.poll_interval_minutes <= 0:
                 raise ConfigError(f"{where}.poll_interval_minutes must be > 0")
@@ -438,6 +453,11 @@ class BookConfig:
                 if raw.get("lookahead_days") is not None else None
             ),
             watch_after_bet_open=bool(raw.get("watch_after_bet_open", False)),
+            fallback_provider=str(raw.get("fallback_provider", "") or ""),
+            fallback_interval_minutes=(
+                int(raw["fallback_interval_minutes"])
+                if raw.get("fallback_interval_minutes") is not None else None
+            ),
             credential=str(raw.get("credential", "default")),
             schema_prefix=raw.get("schema_prefix", key),
             url=str(raw.get("url", "") or ""),
@@ -494,6 +514,8 @@ class OpenConfig:
 
     lookahead_days: int = 21
     max_requests: int = 4
+    #: Ask the bet books again when the anchor lands. A measurement only (D51).
+    requote_after_anchor: bool = False
 
     def __post_init__(self) -> None:
         if self.lookahead_days <= 0:
@@ -506,6 +528,7 @@ class OpenConfig:
         return cls(
             lookahead_days=int(raw.get("lookahead_days", 21)),
             max_requests=int(raw.get("max_requests", 4)),
+            requote_after_anchor=bool(raw.get("requote_after_anchor", False)),
         )
 
 
@@ -528,6 +551,10 @@ class OddsConfig:
                     f"odds.books[{b.key}]: provider {b.provider!r} is not declared "
                     f"under odds.providers ({sorted(self.providers)})"
                 )
+            if b.fallback_provider and b.fallback_provider not in self.providers:
+                raise ConfigError(
+                    f"odds.books[{b.key}]: fallback_provider {b.fallback_provider!r} "
+                    "is not declared under odds.providers")
         unknown = set(self.close.books) - set(keys)
         if unknown:
             raise ConfigError(

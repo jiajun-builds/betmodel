@@ -181,8 +181,20 @@ def test_the_fixture_id_uses_the_local_matchday_not_the_utc_one():
     fixture = Fixture(
         home="Necaxa", away="Cruz Azul",
         kickoff=datetime(2026, 8, 29, 1, 0, tzinfo=timezone.utc), round="6",
+        season="Apertura 2026",
     )
     assert fixture_id(config, fixture) == "MEX-apertura-2026-6-2026-08-28-necaxa-cruz-azul"
+
+
+def test_a_fixture_is_named_by_its_own_season_not_the_configs():
+    """The config names one season and a list can hold two; a rollover must not
+    rename a match already published."""
+    config = load_league("ligamx")
+    at = datetime(2027, 1, 9, 3, 0, tzinfo=timezone.utc)
+    named = lambda season: fixture_id(config, Fixture("Atlas", "Leon", at, "1", season))
+    assert named("Clausura 2027").startswith("MEX-clausura-2027-1-")
+    assert named("Apertura 2026").startswith("MEX-apertura-2026-1-")
+    assert named("") == fixture_id(config, Fixture("Atlas", "Leon", at, "1", config.season))
 
 
 def test_accents_do_not_reach_an_identifier():

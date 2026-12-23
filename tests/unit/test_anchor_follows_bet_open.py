@@ -30,7 +30,7 @@ LIGAMX = load_league("ligamx")
 PINNACLE = LIGAMX.odds.book("pinnacle")
 DUEL = LIGAMX.odds.book("duel")
 
-#: 12:10 UTC: Duel (every 10 minutes) is due, Pinnacle (every 120) is not.
+#: 12:10 UTC: Duel (every 10 minutes) is due, Pinnacle (every 20) is not.
 NOW = datetime(2026, 12, 2, 12, 10, tzinfo=timezone.utc)
 #: 12.6 days out: inside Duel's 14-day window, outside Pinnacle's 11.
 FAR = "2026-12-15T02:00:00Z"
@@ -150,7 +150,7 @@ def _tick(monkeypatch, files, soft_rows, **kw):
         return [], [], 1
 
     monkeypatch.setattr(co, "_capture_oddsapiio", soft)
-    monkeypatch.setattr(co, "_capture_theoddsapi", anchor)
+    monkeypatch.setattr(co, "_capture_pinnapi", anchor)
     co.capture_opens("ligamx", LIGAMX, now=kw.pop("now", NOW), **files, **kw)
     return asked
 

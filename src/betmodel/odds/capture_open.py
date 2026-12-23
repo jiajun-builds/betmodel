@@ -30,7 +30,7 @@ from __future__ import annotations
 
 import logging
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta, timezone
 
 import pandas as pd
@@ -40,7 +40,7 @@ from betmodel.dates import local_matchday, stamp
 from betmodel.config.schema import BookConfig, LeagueConfig
 from betmodel.fixtures.upcoming import Fixture, load_upcoming
 from betmodel.odds import capture_store, capture_watch
-from betmodel.providers import oddsapiio, theoddsapi
+from betmodel.providers import http, oddsapiio, pinnapi, theoddsapi
 
 log = logging.getLogger(__name__)
 
@@ -71,8 +71,10 @@ class Haul:
     """
 
     rows: list[dict] = field(default_factory=list)
-    unpriced: list[tuple[str, str, str]] = field(default_factory=list)
+    unpriced: list[tuple[str, str, str, str]] = field(default_factory=list)
     requests: int = 0
+    #: Taken from a fallback provider; says so in ``capture_reason``.
+    fallback: bool = False
 
 
 @dataclass(frozen=True)
@@ -241,6 +243,9 @@ def pending_fixtures(
     return sorted(pending, key=lambda p: p.fixture.kickoff)
 
 
+#: Soft books first: what they open this tick wakes the anchor (D47).
+PROVIDER_ORDER = ("oddsapiio", "pinnapi", "theoddsapi")
+
 #: Who asked for a capture. A scheduled tick, or the board's Fetch button.
 TRIGGER_SCHEDULE = "schedule"
 TRIGGER_MANUAL = "manual"
@@ -249,6 +254,11 @@ TRIGGERS = (TRIGGER_SCHEDULE, TRIGGER_MANUAL)
 #: Appended to ``capture_reason`` for a price a manual fetch took. A suffix, so
 #: the reason still starts the way every open's reason always has.
 MANUAL_REASON_SUFFIX = " (manual fetch)"
+
+#: And for a price taken from a book's fallback provider while its own could not
+#: answer (D49). `reduce` reads it: such a price is judged by the primary's
+#: tolerated gap, not by the slower cadence the fallback once ran at.
+FALLBACK_REASON_SUFFIX = " (fallback provider)"
 
 
 #: The timer's dispatch grid. Must match the Worker's cron in
@@ -320,6 +330,13 @@ def _event_matchday(value, timezone_name: str) -> str | None:
     if pd.isna(kickoff):
         return None
     return local_matchday(kickoff.to_pydatetime(), timezone_name)
+
+
+def _sighting(fixture: Fixture, book: BookConfig, config: LeagueConfig
+              ) -> tuple[str, str, str, str]:
+    """An unpriced sighting, of this fixture and not of the pairing (D50)."""
+    return (fixture.home, fixture.away, book.key,
+            local_matchday(fixture.kickoff, config.timezone))
 
 
 def _priced_pairs(priced: set[tuple[str, str, str]]) -> set[tuple[str, str]]:
@@ -436,7 +453,7 @@ def _capture_oddsapiio(
     now: datetime,
     dry_run: bool,
     haul: Haul | None = None,
-) -> tuple[list[dict], list[tuple[str, str, str]], int]:
+) -> tuple[list[dict], list[tuple[str, str, str, str]], int]:
     haul = Haul() if haul is None else haul
     if dry_run:
         # "Decide only" has to mean spending nothing, and this provider bills per
@@ -594,7 +611,7 @@ def _capture_oddsapiio(
                     # used to be, which is why the polled soft books had earned
                     # `observed` nought times in 117 opening prices.
                     haul.unpriced.append(
-                        (pend.fixture.home, pend.fixture.away, book.key))
+                        _sighting(pend.fixture, book, config))
                     continue
                 haul.rows.append(_row(fixture=pend.fixture, book=book, prices=prices,
                                       event=event, fetched_at=fetched_at))
@@ -622,7 +639,7 @@ def _capture_theoddsapi(
     now: datetime,
     dry_run: bool,
     haul: Haul | None = None,
-) -> tuple[list[dict], list[tuple[str, str, str]], int]:
+) -> tuple[list[dict], list[tuple[str, str, str, str]], int]:
     """One billed request returns the whole slate, so pending only decides
     whether to spend at all."""
     haul = Haul() if haul is None else haul
@@ -753,7 +770,7 @@ def _capture_theoddsapi(
     # read, and a sighting taken from a half-read one could mark unpriced a book
     # this very response quoted -- which would certify its next price `observed`.
     unpriced = [
-        (p.fixture.home, p.fixture.away, b.key)
+        _sighting(p.fixture, b, config)
         for p in pending for b in p.missing
         if b in books and (p.fixture.home, p.fixture.away, b.key) not in priced
         and p.fixture.key not in withheld
@@ -769,6 +786,175 @@ def _capture_theoddsapi(
         log.info("%s/theoddsapi: the response carried no events; recorded %d "
                  "unpriced sighting(s)", league, len(unpriced))
     return haul.rows, haul.unpriced, haul.requests
+
+
+# --------------------------------------------------------------------------- #
+# PinnAPI: the anchor book, from Pinnacle's own feed (D49)
+# --------------------------------------------------------------------------- #
+
+def _identify(event: dict, pending: list[Pending], mapping, timezone_name: str
+              ) -> tuple[str | None, str | None]:
+    """The event's clubs, naming an unmapped one from the schedule when it is certain.
+
+    A club plays once a day. So inside the league's own events, one club we can
+    name, on its own side, on the matchday of a fixture we are waiting for, *is*
+    that fixture, however the feed spells the opponent. Anything less stays
+    unnamed. PinnAPI's spellings were known for 5 of 19 clubs when the anchor
+    moved here, and the alternative was to refuse the opener of every fixture
+    whose name was still missing.
+    """
+    home = mapping.to_standard(str(event.get("home") or ""))
+    away = mapping.to_standard(str(event.get("away") or ""))
+    if bool(home) == bool(away):
+        return home, away
+    day = _event_matchday(event.get("starts"), timezone_name)
+    if day is None:
+        return home, away
+    fits = {p.fixture.key for p in pending
+            if (p.fixture.home == home if home else p.fixture.away == away)
+            and local_matchday(p.fixture.kickoff, timezone_name) == day}
+    return fits.pop() if len(fits) == 1 else (home, away)
+
+
+def _capture_pinnapi(
+    league: str,
+    config: LeagueConfig,
+    pending: list[Pending],
+    books: tuple[BookConfig, ...],
+    *,
+    now: datetime,
+    dry_run: bool,
+    haul: Haul | None = None,
+) -> tuple[list[dict], list[tuple[str, str, str, str]], int]:
+    """Pinnacle's openers from PinnAPI. One request covers every league.
+
+    Raises when the feed cannot be believed (`pinnapi.require_healthy`): nothing
+    in such a payload is a sighting, and the caller asks the fallback instead.
+
+    **A healthy feed with none of the league's events is evidence.** Between
+    rounds Pinnacle takes the league down, and every round then opens from an
+    empty slate; withholding those sightings would refuse the first opener of
+    each. What would make it a lie is the league being filed somewhere else, so
+    with no league events the whole listing is searched for the pending pairings,
+    and one found elsewhere is withheld.
+    """
+    haul = Haul() if haul is None else haul
+    if dry_run:
+        return [], [], 0
+    provider = config.odds.providers["pinnapi"]
+    payload, haul.requests = pinnapi.soccer_snapshot(now)
+    pinnapi.require_healthy(payload)
+
+    zone = config.timezone
+    mapping = teams.for_league(league)
+    events = pinnapi.league_events(payload, league_id=provider.get("league_id"),
+                                   league_name=provider.get("league_name"))
+    withheld: set[tuple[str, str]] = set()
+    if not events:
+        wanted = {p.fixture.key for p in pending}
+        strays: dict[tuple[str, str], set[str]] = {}
+        for event in payload["events"]:
+            key = (mapping.to_standard(str(event.get("home") or "")),
+                   mapping.to_standard(str(event.get("away") or "")))
+            if key in wanted:
+                strays.setdefault(key, set()).add(str(event.get("league_name")))
+        withheld |= set(strays)
+        if strays:
+            log.warning("%s/pinnapi: no %s events, but pending pairings are listed "
+                        "under %s; no unpriced sighting recorded for them -- the "
+                        "league may have been refiled", league,
+                        provider.get("league_name"), strays)
+        else:
+            log.info("%s/pinnapi: %s is not up in a listing of %d events; nothing of "
+                     "it is priced yet", league, provider.get("league_name"),
+                     len(payload["events"]))
+
+    by_pair: dict[tuple[str, str], list[tuple[dict, str | None]]] = {}
+    unnamed: list[tuple[str | None, str | None]] = []
+    for event in events:
+        for raw in (event.get("home"), event.get("away")):
+            if mapping.to_standard(str(raw or "")) is None:
+                teams.report_unmapped(league, "PinnAPI", str(raw))
+        home, away = _identify(event, pending, mapping, zone)
+        if home and away:
+            by_pair.setdefault((home, away), []).append(
+                (event, _event_matchday(event.get("starts"), zone)))
+        else:
+            unnamed.append((home, away))
+
+    fetched_at = stamp(now)
+    for p in pending:
+        fixture = p.fixture
+        listed = by_pair.get(fixture.key, [])
+        # Priced first: Pinnacle can hold a placeholder beside the real listing.
+        mine = [e for e, day in listed if _same_meeting(p, day, zone)]
+        event = next((e for e in mine if pinnapi.moneyline(e)), None)
+        owed = [b for b in p.missing if b in books]
+        if event is not None:
+            home_odds, draw_odds, away_odds = pinnapi.moneyline(event)
+            for book in owed:
+                haul.rows.append(_row(
+                    fixture=fixture, book=book, fetched_at=fetched_at,
+                    event={"id": event.get("event_id"), "home": event.get("home"),
+                           "away": event.get("away")},
+                    # The feed carries no time for a price, only for the
+                    # response, so when we read it is the honest answer.
+                    prices={"home_odds": home_odds, "draw_odds": draw_odds,
+                            "away_odds": away_odds, "last_update": fetched_at}))
+            continue
+        if listed and not mine:
+            log.warning("%s/pinnapi: %s is listed on %s but pending on %s; no "
+                        "unpriced sighting recorded -- the schedule's date may be "
+                        "wrong", league, fixture.label,
+                        sorted({str(day) for _, day in listed}),
+                        local_matchday(fixture.kickoff, zone))
+            continue
+        if fixture.key in withheld or any(
+            (h is None or h == fixture.home) and (a is None or a == fixture.away)
+            for h, a in unnamed
+        ):
+            continue
+        haul.unpriced.extend(_sighting(fixture, b, config) for b in owed)
+    return haul.rows, haul.unpriced, haul.requests
+
+
+def _capture_fallback(
+    league: str,
+    config: LeagueConfig,
+    pending: list[Pending],
+    *,
+    now: datetime,
+    dry_run: bool,
+    force: bool,
+) -> Haul | None:
+    """Ask the books' fallback provider, or ``None`` when it is not its turn.
+
+    **Its prices are taken and its silences are not.** The Odds API listed a
+    fixture unpriced for hours after Pinnacle had opened it (D48), and a sighting
+    like that is what certified a late price as the opener. Discarded here, a
+    price it does return is judged against the last time the *primary* saw the
+    fixture unpriced.
+    """
+    minutes = now.hour * 60 + now.minute
+    slot = minutes - minutes % TIMER_TICK_MINUTES
+    asked = {
+        b.key: replace(b, provider=b.fallback_provider, fallback_provider="",
+                       fallback_interval_minutes=None)
+        for p in pending for b in p.missing
+        if b.fallback_provider == "theoddsapi"
+        and (force or slot % b.fallback_interval_minutes == 0)
+    }
+    owed = [Pending(p.fixture, tuple(asked[b.key] for b in p.missing if b.key in asked))
+            for p in pending]
+    owed = [p for p in owed if p.missing]
+    if not owed:
+        return None
+    haul = Haul()
+    haul.rows, _, haul.requests = _capture_theoddsapi(
+        league, config, owed, tuple(asked.values()), now=now, dry_run=dry_run)
+    haul.unpriced = []
+    haul.fallback = True
+    return haul
 
 
 def woken_by_bet_opens(
@@ -827,7 +1013,7 @@ def capture_opens(
     league: str,
     config: LeagueConfig,
     *,
-    providers: tuple[str, ...] = ("oddsapiio", "theoddsapi"),
+    providers: tuple[str, ...] = PROVIDER_ORDER,
     ignore_schedule: bool = False,
     trigger: str = "schedule",
     now: datetime | None = None,
@@ -870,8 +1056,11 @@ def capture_opens(
     # propagates after the write, so the step fails exactly as before.
     try:
         for provider in providers:
+            if not books_for(config, provider):
+                continue
             books = (books_for(config, provider) if ignore_schedule
                      else books_due(config, provider, now))
+            woken = ()
             # What the providers before this one found, not yet written.
             opened = opened_in([r for h in hauls for r in h.rows], config)
             if not ignore_schedule:
@@ -902,6 +1091,10 @@ def capture_opens(
                 if provider == "oddsapiio":
                     rows, unpriced, used = _capture_oddsapiio(
                         league, config, pending, now=now, dry_run=dry_run, haul=haul)
+                elif provider == "pinnapi":
+                    rows, unpriced, used = _capture_pinnapi(
+                        league, config, pending, books, now=now, dry_run=dry_run,
+                        haul=haul)
                 else:
                     rows, unpriced, used = _capture_theoddsapi(
                         league, config, pending, books, now=now, dry_run=dry_run,
@@ -909,6 +1102,31 @@ def capture_opens(
                 # The return is the contract and `haul` is how a partial result
                 # survives an error, so on success the return is what counts.
                 haul.rows, haul.unpriced, haul.requests = rows, unpriced, used
+            except (pinnapi.RateLimited, pinnapi.Unavailable, http.HttpError) as exc:
+                if provider != "pinnapi":
+                    raise
+                # Blind, not idle: this tick saw nothing it may believe. The
+                # fallback can still bank a price; the primary's own silence
+                # leaves the proof to lapse, which is what a gap should do.
+                log.warning("%s/pinnapi: cannot answer, %s; no sighting recorded",
+                            league, exc)
+                try:
+                    spare = _capture_fallback(
+                        league, config, pending, now=now, dry_run=dry_run,
+                        force=ignore_schedule or bool(woken))
+                except (QuotaRefused, http.HttpError) as spare_exc:
+                    log.warning("%s: the anchor's fallback cannot answer either, %s",
+                                league, spare_exc)
+                    stats["refused"] += 1
+                    continue
+                if spare is None:
+                    log.info("%s: the anchor's fallback is not due this tick", league)
+                    stats["refused"] += 1
+                else:
+                    hauls.append(spare)
+                    log.info("%s: the anchor's fallback returned %d opener(s)",
+                             league, len(spare.rows))
+                continue
             except (QuotaRefused, oddsapiio.RateLimited) as exc:
                 # One provider being out of credit must not stop the other: the
                 # soft books and the anchor are different accounts, and losing
@@ -945,15 +1163,19 @@ def capture_opens(
                     all_unpriced, path=watch_path,
                     observed_at=stamp(now),
                 )
-            if all_rows:
+            for fallback in (False, True):
+                rows = [r for h in hauls if h.fallback is fallback for r in h.rows]
+                if not rows:
+                    continue
                 _, appended = capture_store.append_snapshots(
-                    pd.DataFrame(all_rows),
+                    pd.DataFrame(rows),
                     path=history_path,
                     snapshot_type="open",
                     capture_reason=(
                         f"first-seen open price @ {stamp(now)}"
+                        + (FALLBACK_REASON_SUFFIX if fallback else "")
                         + (MANUAL_REASON_SUFFIX if trigger == TRIGGER_MANUAL else "")
                     ),
                 )
-                stats["appended"] = appended
+                stats["appended"] += appended
     return stats

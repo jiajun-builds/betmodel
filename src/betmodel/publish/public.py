@@ -154,13 +154,14 @@ def results_payload(
         # A knockout tie is filed under a stage name, not a number.
         if round_label.replace(".0", "").isdigit():
             round_label = str(int(float(round_label)))
+        season = str(getattr(record, "Season", None) or config.season)
         rows.append({
             "fixture_id": make_fixture_id(
-                config.code, config.season, round_label or "0", date,
+                config.code, season, round_label or "0", date,
                 str(record.Home), str(record.Away),
             ),
             "match_date": date.strftime("%Y-%m-%d"),
-            "season": str(getattr(record, "Season", config.season)),
+            "season": season,
             "round": round_label or None,
             "home_team": str(record.Home),
             "away_team": str(record.Away),

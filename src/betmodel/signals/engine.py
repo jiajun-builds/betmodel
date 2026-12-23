@@ -117,8 +117,10 @@ def fixture_id(config: LeagueConfig, fixture: Fixture) -> str:
     not, which is the worst way for it to appear.
     """
     local = fixture.kickoff.astimezone(ZoneInfo(config.timezone))
+    # The row's own season, so a list holding two tournaments names each by its
+    # own and a rollover needs no edit. `results_payload` reads it the same way.
     return make_fixture_id(
-        config.code, config.season, fixture.round or "0", local,
+        config.code, fixture.season or config.season, fixture.round or "0", local,
         fixture.home, fixture.away,
     )
 

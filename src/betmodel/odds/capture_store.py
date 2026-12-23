@@ -66,7 +66,7 @@ DEDUP_KEY = ["event_id", "bookmaker", "last_update", "snapshot_type"]
 #:
 #: So the rule is not "namespace everything", it is "write what the history for
 #: this provider already contains".
-ID_NAMESPACED = frozenset({"oddsapiio"})
+ID_NAMESPACED = frozenset({"oddsapiio", "pinnapi"})
 
 
 def stored_event_id(provider: str, raw: str) -> str:

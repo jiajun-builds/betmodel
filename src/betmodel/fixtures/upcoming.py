@@ -34,6 +34,8 @@ class Fixture:
     away: str
     kickoff: datetime
     round: str = ""
+    #: The row's own season; empty when the file does not say.
+    season: str = ""
 
     @property
     def key(self) -> tuple[str, str]:
@@ -104,6 +106,7 @@ def load_upcoming(path: str, *, mapping=None) -> list[Fixture]:
                 home = mapping.require_standard(home, source=path)
                 away = mapping.require_standard(away, source=path)
             fixtures.append(
-                Fixture(home=home, away=away, kickoff=kickoff, round=_round(row))
+                Fixture(home=home, away=away, kickoff=kickoff, round=_round(row),
+                        season=(row.get("Season") or "").strip())
             )
     return fixtures
