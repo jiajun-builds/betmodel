@@ -44,7 +44,7 @@ from betmodel.odds import capture_watch
 from betmodel.odds import reduce as reduce_module
 from betmodel.odds import requote as requote_module
 from betmodel.signals import debias as debias_module
-from betmodel.signals.ev import expected_value
+from betmodel.signals.ev import expected_value, min_odds
 
 log = logging.getLogger(__name__)
 
@@ -185,6 +185,10 @@ class Signal:
     #: the fixture is not anchored at all. Published, because "market_anchor"
     #: alone cannot tell a proven opener from one a human waved through.
     anchor_proof: str = ""
+    #: Per side, the lowest price that would clear the bar, or None where no price
+    #: would: a thin club, or no calibration yet. The draw has one even where draws
+    #: are never bet, for the reader's own comparison (D62).
+    min_odds: dict[str, float | None] = field(default_factory=dict)
 
     @property
     def fires(self) -> bool:
@@ -548,8 +552,35 @@ def build_signals(
             anchor_last_update=(anchor or {}).get("last_update", ""),
             anchor_captured_at=_iso((anchor or {}).get("captured_at")),
             anchor_proof=admission if anchor else "",
+            min_odds=_min_odds(config, probabilities, method, thin),
         ))
     return signals
+
+
+def _min_odds(
+    config: LeagueConfig, probabilities: tuple[float, float, float], method: str,
+    thin: tuple[str, ...] = (),
+) -> dict[str, float | None]:
+    """The lowest price per side whose EV clears the bar, given everything else.
+
+    The draw is included where `allow_draw` is off, though `_decide` never picks it:
+    it is a yardstick for the reader, and `allow_draw` says it cannot fire.
+
+    Silent where `_decide` would refuse any price. Uncalibrated probabilities get
+    none: a number to bet at is a signal, and an uncalibrated signal is not one.
+    """
+    rules = config.signals
+    refused = bool(thin) or (rules.debias.method == debias_module.MARKET_ANCHOR
+                             and method != debias_module.MARKET_ANCHOR)
+    out: dict[str, float | None] = {}
+    for i, side in enumerate(("home", "draw", "away")):
+        floor = None
+        if not refused:
+            floor = min_odds(probabilities[i], rules.ev_min)
+            if floor is not None and rules.odds_cap and floor > rules.odds_cap:
+                floor = None
+        out[side] = floor
+    return out
 
 
 def _decide(

@@ -2615,3 +2615,13 @@ though PinnAPI had shown them to us an hour before. Two gaps, and either one hid
   whole league in one request, so there it saved nothing. It is 21 days, like Duel's.
 
 A price filed earlier is the same price: it keeps the time it was first listed.
+
+## D62 — The lowest acceptable price is published, not worked out by the reader.
+
+`signals.json` rows carry `min_odds`: per side, the lowest price in cents whose EV is above
+the league's `ev_min`. It is computed beside `_decide` and is null wherever no price would
+fire: a club below `min_team_evidence`, a floor above the odds cap, or a fixture with no
+proven Pinnacle opener. The one exception is the draw, which has a number even where
+`allow_draw` is off, at the owner's request: it is there to compare a price with, and it
+still cannot fire. Draws have no evidence of their own (D34). It needs no bet-book price, so it is there
+as soon as Pinnacle opens. `schema` stays 1: the field is an addition.
