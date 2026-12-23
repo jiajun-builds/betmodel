@@ -46,6 +46,20 @@ def expected_value(probability: float, odds: float) -> float | None:
     return p * o - 1.0
 
 
+def min_odds(probability: float, ev_min: float) -> float | None:
+    """The lowest price, in cents, whose EV clears ``ev_min``.
+
+    Strictly above, as the engine judges it, so a price shown here always passes
+    and one cent less never does.
+    """
+    if expected_value(probability, 2.0) is None or probability <= 0.0:
+        return None
+    cents = max(101, math.floor(100.0 * (1.0 + ev_min) / probability) - 1)
+    while expected_value(probability, cents / 100.0) <= ev_min:
+        cents += 1
+    return cents / 100.0
+
+
 def devig(odds: tuple[float, float, float]) -> tuple[float, float, float]:
     """No-vig probabilities implied by a 1X2 price triple.
 

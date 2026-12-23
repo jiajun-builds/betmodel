@@ -125,6 +125,11 @@ def validate_signals(payload: dict) -> None:
                      f"signals: {fixture_id} ev {value} is outside a plausible "
                      "fractional range; percentage points are not accepted")
 
+        floors = signal.get("min_odds") or {}
+        _require(all(v is None or (isinstance(v, (int, float)) and v > 1.0)
+                     for v in floors.values()),
+                 f"signals: {fixture_id} has an unusable min_odds")
+
         _require(signal.get("state") in STATES,
                  f"signals: {fixture_id} has state {signal.get('state')!r}")
         bet = signal.get("bet")

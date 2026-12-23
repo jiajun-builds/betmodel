@@ -106,6 +106,10 @@ def signals_payload(
                 }
                 if best else None
             ),
+            # The lowest price per side that clears this league's bar, null where
+            # none would. The draw has one even where `allow_draw` is off and it cannot
+            # fire. Published so no consumer works it out from `ev_min` (D62).
+            "min_odds": {side: signal.min_odds.get(side) for side in contract.SIDES},
             "state": signal.state,
         })
     payload = _envelope(config, generated_at, "signals", rows)
