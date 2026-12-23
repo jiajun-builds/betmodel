@@ -1,0 +1,59 @@
+{
+"listed_at": "2026-12-23T13:31:37Z",
+"events": [
+{
+"id": "77839478",
+"home": "Atlante FC",
+"away": "Queretaro FC",
+"date": "2027-01-09T01:00:00Z"
+},
+{
+"id": "77839480",
+"home": "Atlas FC",
+"away": "Club Leon",
+"date": "2027-01-09T03:00:00Z"
+},
+{
+"id": "77839482",
+"home": "FC Juarez",
+"away": "CF Cruz Azul",
+"date": "2027-01-09T03:00:00Z"
+},
+{
+"id": "77839484",
+"home": "Atletico San Luis",
+"away": "Pumas UNAM",
+"date": "2027-01-09T23:00:00Z"
+},
+{
+"id": "77839486",
+"home": "Tigres UANL",
+"away": "Club Santos Laguna",
+"date": "2027-01-10T01:00:00Z"
+},
+{
+"id": "77839488",
+"home": "CF America",
+"away": "Club Necaxa",
+"date": "2027-01-10T01:00:00Z"
+},
+{
+"id": "77839490",
+"home": "Club Tijuana de Caliente",
+"away": "CD Guadalajara",
+"date": "2027-01-10T03:00:00Z"
+},
+{
+"id": "77839492",
+"home": "Deportivo Toluca FC",
+"away": "Club Puebla",
+"date": "2027-01-11T00:00:00Z"
+},
+{
+"id": "77839494",
+"home": "CF Pachuca",
+"away": "CF Monterrey",
+"date": "2027-01-11T02:00:00Z"
+}
+]
+}
