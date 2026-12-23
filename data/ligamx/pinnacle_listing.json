@@ -1,0 +1,131 @@
+{
+ "last_listing": "2026-12-23T13:21:14Z",
+ "events": [
+  {
+   "event_id": "1642531981",
+   "matchday": "2027-01-08",
+   "starts": "2027-01-09T03:00:00Z",
+   "home": "Atlas",
+   "away": "Club Leon",
+   "last_absent_at": "",
+   "first_priced_at": "2026-12-23T13:21:14Z",
+   "odds": [
+    2.38,
+    3.48,
+    2.94
+   ]
+  },
+  {
+   "event_id": "1642531982",
+   "matchday": "2027-01-08",
+   "starts": "2027-01-09T01:00:00Z",
+   "home": "Atlante",
+   "away": "Queretaro",
+   "last_absent_at": "",
+   "first_priced_at": "2026-12-23T13:21:14Z",
+   "odds": [
+    2.21,
+    3.52,
+    3.21
+   ]
+  },
+  {
+   "event_id": "1642535600",
+   "matchday": "2027-01-09",
+   "starts": "2027-01-10T03:00:00Z",
+   "home": "Club Tijuana",
+   "away": "Chivas Guadalajara",
+   "last_absent_at": "",
+   "first_priced_at": "2026-12-23T13:21:14Z",
+   "odds": [
+    3.62,
+    3.54,
+    2.04
+   ]
+  },
+  {
+   "event_id": "1642535601",
+   "matchday": "2027-01-10",
+   "starts": "2027-01-11T00:00:00Z",
+   "home": "Deportivo Toluca",
+   "away": "Puebla",
+   "last_absent_at": "",
+   "first_priced_at": "2026-12-23T13:21:14Z",
+   "odds": [
+    1.3333,
+    5.75,
+    7.67
+   ]
+  },
+  {
+   "event_id": "1642535602",
+   "matchday": "2027-01-09",
+   "starts": "2027-01-09T23:00:00Z",
+   "home": "Atletico San Luis",
+   "away": "Pumas UNAM",
+   "last_absent_at": "",
+   "first_priced_at": "2026-12-23T13:21:14Z",
+   "odds": [
+    2.56,
+    3.46,
+    2.72
+   ]
+  },
+  {
+   "event_id": "1642535603",
+   "matchday": "2027-01-09",
+   "starts": "2027-01-10T01:00:00Z",
+   "home": "Tigres UANL",
+   "away": "Santos Laguna",
+   "last_absent_at": "",
+   "first_priced_at": "2026-12-23T13:21:14Z",
+   "odds": [
+    1.8621,
+    3.9,
+    3.91
+   ]
+  },
+  {
+   "event_id": "1642535604",
+   "matchday": "2027-01-09",
+   "starts": "2027-01-10T01:00:00Z",
+   "home": "Club America",
+   "away": "Necaxa",
+   "last_absent_at": "",
+   "first_priced_at": "2026-12-23T13:21:14Z",
+   "odds": [
+    1.4695,
+    4.94,
+    5.86
+   ]
+  },
+  {
+   "event_id": "1642536288",
+   "matchday": "2027-01-08",
+   "starts": "2027-01-09T03:00:00Z",
+   "home": "FC Juarez",
+   "away": "Cruz Azul",
+   "last_absent_at": "",
+   "first_priced_at": "2026-12-23T13:21:14Z",
+   "odds": [
+    4.91,
+    4.47,
+    1.5988
+   ]
+  },
+  {
+   "event_id": "1642530081",
+   "matchday": "2027-01-10",
+   "starts": "2027-01-11T02:00:00Z",
+   "home": "Pachuca",
+   "away": "Monterrey",
+   "last_absent_at": "",
+   "first_priced_at": "2026-12-23T13:21:14Z",
+   "odds": [
+    2.32,
+    3.53,
+    3.01
+   ]
+  }
+ ]
+}
