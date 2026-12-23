@@ -1,6 +1,178 @@
 {
  "schema": 1,
  "league": "ligamx",
- "generated_at": "2026-12-23T06:22:26Z",
- "signals": []
+ "generated_at": "2026-12-23T14:01:38Z",
+ "signals": [
+  {
+   "fixture_id": "MEX-clausura-2027-1-2027-01-08-atlante-queretaro",
+   "kickoff_utc": "2027-01-09T01:00:00Z",
+   "round": "1",
+   "home_team": "Atlante",
+   "away_team": "Queretaro",
+   "model": {
+    "home": 0.425368869064098,
+    "draw": 0.2662973603153445,
+    "away": 0.3083337706205574,
+    "method": "market_anchor",
+    "anchor_proof": "exempt"
+   },
+   "quotes": [],
+   "best": {},
+   "judged": null,
+   "bet": null,
+   "state": ""
+  },
+  {
+   "fixture_id": "MEX-clausura-2027-1-2027-01-08-fc-juarez-cruz-azul",
+   "kickoff_utc": "2027-01-09T03:00:00Z",
+   "round": "1",
+   "home_team": "FC Juarez",
+   "away_team": "Cruz Azul",
+   "model": {
+    "home": 0.17801119890017908,
+    "draw": 0.21560188957165005,
+    "away": 0.6063869115281709,
+    "method": "market_anchor",
+    "anchor_proof": "exempt"
+   },
+   "quotes": [],
+   "best": {},
+   "judged": null,
+   "bet": null,
+   "state": ""
+  },
+  {
+   "fixture_id": "MEX-clausura-2027-1-2027-01-08-atlas-leon",
+   "kickoff_utc": "2027-01-09T03:00:00Z",
+   "round": "1",
+   "home_team": "Atlas",
+   "away_team": "Leon",
+   "model": {
+    "home": 0.41333758806974236,
+    "draw": 0.262010636949979,
+    "away": 0.3246517749802788,
+    "method": "market_anchor",
+    "anchor_proof": "exempt"
+   },
+   "quotes": [],
+   "best": {},
+   "judged": null,
+   "bet": null,
+   "state": ""
+  },
+  {
+   "fixture_id": "MEX-clausura-2027-1-2027-01-09-atletico-san-luis-unam-pumas",
+   "kickoff_utc": "2027-01-09T23:00:00Z",
+   "round": "1",
+   "home_team": "Atletico San Luis",
+   "away_team": "UNAM Pumas",
+   "model": {
+    "home": 0.37342529850269524,
+    "draw": 0.26610891641009876,
+    "away": 0.36046578508720595,
+    "method": "market_anchor",
+    "anchor_proof": "exempt"
+   },
+   "quotes": [],
+   "best": {},
+   "judged": null,
+   "bet": null,
+   "state": ""
+  },
+  {
+   "fixture_id": "MEX-clausura-2027-1-2027-01-09-club-america-necaxa",
+   "kickoff_utc": "2027-01-10T01:00:00Z",
+   "round": "1",
+   "home_team": "Club America",
+   "away_team": "Necaxa",
+   "model": {
+    "home": 0.6528307387689911,
+    "draw": 0.19329020362258248,
+    "away": 0.15387905760842635,
+    "method": "market_anchor",
+    "anchor_proof": "exempt"
+   },
+   "quotes": [],
+   "best": {},
+   "judged": null,
+   "bet": null,
+   "state": ""
+  },
+  {
+   "fixture_id": "MEX-clausura-2027-1-2027-01-09-tigres-uanl-santos-laguna",
+   "kickoff_utc": "2027-01-10T01:00:00Z",
+   "round": "1",
+   "home_team": "Tigres UANL",
+   "away_team": "Santos Laguna",
+   "model": {
+    "home": 0.5352846995949311,
+    "draw": 0.23208868383275208,
+    "away": 0.23262661657231687,
+    "method": "market_anchor",
+    "anchor_proof": "exempt"
+   },
+   "quotes": [],
+   "best": {},
+   "judged": null,
+   "bet": null,
+   "state": ""
+  },
+  {
+   "fixture_id": "MEX-clausura-2027-1-2027-01-09-tijuana-guadalajara",
+   "kickoff_utc": "2027-01-10T03:00:00Z",
+   "round": "1",
+   "home_team": "Tijuana",
+   "away_team": "Guadalajara",
+   "model": {
+    "home": 0.25601660771391227,
+    "draw": 0.26332368344948026,
+    "away": 0.4806597088366074,
+    "method": "market_anchor",
+    "anchor_proof": "exempt"
+   },
+   "quotes": [],
+   "best": {},
+   "judged": null,
+   "bet": null,
+   "state": ""
+  },
+  {
+   "fixture_id": "MEX-clausura-2027-1-2027-01-10-toluca-puebla",
+   "kickoff_utc": "2027-01-11T00:00:00Z",
+   "round": "1",
+   "home_team": "Toluca",
+   "away_team": "Puebla",
+   "model": {
+    "home": 0.7295862263834545,
+    "draw": 0.1631172506556503,
+    "away": 0.1072965229608952,
+    "method": "market_anchor",
+    "anchor_proof": "exempt"
+   },
+   "quotes": [],
+   "best": {},
+   "judged": null,
+   "bet": null,
+   "state": ""
+  },
+  {
+   "fixture_id": "MEX-clausura-2027-1-2027-01-10-pachuca-monterrey",
+   "kickoff_utc": "2027-01-11T02:00:00Z",
+   "round": "1",
+   "home_team": "Pachuca",
+   "away_team": "Monterrey",
+   "model": {
+    "home": 0.41219084428746233,
+    "draw": 0.2635725692062633,
+    "away": 0.32423658650627446,
+    "method": "market_anchor",
+    "anchor_proof": "exempt"
+   },
+   "quotes": [],
+   "best": {},
+   "judged": null,
+   "bet": null,
+   "state": ""
+  }
+ ]
 }

@@ -1,11 +1,11 @@
 {
  "schema": 1,
  "league": "ligamx",
- "generated_at": "2026-12-23T06:22:26Z",
+ "generated_at": "2026-12-23T14:01:38Z",
  "competition": {
   "code": "MEX",
   "name": "Liga MX",
-  "season": "Apertura 2026",
+  "season": "Clausura 2027",
   "total_rounds": 17,
   "timezone": "America/Mexico_City"
  },
@@ -24,7 +24,7 @@
  "capture": {
   "fixtures": [
    {
-    "fixture_id": "MEX-apertura-2026-1-2027-01-08-atlante-queretaro",
+    "fixture_id": "MEX-clausura-2027-1-2027-01-08-atlante-queretaro",
     "kickoff_utc": "2027-01-09T01:00:00Z",
     "round": "1",
     "home_team": "Atlante",
@@ -33,23 +33,29 @@
      {
       "book": "duel",
       "role": "bet",
-      "status": "outside_window",
+      "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": null,
-      "window_opens_at": "2026-12-26T01:00:00Z"
+      "last_checked_at": "2026-12-23T14:01:33Z",
+      "window_opens_at": null,
+      "odds": null
      },
      {
       "book": "pinnacle",
       "role": "anchor",
-      "status": "outside_window",
-      "captured_at": null,
+      "status": "open",
+      "captured_at": "2026-12-23T13:21:14Z",
       "last_checked_at": null,
-      "window_opens_at": "2026-12-29T01:00:00Z"
+      "window_opens_at": null,
+      "odds": {
+       "home": 2.21,
+       "draw": 3.52,
+       "away": 3.21
+      }
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-1-2027-01-08-fc-juarez-cruz-azul",
+    "fixture_id": "MEX-clausura-2027-1-2027-01-08-fc-juarez-cruz-azul",
     "kickoff_utc": "2027-01-09T03:00:00Z",
     "round": "1",
     "home_team": "FC Juarez",
@@ -58,23 +64,29 @@
      {
       "book": "duel",
       "role": "bet",
-      "status": "outside_window",
+      "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": null,
-      "window_opens_at": "2026-12-26T03:00:00Z"
+      "last_checked_at": "2026-12-23T14:01:33Z",
+      "window_opens_at": null,
+      "odds": null
      },
      {
       "book": "pinnacle",
       "role": "anchor",
-      "status": "outside_window",
-      "captured_at": null,
+      "status": "open",
+      "captured_at": "2026-12-23T13:21:14Z",
       "last_checked_at": null,
-      "window_opens_at": "2026-12-29T03:00:00Z"
+      "window_opens_at": null,
+      "odds": {
+       "home": 4.91,
+       "draw": 4.47,
+       "away": 1.5988
+      }
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-1-2027-01-08-atlas-leon",
+    "fixture_id": "MEX-clausura-2027-1-2027-01-08-atlas-leon",
     "kickoff_utc": "2027-01-09T03:00:00Z",
     "round": "1",
     "home_team": "Atlas",
@@ -83,23 +95,29 @@
      {
       "book": "duel",
       "role": "bet",
-      "status": "outside_window",
+      "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": null,
-      "window_opens_at": "2026-12-26T03:00:00Z"
+      "last_checked_at": "2026-12-23T14:01:33Z",
+      "window_opens_at": null,
+      "odds": null
      },
      {
       "book": "pinnacle",
       "role": "anchor",
-      "status": "outside_window",
-      "captured_at": null,
+      "status": "open",
+      "captured_at": "2026-12-23T13:21:14Z",
       "last_checked_at": null,
-      "window_opens_at": "2026-12-29T03:00:00Z"
+      "window_opens_at": null,
+      "odds": {
+       "home": 2.38,
+       "draw": 3.48,
+       "away": 2.94
+      }
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-1-2027-01-09-atletico-san-luis-unam-pumas",
+    "fixture_id": "MEX-clausura-2027-1-2027-01-09-atletico-san-luis-unam-pumas",
     "kickoff_utc": "2027-01-09T23:00:00Z",
     "round": "1",
     "home_team": "Atletico San Luis",
@@ -108,23 +126,29 @@
      {
       "book": "duel",
       "role": "bet",
-      "status": "outside_window",
+      "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": null,
-      "window_opens_at": "2026-12-26T23:00:00Z"
+      "last_checked_at": "2026-12-23T14:01:33Z",
+      "window_opens_at": null,
+      "odds": null
      },
      {
       "book": "pinnacle",
       "role": "anchor",
-      "status": "outside_window",
-      "captured_at": null,
+      "status": "open",
+      "captured_at": "2026-12-23T13:21:14Z",
       "last_checked_at": null,
-      "window_opens_at": "2026-12-29T23:00:00Z"
+      "window_opens_at": null,
+      "odds": {
+       "home": 2.56,
+       "draw": 3.46,
+       "away": 2.72
+      }
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-1-2027-01-09-club-america-necaxa",
+    "fixture_id": "MEX-clausura-2027-1-2027-01-09-club-america-necaxa",
     "kickoff_utc": "2027-01-10T01:00:00Z",
     "round": "1",
     "home_team": "Club America",
@@ -133,23 +157,29 @@
      {
       "book": "duel",
       "role": "bet",
-      "status": "outside_window",
+      "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": null,
-      "window_opens_at": "2026-12-27T01:00:00Z"
+      "last_checked_at": "2026-12-23T14:01:33Z",
+      "window_opens_at": null,
+      "odds": null
      },
      {
       "book": "pinnacle",
       "role": "anchor",
-      "status": "outside_window",
-      "captured_at": null,
+      "status": "open",
+      "captured_at": "2026-12-23T13:21:14Z",
       "last_checked_at": null,
-      "window_opens_at": "2026-12-30T01:00:00Z"
+      "window_opens_at": null,
+      "odds": {
+       "home": 1.4695,
+       "draw": 4.94,
+       "away": 5.86
+      }
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-1-2027-01-09-tigres-uanl-santos-laguna",
+    "fixture_id": "MEX-clausura-2027-1-2027-01-09-tigres-uanl-santos-laguna",
     "kickoff_utc": "2027-01-10T01:00:00Z",
     "round": "1",
     "home_team": "Tigres UANL",
@@ -158,23 +188,29 @@
      {
       "book": "duel",
       "role": "bet",
-      "status": "outside_window",
+      "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": null,
-      "window_opens_at": "2026-12-27T01:00:00Z"
+      "last_checked_at": "2026-12-23T14:01:33Z",
+      "window_opens_at": null,
+      "odds": null
      },
      {
       "book": "pinnacle",
       "role": "anchor",
-      "status": "outside_window",
-      "captured_at": null,
+      "status": "open",
+      "captured_at": "2026-12-23T13:21:14Z",
       "last_checked_at": null,
-      "window_opens_at": "2026-12-30T01:00:00Z"
+      "window_opens_at": null,
+      "odds": {
+       "home": 1.8621,
+       "draw": 3.9,
+       "away": 3.91
+      }
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-1-2027-01-09-tijuana-guadalajara",
+    "fixture_id": "MEX-clausura-2027-1-2027-01-09-tijuana-guadalajara",
     "kickoff_utc": "2027-01-10T03:00:00Z",
     "round": "1",
     "home_team": "Tijuana",
@@ -183,23 +219,29 @@
      {
       "book": "duel",
       "role": "bet",
-      "status": "outside_window",
+      "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": null,
-      "window_opens_at": "2026-12-27T03:00:00Z"
+      "last_checked_at": "2026-12-23T14:01:33Z",
+      "window_opens_at": null,
+      "odds": null
      },
      {
       "book": "pinnacle",
       "role": "anchor",
-      "status": "outside_window",
-      "captured_at": null,
+      "status": "open",
+      "captured_at": "2026-12-23T13:21:14Z",
       "last_checked_at": null,
-      "window_opens_at": "2026-12-30T03:00:00Z"
+      "window_opens_at": null,
+      "odds": {
+       "home": 3.62,
+       "draw": 3.54,
+       "away": 2.04
+      }
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-1-2027-01-10-toluca-puebla",
+    "fixture_id": "MEX-clausura-2027-1-2027-01-10-toluca-puebla",
     "kickoff_utc": "2027-01-11T00:00:00Z",
     "round": "1",
     "home_team": "Toluca",
@@ -208,23 +250,29 @@
      {
       "book": "duel",
       "role": "bet",
-      "status": "outside_window",
+      "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": null,
-      "window_opens_at": "2026-12-28T00:00:00Z"
+      "last_checked_at": "2026-12-23T14:01:33Z",
+      "window_opens_at": null,
+      "odds": null
      },
      {
       "book": "pinnacle",
       "role": "anchor",
-      "status": "outside_window",
-      "captured_at": null,
+      "status": "open",
+      "captured_at": "2026-12-23T13:21:14Z",
       "last_checked_at": null,
-      "window_opens_at": "2026-12-31T00:00:00Z"
+      "window_opens_at": null,
+      "odds": {
+       "home": 1.3333,
+       "draw": 5.75,
+       "away": 7.67
+      }
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-1-2027-01-10-pachuca-monterrey",
+    "fixture_id": "MEX-clausura-2027-1-2027-01-10-pachuca-monterrey",
     "kickoff_utc": "2027-01-11T02:00:00Z",
     "round": "1",
     "home_team": "Pachuca",
@@ -233,23 +281,29 @@
      {
       "book": "duel",
       "role": "bet",
-      "status": "outside_window",
+      "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": null,
-      "window_opens_at": "2026-12-28T02:00:00Z"
+      "last_checked_at": "2026-12-23T14:01:33Z",
+      "window_opens_at": null,
+      "odds": null
      },
      {
       "book": "pinnacle",
       "role": "anchor",
-      "status": "outside_window",
-      "captured_at": null,
+      "status": "open",
+      "captured_at": "2026-12-23T13:21:14Z",
       "last_checked_at": null,
-      "window_opens_at": "2026-12-31T02:00:00Z"
+      "window_opens_at": null,
+      "odds": {
+       "home": 2.32,
+       "draw": 3.53,
+       "away": 3.01
+      }
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-2-2027-01-15-necaxa-tigres-uanl",
+    "fixture_id": "MEX-clausura-2027-2-2027-01-15-necaxa-tigres-uanl",
     "kickoff_utc": "2027-01-15T19:00:00Z",
     "round": "2",
     "home_team": "Necaxa",
@@ -261,7 +315,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-01T19:00:00Z"
+      "window_opens_at": "2026-12-25T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -269,12 +324,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-04T19:00:00Z"
+      "window_opens_at": "2026-12-25T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-2-2027-01-15-tijuana-club-america",
+    "fixture_id": "MEX-clausura-2027-2-2027-01-15-tijuana-club-america",
     "kickoff_utc": "2027-01-15T21:00:00Z",
     "round": "2",
     "home_team": "Tijuana",
@@ -286,7 +342,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-01T21:00:00Z"
+      "window_opens_at": "2026-12-25T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -294,12 +351,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-04T21:00:00Z"
+      "window_opens_at": "2026-12-25T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-2-2027-01-15-puebla-queretaro",
+    "fixture_id": "MEX-clausura-2027-2-2027-01-15-puebla-queretaro",
     "kickoff_utc": "2027-01-15T21:00:00Z",
     "round": "2",
     "home_team": "Puebla",
@@ -311,7 +369,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-01T21:00:00Z"
+      "window_opens_at": "2026-12-25T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -319,12 +378,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-04T21:00:00Z"
+      "window_opens_at": "2026-12-25T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-2-2027-01-16-guadalajara-atletico-san-luis",
+    "fixture_id": "MEX-clausura-2027-2-2027-01-16-guadalajara-atletico-san-luis",
     "kickoff_utc": "2027-01-16T17:00:00Z",
     "round": "2",
     "home_team": "Guadalajara",
@@ -336,7 +396,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-02T17:00:00Z"
+      "window_opens_at": "2026-12-26T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -344,12 +405,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-05T17:00:00Z"
+      "window_opens_at": "2026-12-26T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-2-2027-01-16-monterrey-atlas",
+    "fixture_id": "MEX-clausura-2027-2-2027-01-16-monterrey-atlas",
     "kickoff_utc": "2027-01-16T19:00:00Z",
     "round": "2",
     "home_team": "Monterrey",
@@ -361,7 +423,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-02T19:00:00Z"
+      "window_opens_at": "2026-12-26T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -369,12 +432,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-05T19:00:00Z"
+      "window_opens_at": "2026-12-26T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-2-2027-01-16-cruz-azul-pachuca",
+    "fixture_id": "MEX-clausura-2027-2-2027-01-16-cruz-azul-pachuca",
     "kickoff_utc": "2027-01-16T21:00:00Z",
     "round": "2",
     "home_team": "Cruz Azul",
@@ -386,7 +450,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-02T21:00:00Z"
+      "window_opens_at": "2026-12-26T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -394,12 +459,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-05T21:00:00Z"
+      "window_opens_at": "2026-12-26T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-2-2027-01-17-unam-pumas-fc-juarez",
+    "fixture_id": "MEX-clausura-2027-2-2027-01-17-unam-pumas-fc-juarez",
     "kickoff_utc": "2027-01-17T12:00:00Z",
     "round": "2",
     "home_team": "UNAM Pumas",
@@ -411,7 +477,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-03T12:00:00Z"
+      "window_opens_at": "2026-12-27T12:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -419,12 +486,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-06T12:00:00Z"
+      "window_opens_at": "2026-12-27T12:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-2-2027-01-17-santos-laguna-toluca",
+    "fixture_id": "MEX-clausura-2027-2-2027-01-17-santos-laguna-toluca",
     "kickoff_utc": "2027-01-17T17:00:00Z",
     "round": "2",
     "home_team": "Santos Laguna",
@@ -436,7 +504,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-03T17:00:00Z"
+      "window_opens_at": "2026-12-27T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -444,12 +513,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-06T17:00:00Z"
+      "window_opens_at": "2026-12-27T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-2-2027-01-17-leon-atlante",
+    "fixture_id": "MEX-clausura-2027-2-2027-01-17-leon-atlante",
     "kickoff_utc": "2027-01-17T19:00:00Z",
     "round": "2",
     "home_team": "Leon",
@@ -461,7 +531,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-03T19:00:00Z"
+      "window_opens_at": "2026-12-27T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -469,12 +540,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-06T19:00:00Z"
+      "window_opens_at": "2026-12-27T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-3-2027-01-22-atletico-san-luis-monterrey",
+    "fixture_id": "MEX-clausura-2027-3-2027-01-22-atletico-san-luis-monterrey",
     "kickoff_utc": "2027-01-22T19:00:00Z",
     "round": "3",
     "home_team": "Atletico San Luis",
@@ -486,7 +558,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-08T19:00:00Z"
+      "window_opens_at": "2027-01-01T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -494,12 +567,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-11T19:00:00Z"
+      "window_opens_at": "2027-01-01T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-3-2027-01-22-fc-juarez-toluca",
+    "fixture_id": "MEX-clausura-2027-3-2027-01-22-fc-juarez-toluca",
     "kickoff_utc": "2027-01-22T19:00:00Z",
     "round": "3",
     "home_team": "FC Juarez",
@@ -511,7 +585,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-08T19:00:00Z"
+      "window_opens_at": "2027-01-01T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -519,12 +594,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-11T19:00:00Z"
+      "window_opens_at": "2027-01-01T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-3-2027-01-22-atlante-cruz-azul",
+    "fixture_id": "MEX-clausura-2027-3-2027-01-22-atlante-cruz-azul",
     "kickoff_utc": "2027-01-22T21:00:00Z",
     "round": "3",
     "home_team": "Atlante",
@@ -536,7 +612,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-08T21:00:00Z"
+      "window_opens_at": "2027-01-01T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -544,12 +621,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-11T21:00:00Z"
+      "window_opens_at": "2027-01-01T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-3-2027-01-23-pachuca-santos-laguna",
+    "fixture_id": "MEX-clausura-2027-3-2027-01-23-pachuca-santos-laguna",
     "kickoff_utc": "2027-01-23T17:00:00Z",
     "round": "3",
     "home_team": "Pachuca",
@@ -561,7 +639,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-09T17:00:00Z"
+      "window_opens_at": "2027-01-02T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -569,12 +648,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-12T17:00:00Z"
+      "window_opens_at": "2027-01-02T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-3-2027-01-23-club-america-leon",
+    "fixture_id": "MEX-clausura-2027-3-2027-01-23-club-america-leon",
     "kickoff_utc": "2027-01-23T19:00:00Z",
     "round": "3",
     "home_team": "Club America",
@@ -586,7 +666,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-09T19:00:00Z"
+      "window_opens_at": "2027-01-02T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -594,12 +675,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-12T19:00:00Z"
+      "window_opens_at": "2027-01-02T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-3-2027-01-23-puebla-tijuana",
+    "fixture_id": "MEX-clausura-2027-3-2027-01-23-puebla-tijuana",
     "kickoff_utc": "2027-01-23T19:00:00Z",
     "round": "3",
     "home_team": "Puebla",
@@ -611,7 +693,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-09T19:00:00Z"
+      "window_opens_at": "2027-01-02T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -619,12 +702,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-12T19:00:00Z"
+      "window_opens_at": "2027-01-02T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-3-2027-01-23-tigres-uanl-guadalajara",
+    "fixture_id": "MEX-clausura-2027-3-2027-01-23-tigres-uanl-guadalajara",
     "kickoff_utc": "2027-01-23T21:00:00Z",
     "round": "3",
     "home_team": "Tigres UANL",
@@ -636,7 +720,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-09T21:00:00Z"
+      "window_opens_at": "2027-01-02T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -644,12 +729,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-12T21:00:00Z"
+      "window_opens_at": "2027-01-02T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-3-2027-01-24-atlas-necaxa",
+    "fixture_id": "MEX-clausura-2027-3-2027-01-24-atlas-necaxa",
     "kickoff_utc": "2027-01-24T17:00:00Z",
     "round": "3",
     "home_team": "Atlas",
@@ -661,7 +747,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-10T17:00:00Z"
+      "window_opens_at": "2027-01-03T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -669,12 +756,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-13T17:00:00Z"
+      "window_opens_at": "2027-01-03T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-3-2027-01-24-queretaro-unam-pumas",
+    "fixture_id": "MEX-clausura-2027-3-2027-01-24-queretaro-unam-pumas",
     "kickoff_utc": "2027-01-24T19:00:00Z",
     "round": "3",
     "home_team": "Queretaro",
@@ -686,7 +774,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-10T19:00:00Z"
+      "window_opens_at": "2027-01-03T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -694,12 +783,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-13T19:00:00Z"
+      "window_opens_at": "2027-01-03T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-4-2027-01-29-leon-tigres-uanl",
+    "fixture_id": "MEX-clausura-2027-4-2027-01-29-leon-tigres-uanl",
     "kickoff_utc": "2027-01-29T19:00:00Z",
     "round": "4",
     "home_team": "Leon",
@@ -711,7 +801,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-15T19:00:00Z"
+      "window_opens_at": "2027-01-08T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -719,12 +810,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-18T19:00:00Z"
+      "window_opens_at": "2027-01-08T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-4-2027-01-29-unam-pumas-atlas",
+    "fixture_id": "MEX-clausura-2027-4-2027-01-29-unam-pumas-atlas",
     "kickoff_utc": "2027-01-29T21:00:00Z",
     "round": "4",
     "home_team": "UNAM Pumas",
@@ -736,7 +828,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-15T21:00:00Z"
+      "window_opens_at": "2027-01-08T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -744,12 +837,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-18T21:00:00Z"
+      "window_opens_at": "2027-01-08T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-4-2027-01-29-tijuana-pachuca",
+    "fixture_id": "MEX-clausura-2027-4-2027-01-29-tijuana-pachuca",
     "kickoff_utc": "2027-01-29T21:00:00Z",
     "round": "4",
     "home_team": "Tijuana",
@@ -761,7 +855,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-15T21:00:00Z"
+      "window_opens_at": "2027-01-08T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -769,12 +864,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-18T21:00:00Z"
+      "window_opens_at": "2027-01-08T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-4-2027-01-30-guadalajara-puebla",
+    "fixture_id": "MEX-clausura-2027-4-2027-01-30-guadalajara-puebla",
     "kickoff_utc": "2027-01-30T17:00:00Z",
     "round": "4",
     "home_team": "Guadalajara",
@@ -786,7 +882,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-16T17:00:00Z"
+      "window_opens_at": "2027-01-09T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -794,12 +891,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-19T17:00:00Z"
+      "window_opens_at": "2027-01-09T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-4-2027-01-30-santos-laguna-atletico-san-luis",
+    "fixture_id": "MEX-clausura-2027-4-2027-01-30-santos-laguna-atletico-san-luis",
     "kickoff_utc": "2027-01-30T17:00:00Z",
     "round": "4",
     "home_team": "Santos Laguna",
@@ -811,7 +909,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-16T17:00:00Z"
+      "window_opens_at": "2027-01-09T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -819,12 +918,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-19T17:00:00Z"
+      "window_opens_at": "2027-01-09T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-4-2027-01-30-club-america-fc-juarez",
+    "fixture_id": "MEX-clausura-2027-4-2027-01-30-club-america-fc-juarez",
     "kickoff_utc": "2027-01-30T19:00:00Z",
     "round": "4",
     "home_team": "Club America",
@@ -836,7 +936,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-16T19:00:00Z"
+      "window_opens_at": "2027-01-09T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -844,12 +945,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-19T19:00:00Z"
+      "window_opens_at": "2027-01-09T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-4-2027-01-30-toluca-queretaro",
+    "fixture_id": "MEX-clausura-2027-4-2027-01-30-toluca-queretaro",
     "kickoff_utc": "2027-01-30T19:00:00Z",
     "round": "4",
     "home_team": "Toluca",
@@ -861,7 +963,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-16T19:00:00Z"
+      "window_opens_at": "2027-01-09T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -869,12 +972,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-19T19:00:00Z"
+      "window_opens_at": "2027-01-09T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-4-2027-01-30-monterrey-atlante",
+    "fixture_id": "MEX-clausura-2027-4-2027-01-30-monterrey-atlante",
     "kickoff_utc": "2027-01-30T21:00:00Z",
     "round": "4",
     "home_team": "Monterrey",
@@ -886,7 +990,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-16T21:00:00Z"
+      "window_opens_at": "2027-01-09T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -894,12 +999,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-19T21:00:00Z"
+      "window_opens_at": "2027-01-09T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-4-2027-01-31-cruz-azul-necaxa",
+    "fixture_id": "MEX-clausura-2027-4-2027-01-31-cruz-azul-necaxa",
     "kickoff_utc": "2027-01-31T17:00:00Z",
     "round": "4",
     "home_team": "Cruz Azul",
@@ -911,7 +1017,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-17T17:00:00Z"
+      "window_opens_at": "2027-01-10T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -919,12 +1026,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-20T17:00:00Z"
+      "window_opens_at": "2027-01-10T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-5-2027-02-05-atlante-tijuana",
+    "fixture_id": "MEX-clausura-2027-5-2027-02-05-atlante-tijuana",
     "kickoff_utc": "2027-02-05T19:00:00Z",
     "round": "5",
     "home_team": "Atlante",
@@ -936,7 +1044,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-22T19:00:00Z"
+      "window_opens_at": "2027-01-15T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -944,12 +1053,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-25T19:00:00Z"
+      "window_opens_at": "2027-01-15T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-5-2027-02-05-puebla-club-america",
+    "fixture_id": "MEX-clausura-2027-5-2027-02-05-puebla-club-america",
     "kickoff_utc": "2027-02-05T21:00:00Z",
     "round": "5",
     "home_team": "Puebla",
@@ -961,7 +1071,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-22T21:00:00Z"
+      "window_opens_at": "2027-01-15T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -969,12 +1080,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-25T21:00:00Z"
+      "window_opens_at": "2027-01-15T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-5-2027-02-06-guadalajara-pachuca",
+    "fixture_id": "MEX-clausura-2027-5-2027-02-06-guadalajara-pachuca",
     "kickoff_utc": "2027-02-06T17:00:00Z",
     "round": "5",
     "home_team": "Guadalajara",
@@ -986,7 +1098,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-23T17:00:00Z"
+      "window_opens_at": "2027-01-16T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -994,12 +1107,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-26T17:00:00Z"
+      "window_opens_at": "2027-01-16T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-5-2027-02-06-necaxa-santos-laguna",
+    "fixture_id": "MEX-clausura-2027-5-2027-02-06-necaxa-santos-laguna",
     "kickoff_utc": "2027-02-06T17:00:00Z",
     "round": "5",
     "home_team": "Necaxa",
@@ -1011,7 +1125,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-23T17:00:00Z"
+      "window_opens_at": "2027-01-16T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1019,12 +1134,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-26T17:00:00Z"
+      "window_opens_at": "2027-01-16T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-5-2027-02-06-tigres-uanl-atlas",
+    "fixture_id": "MEX-clausura-2027-5-2027-02-06-tigres-uanl-atlas",
     "kickoff_utc": "2027-02-06T19:00:00Z",
     "round": "5",
     "home_team": "Tigres UANL",
@@ -1036,7 +1152,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-23T19:00:00Z"
+      "window_opens_at": "2027-01-16T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1044,12 +1161,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-26T19:00:00Z"
+      "window_opens_at": "2027-01-16T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-5-2027-02-06-cruz-azul-monterrey",
+    "fixture_id": "MEX-clausura-2027-5-2027-02-06-cruz-azul-monterrey",
     "kickoff_utc": "2027-02-06T21:00:00Z",
     "round": "5",
     "home_team": "Cruz Azul",
@@ -1061,7 +1179,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-23T21:00:00Z"
+      "window_opens_at": "2027-01-16T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1069,12 +1188,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-26T21:00:00Z"
+      "window_opens_at": "2027-01-16T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-5-2027-02-07-atletico-san-luis-toluca",
+    "fixture_id": "MEX-clausura-2027-5-2027-02-07-atletico-san-luis-toluca",
     "kickoff_utc": "2027-02-07T17:00:00Z",
     "round": "5",
     "home_team": "Atletico San Luis",
@@ -1086,7 +1206,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-24T17:00:00Z"
+      "window_opens_at": "2027-01-17T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1094,12 +1215,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-27T17:00:00Z"
+      "window_opens_at": "2027-01-17T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-5-2027-02-07-queretaro-fc-juarez",
+    "fixture_id": "MEX-clausura-2027-5-2027-02-07-queretaro-fc-juarez",
     "kickoff_utc": "2027-02-07T19:00:00Z",
     "round": "5",
     "home_team": "Queretaro",
@@ -1111,7 +1233,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-24T19:00:00Z"
+      "window_opens_at": "2027-01-17T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1119,12 +1242,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-27T19:00:00Z"
+      "window_opens_at": "2027-01-17T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-5-2027-02-07-leon-unam-pumas",
+    "fixture_id": "MEX-clausura-2027-5-2027-02-07-leon-unam-pumas",
     "kickoff_utc": "2027-02-07T21:00:00Z",
     "round": "5",
     "home_team": "Leon",
@@ -1136,7 +1260,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-24T21:00:00Z"
+      "window_opens_at": "2027-01-17T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1144,12 +1269,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-27T21:00:00Z"
+      "window_opens_at": "2027-01-17T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-6-2027-02-11-tijuana-necaxa",
+    "fixture_id": "MEX-clausura-2027-6-2027-02-11-tijuana-necaxa",
     "kickoff_utc": "2027-02-11T21:00:00Z",
     "round": "6",
     "home_team": "Tijuana",
@@ -1161,7 +1287,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-28T21:00:00Z"
+      "window_opens_at": "2027-01-21T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1169,12 +1296,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-31T21:00:00Z"
+      "window_opens_at": "2027-01-21T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-6-2027-02-12-atlante-tigres-uanl",
+    "fixture_id": "MEX-clausura-2027-6-2027-02-12-atlante-tigres-uanl",
     "kickoff_utc": "2027-02-12T19:00:00Z",
     "round": "6",
     "home_team": "Atlante",
@@ -1186,7 +1314,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-29T19:00:00Z"
+      "window_opens_at": "2027-01-22T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1194,12 +1323,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-01T19:00:00Z"
+      "window_opens_at": "2027-01-22T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-6-2027-02-12-fc-juarez-guadalajara",
+    "fixture_id": "MEX-clausura-2027-6-2027-02-12-fc-juarez-guadalajara",
     "kickoff_utc": "2027-02-12T21:00:00Z",
     "round": "6",
     "home_team": "FC Juarez",
@@ -1211,7 +1341,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-29T21:00:00Z"
+      "window_opens_at": "2027-01-22T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1219,12 +1350,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-01T21:00:00Z"
+      "window_opens_at": "2027-01-22T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-6-2027-02-12-atlas-atletico-san-luis",
+    "fixture_id": "MEX-clausura-2027-6-2027-02-12-atlas-atletico-san-luis",
     "kickoff_utc": "2027-02-12T21:00:00Z",
     "round": "6",
     "home_team": "Atlas",
@@ -1236,7 +1368,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-29T21:00:00Z"
+      "window_opens_at": "2027-01-22T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1244,12 +1377,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-01T21:00:00Z"
+      "window_opens_at": "2027-01-22T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-6-2027-02-13-pachuca-unam-pumas",
+    "fixture_id": "MEX-clausura-2027-6-2027-02-13-pachuca-unam-pumas",
     "kickoff_utc": "2027-02-13T17:00:00Z",
     "round": "6",
     "home_team": "Pachuca",
@@ -1261,7 +1395,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-30T17:00:00Z"
+      "window_opens_at": "2027-01-23T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1269,12 +1404,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-02T17:00:00Z"
+      "window_opens_at": "2027-01-23T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-6-2027-02-13-monterrey-puebla",
+    "fixture_id": "MEX-clausura-2027-6-2027-02-13-monterrey-puebla",
     "kickoff_utc": "2027-02-13T17:00:00Z",
     "round": "6",
     "home_team": "Monterrey",
@@ -1286,7 +1422,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-30T17:00:00Z"
+      "window_opens_at": "2027-01-23T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1294,12 +1431,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-02T17:00:00Z"
+      "window_opens_at": "2027-01-23T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-6-2027-02-13-santos-laguna-cruz-azul",
+    "fixture_id": "MEX-clausura-2027-6-2027-02-13-santos-laguna-cruz-azul",
     "kickoff_utc": "2027-02-13T19:00:00Z",
     "round": "6",
     "home_team": "Santos Laguna",
@@ -1311,7 +1449,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-30T19:00:00Z"
+      "window_opens_at": "2027-01-23T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1319,12 +1458,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-02T19:00:00Z"
+      "window_opens_at": "2027-01-23T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-6-2027-02-13-toluca-leon",
+    "fixture_id": "MEX-clausura-2027-6-2027-02-13-toluca-leon",
     "kickoff_utc": "2027-02-13T19:00:00Z",
     "round": "6",
     "home_team": "Toluca",
@@ -1336,7 +1476,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-30T19:00:00Z"
+      "window_opens_at": "2027-01-23T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1344,12 +1485,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-02T19:00:00Z"
+      "window_opens_at": "2027-01-23T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-6-2027-02-13-club-america-queretaro",
+    "fixture_id": "MEX-clausura-2027-6-2027-02-13-club-america-queretaro",
     "kickoff_utc": "2027-02-13T21:00:00Z",
     "round": "6",
     "home_team": "Club America",
@@ -1361,7 +1503,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-01-30T21:00:00Z"
+      "window_opens_at": "2027-01-23T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1369,12 +1512,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-02T21:00:00Z"
+      "window_opens_at": "2027-01-23T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-7-2027-02-19-necaxa-toluca",
+    "fixture_id": "MEX-clausura-2027-7-2027-02-19-necaxa-toluca",
     "kickoff_utc": "2027-02-19T19:00:00Z",
     "round": "7",
     "home_team": "Necaxa",
@@ -1386,7 +1530,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-05T19:00:00Z"
+      "window_opens_at": "2027-01-29T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1394,12 +1539,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-08T19:00:00Z"
+      "window_opens_at": "2027-01-29T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-7-2027-02-19-puebla-atlas",
+    "fixture_id": "MEX-clausura-2027-7-2027-02-19-puebla-atlas",
     "kickoff_utc": "2027-02-19T21:00:00Z",
     "round": "7",
     "home_team": "Puebla",
@@ -1411,7 +1557,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-05T21:00:00Z"
+      "window_opens_at": "2027-01-29T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1419,12 +1566,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-08T21:00:00Z"
+      "window_opens_at": "2027-01-29T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-7-2027-02-20-guadalajara-santos-laguna",
+    "fixture_id": "MEX-clausura-2027-7-2027-02-20-guadalajara-santos-laguna",
     "kickoff_utc": "2027-02-20T17:00:00Z",
     "round": "7",
     "home_team": "Guadalajara",
@@ -1436,7 +1584,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-06T17:00:00Z"
+      "window_opens_at": "2027-01-30T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1444,12 +1593,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-09T17:00:00Z"
+      "window_opens_at": "2027-01-30T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-7-2027-02-20-queretaro-tijuana",
+    "fixture_id": "MEX-clausura-2027-7-2027-02-20-queretaro-tijuana",
     "kickoff_utc": "2027-02-20T17:00:00Z",
     "round": "7",
     "home_team": "Queretaro",
@@ -1461,7 +1611,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-06T17:00:00Z"
+      "window_opens_at": "2027-01-30T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1469,12 +1620,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-09T17:00:00Z"
+      "window_opens_at": "2027-01-30T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-7-2027-02-20-monterrey-leon",
+    "fixture_id": "MEX-clausura-2027-7-2027-02-20-monterrey-leon",
     "kickoff_utc": "2027-02-20T19:00:00Z",
     "round": "7",
     "home_team": "Monterrey",
@@ -1486,7 +1638,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-06T19:00:00Z"
+      "window_opens_at": "2027-01-30T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1494,12 +1647,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-09T19:00:00Z"
+      "window_opens_at": "2027-01-30T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-7-2027-02-20-cruz-azul-tigres-uanl",
+    "fixture_id": "MEX-clausura-2027-7-2027-02-20-cruz-azul-tigres-uanl",
     "kickoff_utc": "2027-02-20T21:00:00Z",
     "round": "7",
     "home_team": "Cruz Azul",
@@ -1511,7 +1665,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-06T21:00:00Z"
+      "window_opens_at": "2027-01-30T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1519,12 +1674,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-09T21:00:00Z"
+      "window_opens_at": "2027-01-30T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-7-2027-02-21-unam-pumas-atlante",
+    "fixture_id": "MEX-clausura-2027-7-2027-02-21-unam-pumas-atlante",
     "kickoff_utc": "2027-02-21T12:00:00Z",
     "round": "7",
     "home_team": "UNAM Pumas",
@@ -1536,7 +1692,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-07T12:00:00Z"
+      "window_opens_at": "2027-01-31T12:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1544,12 +1701,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-10T12:00:00Z"
+      "window_opens_at": "2027-01-31T12:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-7-2027-02-21-pachuca-fc-juarez",
+    "fixture_id": "MEX-clausura-2027-7-2027-02-21-pachuca-fc-juarez",
     "kickoff_utc": "2027-02-21T18:00:00Z",
     "round": "7",
     "home_team": "Pachuca",
@@ -1561,7 +1719,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-07T18:00:00Z"
+      "window_opens_at": "2027-01-31T18:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1569,12 +1728,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-10T18:00:00Z"
+      "window_opens_at": "2027-01-31T18:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-7-2027-02-21-atletico-san-luis-club-america",
+    "fixture_id": "MEX-clausura-2027-7-2027-02-21-atletico-san-luis-club-america",
     "kickoff_utc": "2027-02-21T20:00:00Z",
     "round": "7",
     "home_team": "Atletico San Luis",
@@ -1586,7 +1746,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-07T20:00:00Z"
+      "window_opens_at": "2027-01-31T20:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1594,12 +1755,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-10T20:00:00Z"
+      "window_opens_at": "2027-01-31T20:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-8-2027-02-26-fc-juarez-monterrey",
+    "fixture_id": "MEX-clausura-2027-8-2027-02-26-fc-juarez-monterrey",
     "kickoff_utc": "2027-02-26T19:00:00Z",
     "round": "8",
     "home_team": "FC Juarez",
@@ -1611,7 +1773,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-12T19:00:00Z"
+      "window_opens_at": "2027-02-05T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1619,12 +1782,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-15T19:00:00Z"
+      "window_opens_at": "2027-02-05T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-8-2027-02-26-atlante-puebla",
+    "fixture_id": "MEX-clausura-2027-8-2027-02-26-atlante-puebla",
     "kickoff_utc": "2027-02-26T19:00:00Z",
     "round": "8",
     "home_team": "Atlante",
@@ -1636,7 +1800,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-12T19:00:00Z"
+      "window_opens_at": "2027-02-05T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1644,12 +1809,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-15T19:00:00Z"
+      "window_opens_at": "2027-02-05T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-8-2027-02-26-tigres-uanl-pachuca",
+    "fixture_id": "MEX-clausura-2027-8-2027-02-26-tigres-uanl-pachuca",
     "kickoff_utc": "2027-02-26T21:00:00Z",
     "round": "8",
     "home_team": "Tigres UANL",
@@ -1661,7 +1827,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-12T21:00:00Z"
+      "window_opens_at": "2027-02-05T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1669,12 +1836,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-15T21:00:00Z"
+      "window_opens_at": "2027-02-05T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-8-2027-02-27-queretaro-guadalajara",
+    "fixture_id": "MEX-clausura-2027-8-2027-02-27-queretaro-guadalajara",
     "kickoff_utc": "2027-02-27T17:00:00Z",
     "round": "8",
     "home_team": "Queretaro",
@@ -1686,7 +1854,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-13T17:00:00Z"
+      "window_opens_at": "2027-02-06T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1694,12 +1863,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-16T17:00:00Z"
+      "window_opens_at": "2027-02-06T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-8-2027-02-27-atlas-toluca",
+    "fixture_id": "MEX-clausura-2027-8-2027-02-27-atlas-toluca",
     "kickoff_utc": "2027-02-27T19:00:00Z",
     "round": "8",
     "home_team": "Atlas",
@@ -1711,7 +1881,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-13T19:00:00Z"
+      "window_opens_at": "2027-02-06T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1719,12 +1890,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-16T19:00:00Z"
+      "window_opens_at": "2027-02-06T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-8-2027-02-27-club-america-cruz-azul",
+    "fixture_id": "MEX-clausura-2027-8-2027-02-27-club-america-cruz-azul",
     "kickoff_utc": "2027-02-27T21:00:00Z",
     "round": "8",
     "home_team": "Club America",
@@ -1736,7 +1908,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-13T21:00:00Z"
+      "window_opens_at": "2027-02-06T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1744,12 +1917,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-16T21:00:00Z"
+      "window_opens_at": "2027-02-06T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-8-2027-02-28-unam-pumas-santos-laguna",
+    "fixture_id": "MEX-clausura-2027-8-2027-02-28-unam-pumas-santos-laguna",
     "kickoff_utc": "2027-02-28T17:00:00Z",
     "round": "8",
     "home_team": "UNAM Pumas",
@@ -1761,7 +1935,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-14T17:00:00Z"
+      "window_opens_at": "2027-02-07T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1769,12 +1944,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-17T17:00:00Z"
+      "window_opens_at": "2027-02-07T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-8-2027-02-28-leon-necaxa",
+    "fixture_id": "MEX-clausura-2027-8-2027-02-28-leon-necaxa",
     "kickoff_utc": "2027-02-28T19:00:00Z",
     "round": "8",
     "home_team": "Leon",
@@ -1786,7 +1962,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-14T19:00:00Z"
+      "window_opens_at": "2027-02-07T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1794,12 +1971,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-17T19:00:00Z"
+      "window_opens_at": "2027-02-07T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-8-2027-02-28-tijuana-atletico-san-luis",
+    "fixture_id": "MEX-clausura-2027-8-2027-02-28-tijuana-atletico-san-luis",
     "kickoff_utc": "2027-02-28T21:00:00Z",
     "round": "8",
     "home_team": "Tijuana",
@@ -1811,7 +1989,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-14T21:00:00Z"
+      "window_opens_at": "2027-02-07T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1819,12 +1998,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-17T21:00:00Z"
+      "window_opens_at": "2027-02-07T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-9-2027-03-05-atletico-san-luis-tigres-uanl",
+    "fixture_id": "MEX-clausura-2027-9-2027-03-05-atletico-san-luis-tigres-uanl",
     "kickoff_utc": "2027-03-05T19:00:00Z",
     "round": "9",
     "home_team": "Atletico San Luis",
@@ -1836,7 +2016,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-19T19:00:00Z"
+      "window_opens_at": "2027-02-12T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1844,12 +2025,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-22T19:00:00Z"
+      "window_opens_at": "2027-02-12T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-9-2027-03-05-necaxa-unam-pumas",
+    "fixture_id": "MEX-clausura-2027-9-2027-03-05-necaxa-unam-pumas",
     "kickoff_utc": "2027-03-05T21:00:00Z",
     "round": "9",
     "home_team": "Necaxa",
@@ -1861,7 +2043,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-19T21:00:00Z"
+      "window_opens_at": "2027-02-12T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1869,12 +2052,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-22T21:00:00Z"
+      "window_opens_at": "2027-02-12T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-9-2027-03-05-puebla-fc-juarez",
+    "fixture_id": "MEX-clausura-2027-9-2027-03-05-puebla-fc-juarez",
     "kickoff_utc": "2027-03-05T21:00:00Z",
     "round": "9",
     "home_team": "Puebla",
@@ -1886,7 +2070,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-19T21:00:00Z"
+      "window_opens_at": "2027-02-12T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1894,12 +2079,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-22T21:00:00Z"
+      "window_opens_at": "2027-02-12T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-9-2027-03-06-guadalajara-leon",
+    "fixture_id": "MEX-clausura-2027-9-2027-03-06-guadalajara-leon",
     "kickoff_utc": "2027-03-06T17:00:00Z",
     "round": "9",
     "home_team": "Guadalajara",
@@ -1911,7 +2097,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-20T17:00:00Z"
+      "window_opens_at": "2027-02-13T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1919,12 +2106,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-23T17:00:00Z"
+      "window_opens_at": "2027-02-13T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-9-2027-03-06-club-america-atlas",
+    "fixture_id": "MEX-clausura-2027-9-2027-03-06-club-america-atlas",
     "kickoff_utc": "2027-03-06T19:00:00Z",
     "round": "9",
     "home_team": "Club America",
@@ -1936,7 +2124,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-20T19:00:00Z"
+      "window_opens_at": "2027-02-13T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1944,12 +2133,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-23T19:00:00Z"
+      "window_opens_at": "2027-02-13T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-9-2027-03-06-toluca-cruz-azul",
+    "fixture_id": "MEX-clausura-2027-9-2027-03-06-toluca-cruz-azul",
     "kickoff_utc": "2027-03-06T21:00:00Z",
     "round": "9",
     "home_team": "Toluca",
@@ -1961,7 +2151,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-20T21:00:00Z"
+      "window_opens_at": "2027-02-13T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1969,12 +2160,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-23T21:00:00Z"
+      "window_opens_at": "2027-02-13T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-9-2027-03-07-santos-laguna-tijuana",
+    "fixture_id": "MEX-clausura-2027-9-2027-03-07-santos-laguna-tijuana",
     "kickoff_utc": "2027-03-07T17:00:00Z",
     "round": "9",
     "home_team": "Santos Laguna",
@@ -1986,7 +2178,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-21T17:00:00Z"
+      "window_opens_at": "2027-02-14T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -1994,12 +2187,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-24T17:00:00Z"
+      "window_opens_at": "2027-02-14T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-9-2027-03-07-pachuca-atlante",
+    "fixture_id": "MEX-clausura-2027-9-2027-03-07-pachuca-atlante",
     "kickoff_utc": "2027-03-07T19:00:00Z",
     "round": "9",
     "home_team": "Pachuca",
@@ -2011,7 +2205,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-21T19:00:00Z"
+      "window_opens_at": "2027-02-14T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2019,12 +2214,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-24T19:00:00Z"
+      "window_opens_at": "2027-02-14T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-9-2027-03-07-monterrey-queretaro",
+    "fixture_id": "MEX-clausura-2027-9-2027-03-07-monterrey-queretaro",
     "kickoff_utc": "2027-03-07T21:00:00Z",
     "round": "9",
     "home_team": "Monterrey",
@@ -2036,7 +2232,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-21T21:00:00Z"
+      "window_opens_at": "2027-02-14T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2044,12 +2241,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-24T21:00:00Z"
+      "window_opens_at": "2027-02-14T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-10-2027-03-12-atlante-fc-juarez",
+    "fixture_id": "MEX-clausura-2027-10-2027-03-12-atlante-fc-juarez",
     "kickoff_utc": "2027-03-12T19:00:00Z",
     "round": "10",
     "home_team": "Atlante",
@@ -2061,7 +2259,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-26T19:00:00Z"
+      "window_opens_at": "2027-02-19T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2069,12 +2268,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-01T19:00:00Z"
+      "window_opens_at": "2027-02-19T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-10-2027-03-12-queretaro-atletico-san-luis",
+    "fixture_id": "MEX-clausura-2027-10-2027-03-12-queretaro-atletico-san-luis",
     "kickoff_utc": "2027-03-12T19:00:00Z",
     "round": "10",
     "home_team": "Queretaro",
@@ -2086,7 +2286,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-26T19:00:00Z"
+      "window_opens_at": "2027-02-19T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2094,12 +2295,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-01T19:00:00Z"
+      "window_opens_at": "2027-02-19T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-10-2027-03-12-tigres-uanl-unam-pumas",
+    "fixture_id": "MEX-clausura-2027-10-2027-03-12-tigres-uanl-unam-pumas",
     "kickoff_utc": "2027-03-12T21:00:00Z",
     "round": "10",
     "home_team": "Tigres UANL",
@@ -2111,7 +2313,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-26T21:00:00Z"
+      "window_opens_at": "2027-02-19T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2119,12 +2322,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-01T21:00:00Z"
+      "window_opens_at": "2027-02-19T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-10-2027-03-13-leon-puebla",
+    "fixture_id": "MEX-clausura-2027-10-2027-03-13-leon-puebla",
     "kickoff_utc": "2027-03-13T17:00:00Z",
     "round": "10",
     "home_team": "Leon",
@@ -2136,7 +2340,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-27T17:00:00Z"
+      "window_opens_at": "2027-02-20T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2144,12 +2349,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-02T17:00:00Z"
+      "window_opens_at": "2027-02-20T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-10-2027-03-13-toluca-club-america",
+    "fixture_id": "MEX-clausura-2027-10-2027-03-13-toluca-club-america",
     "kickoff_utc": "2027-03-13T19:00:00Z",
     "round": "10",
     "home_team": "Toluca",
@@ -2161,7 +2367,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-27T19:00:00Z"
+      "window_opens_at": "2027-02-20T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2169,12 +2376,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-02T19:00:00Z"
+      "window_opens_at": "2027-02-20T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-10-2027-03-13-cruz-azul-guadalajara",
+    "fixture_id": "MEX-clausura-2027-10-2027-03-13-cruz-azul-guadalajara",
     "kickoff_utc": "2027-03-13T21:00:00Z",
     "round": "10",
     "home_team": "Cruz Azul",
@@ -2186,7 +2394,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-27T21:00:00Z"
+      "window_opens_at": "2027-02-20T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2194,12 +2403,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-02T21:00:00Z"
+      "window_opens_at": "2027-02-20T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-10-2027-03-14-atlas-santos-laguna",
+    "fixture_id": "MEX-clausura-2027-10-2027-03-14-atlas-santos-laguna",
     "kickoff_utc": "2027-03-14T17:00:00Z",
     "round": "10",
     "home_team": "Atlas",
@@ -2211,7 +2421,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-28T17:00:00Z"
+      "window_opens_at": "2027-02-21T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2219,12 +2430,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-03T17:00:00Z"
+      "window_opens_at": "2027-02-21T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-10-2027-03-14-necaxa-pachuca",
+    "fixture_id": "MEX-clausura-2027-10-2027-03-14-necaxa-pachuca",
     "kickoff_utc": "2027-03-14T19:00:00Z",
     "round": "10",
     "home_team": "Necaxa",
@@ -2236,7 +2448,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-28T19:00:00Z"
+      "window_opens_at": "2027-02-21T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2244,12 +2457,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-03T19:00:00Z"
+      "window_opens_at": "2027-02-21T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-10-2027-03-14-tijuana-monterrey",
+    "fixture_id": "MEX-clausura-2027-10-2027-03-14-tijuana-monterrey",
     "kickoff_utc": "2027-03-14T21:00:00Z",
     "round": "10",
     "home_team": "Tijuana",
@@ -2261,7 +2475,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-02-28T21:00:00Z"
+      "window_opens_at": "2027-02-21T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2269,12 +2484,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-03T21:00:00Z"
+      "window_opens_at": "2027-02-21T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-11-2027-03-19-tigres-uanl-queretaro",
+    "fixture_id": "MEX-clausura-2027-11-2027-03-19-tigres-uanl-queretaro",
     "kickoff_utc": "2027-03-19T19:00:00Z",
     "round": "11",
     "home_team": "Tigres UANL",
@@ -2286,7 +2502,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-05T19:00:00Z"
+      "window_opens_at": "2027-02-26T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2294,12 +2511,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-08T19:00:00Z"
+      "window_opens_at": "2027-02-26T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-11-2027-03-19-atletico-san-luis-leon",
+    "fixture_id": "MEX-clausura-2027-11-2027-03-19-atletico-san-luis-leon",
     "kickoff_utc": "2027-03-19T19:00:00Z",
     "round": "11",
     "home_team": "Atletico San Luis",
@@ -2311,7 +2529,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-05T19:00:00Z"
+      "window_opens_at": "2027-02-26T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2319,12 +2538,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-08T19:00:00Z"
+      "window_opens_at": "2027-02-26T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-11-2027-03-19-puebla-cruz-azul",
+    "fixture_id": "MEX-clausura-2027-11-2027-03-19-puebla-cruz-azul",
     "kickoff_utc": "2027-03-19T21:00:00Z",
     "round": "11",
     "home_team": "Puebla",
@@ -2336,7 +2556,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-05T21:00:00Z"
+      "window_opens_at": "2027-02-26T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2344,12 +2565,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-08T21:00:00Z"
+      "window_opens_at": "2027-02-26T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-11-2027-03-20-pachuca-club-america",
+    "fixture_id": "MEX-clausura-2027-11-2027-03-20-pachuca-club-america",
     "kickoff_utc": "2027-03-20T17:00:00Z",
     "round": "11",
     "home_team": "Pachuca",
@@ -2361,7 +2583,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-06T17:00:00Z"
+      "window_opens_at": "2027-02-27T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2369,12 +2592,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-09T17:00:00Z"
+      "window_opens_at": "2027-02-27T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-11-2027-03-20-monterrey-toluca",
+    "fixture_id": "MEX-clausura-2027-11-2027-03-20-monterrey-toluca",
     "kickoff_utc": "2027-03-20T19:00:00Z",
     "round": "11",
     "home_team": "Monterrey",
@@ -2386,7 +2610,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-06T19:00:00Z"
+      "window_opens_at": "2027-02-27T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2394,12 +2619,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-09T19:00:00Z"
+      "window_opens_at": "2027-02-27T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-11-2027-03-20-fc-juarez-necaxa",
+    "fixture_id": "MEX-clausura-2027-11-2027-03-20-fc-juarez-necaxa",
     "kickoff_utc": "2027-03-20T19:00:00Z",
     "round": "11",
     "home_team": "FC Juarez",
@@ -2411,7 +2637,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-06T19:00:00Z"
+      "window_opens_at": "2027-02-27T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2419,12 +2646,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-09T19:00:00Z"
+      "window_opens_at": "2027-02-27T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-11-2027-03-20-guadalajara-atlas",
+    "fixture_id": "MEX-clausura-2027-11-2027-03-20-guadalajara-atlas",
     "kickoff_utc": "2027-03-20T21:00:00Z",
     "round": "11",
     "home_team": "Guadalajara",
@@ -2436,7 +2664,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-06T21:00:00Z"
+      "window_opens_at": "2027-02-27T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2444,12 +2673,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-09T21:00:00Z"
+      "window_opens_at": "2027-02-27T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-11-2027-03-21-santos-laguna-atlante",
+    "fixture_id": "MEX-clausura-2027-11-2027-03-21-santos-laguna-atlante",
     "kickoff_utc": "2027-03-21T17:00:00Z",
     "round": "11",
     "home_team": "Santos Laguna",
@@ -2461,7 +2691,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-07T17:00:00Z"
+      "window_opens_at": "2027-02-28T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2469,12 +2700,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-10T17:00:00Z"
+      "window_opens_at": "2027-02-28T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-11-2027-03-21-unam-pumas-tijuana",
+    "fixture_id": "MEX-clausura-2027-11-2027-03-21-unam-pumas-tijuana",
     "kickoff_utc": "2027-03-21T19:00:00Z",
     "round": "11",
     "home_team": "UNAM Pumas",
@@ -2486,7 +2718,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-07T19:00:00Z"
+      "window_opens_at": "2027-02-28T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2494,12 +2727,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-10T19:00:00Z"
+      "window_opens_at": "2027-02-28T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-12-2027-04-02-fc-juarez-atletico-san-luis",
+    "fixture_id": "MEX-clausura-2027-12-2027-04-02-fc-juarez-atletico-san-luis",
     "kickoff_utc": "2027-04-02T19:00:00Z",
     "round": "12",
     "home_team": "FC Juarez",
@@ -2511,7 +2745,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-19T19:00:00Z"
+      "window_opens_at": "2027-03-12T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2519,12 +2754,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-22T19:00:00Z"
+      "window_opens_at": "2027-03-12T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-12-2027-04-02-puebla-tigres-uanl",
+    "fixture_id": "MEX-clausura-2027-12-2027-04-02-puebla-tigres-uanl",
     "kickoff_utc": "2027-04-02T21:00:00Z",
     "round": "12",
     "home_team": "Puebla",
@@ -2536,7 +2772,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-19T21:00:00Z"
+      "window_opens_at": "2027-03-12T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2544,12 +2781,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-22T21:00:00Z"
+      "window_opens_at": "2027-03-12T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-12-2027-04-03-leon-santos-laguna",
+    "fixture_id": "MEX-clausura-2027-12-2027-04-03-leon-santos-laguna",
     "kickoff_utc": "2027-04-03T17:00:00Z",
     "round": "12",
     "home_team": "Leon",
@@ -2561,7 +2799,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-20T17:00:00Z"
+      "window_opens_at": "2027-03-13T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2569,12 +2808,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-23T17:00:00Z"
+      "window_opens_at": "2027-03-13T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-12-2027-04-03-atlas-tijuana",
+    "fixture_id": "MEX-clausura-2027-12-2027-04-03-atlas-tijuana",
     "kickoff_utc": "2027-04-03T17:00:00Z",
     "round": "12",
     "home_team": "Atlas",
@@ -2586,7 +2826,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-20T17:00:00Z"
+      "window_opens_at": "2027-03-13T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2594,12 +2835,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-23T17:00:00Z"
+      "window_opens_at": "2027-03-13T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-12-2027-04-03-toluca-guadalajara",
+    "fixture_id": "MEX-clausura-2027-12-2027-04-03-toluca-guadalajara",
     "kickoff_utc": "2027-04-03T19:00:00Z",
     "round": "12",
     "home_team": "Toluca",
@@ -2611,7 +2853,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-20T19:00:00Z"
+      "window_opens_at": "2027-03-13T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2619,12 +2862,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-23T19:00:00Z"
+      "window_opens_at": "2027-03-13T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-12-2027-04-03-cruz-azul-unam-pumas",
+    "fixture_id": "MEX-clausura-2027-12-2027-04-03-cruz-azul-unam-pumas",
     "kickoff_utc": "2027-04-03T21:00:00Z",
     "round": "12",
     "home_team": "Cruz Azul",
@@ -2636,7 +2880,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-20T21:00:00Z"
+      "window_opens_at": "2027-03-13T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2644,12 +2889,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-23T21:00:00Z"
+      "window_opens_at": "2027-03-13T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-12-2027-04-04-queretaro-pachuca",
+    "fixture_id": "MEX-clausura-2027-12-2027-04-04-queretaro-pachuca",
     "kickoff_utc": "2027-04-04T16:00:00Z",
     "round": "12",
     "home_team": "Queretaro",
@@ -2661,7 +2907,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-21T16:00:00Z"
+      "window_opens_at": "2027-03-14T16:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2669,12 +2916,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-24T16:00:00Z"
+      "window_opens_at": "2027-03-14T16:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-12-2027-04-04-monterrey-necaxa",
+    "fixture_id": "MEX-clausura-2027-12-2027-04-04-monterrey-necaxa",
     "kickoff_utc": "2027-04-04T18:00:00Z",
     "round": "12",
     "home_team": "Monterrey",
@@ -2686,7 +2934,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-21T18:00:00Z"
+      "window_opens_at": "2027-03-14T18:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2694,12 +2943,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-24T18:00:00Z"
+      "window_opens_at": "2027-03-14T18:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-12-2027-04-04-club-america-atlante",
+    "fixture_id": "MEX-clausura-2027-12-2027-04-04-club-america-atlante",
     "kickoff_utc": "2027-04-04T20:00:00Z",
     "round": "12",
     "home_team": "Club America",
@@ -2711,7 +2961,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-21T20:00:00Z"
+      "window_opens_at": "2027-03-14T20:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2719,12 +2970,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-24T20:00:00Z"
+      "window_opens_at": "2027-03-14T20:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-13-2027-04-09-atlante-atlas",
+    "fixture_id": "MEX-clausura-2027-13-2027-04-09-atlante-atlas",
     "kickoff_utc": "2027-04-09T19:00:00Z",
     "round": "13",
     "home_team": "Atlante",
@@ -2736,7 +2988,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-26T19:00:00Z"
+      "window_opens_at": "2027-03-19T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2744,12 +2997,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-29T19:00:00Z"
+      "window_opens_at": "2027-03-19T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-13-2027-04-09-tijuana-toluca",
+    "fixture_id": "MEX-clausura-2027-13-2027-04-09-tijuana-toluca",
     "kickoff_utc": "2027-04-09T21:00:00Z",
     "round": "13",
     "home_team": "Tijuana",
@@ -2761,7 +3015,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-26T21:00:00Z"
+      "window_opens_at": "2027-03-19T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2769,12 +3024,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-29T21:00:00Z"
+      "window_opens_at": "2027-03-19T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-13-2027-04-10-leon-cruz-azul",
+    "fixture_id": "MEX-clausura-2027-13-2027-04-10-leon-cruz-azul",
     "kickoff_utc": "2027-04-10T17:00:00Z",
     "round": "13",
     "home_team": "Leon",
@@ -2786,7 +3042,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-27T17:00:00Z"
+      "window_opens_at": "2027-03-20T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2794,12 +3051,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-30T17:00:00Z"
+      "window_opens_at": "2027-03-20T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-13-2027-04-10-santos-laguna-monterrey",
+    "fixture_id": "MEX-clausura-2027-13-2027-04-10-santos-laguna-monterrey",
     "kickoff_utc": "2027-04-10T19:00:00Z",
     "round": "13",
     "home_team": "Santos Laguna",
@@ -2811,7 +3069,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-27T19:00:00Z"
+      "window_opens_at": "2027-03-20T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2819,12 +3078,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-30T19:00:00Z"
+      "window_opens_at": "2027-03-20T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-13-2027-04-10-tigres-uanl-fc-juarez",
+    "fixture_id": "MEX-clausura-2027-13-2027-04-10-tigres-uanl-fc-juarez",
     "kickoff_utc": "2027-04-10T19:00:00Z",
     "round": "13",
     "home_team": "Tigres UANL",
@@ -2836,7 +3096,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-27T19:00:00Z"
+      "window_opens_at": "2027-03-20T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2844,12 +3105,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-30T19:00:00Z"
+      "window_opens_at": "2027-03-20T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-13-2027-04-10-guadalajara-club-america",
+    "fixture_id": "MEX-clausura-2027-13-2027-04-10-guadalajara-club-america",
     "kickoff_utc": "2027-04-10T21:00:00Z",
     "round": "13",
     "home_team": "Guadalajara",
@@ -2861,7 +3123,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-27T21:00:00Z"
+      "window_opens_at": "2027-03-20T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2869,12 +3132,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-30T21:00:00Z"
+      "window_opens_at": "2027-03-20T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-13-2027-04-11-unam-pumas-puebla",
+    "fixture_id": "MEX-clausura-2027-13-2027-04-11-unam-pumas-puebla",
     "kickoff_utc": "2027-04-11T12:00:00Z",
     "round": "13",
     "home_team": "UNAM Pumas",
@@ -2886,7 +3150,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-28T12:00:00Z"
+      "window_opens_at": "2027-03-21T12:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2894,12 +3159,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-31T12:00:00Z"
+      "window_opens_at": "2027-03-21T12:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-13-2027-04-11-necaxa-queretaro",
+    "fixture_id": "MEX-clausura-2027-13-2027-04-11-necaxa-queretaro",
     "kickoff_utc": "2027-04-11T17:00:00Z",
     "round": "13",
     "home_team": "Necaxa",
@@ -2911,7 +3177,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-28T17:00:00Z"
+      "window_opens_at": "2027-03-21T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2919,12 +3186,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-31T17:00:00Z"
+      "window_opens_at": "2027-03-21T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-13-2027-04-11-pachuca-atletico-san-luis",
+    "fixture_id": "MEX-clausura-2027-13-2027-04-11-pachuca-atletico-san-luis",
     "kickoff_utc": "2027-04-11T19:00:00Z",
     "round": "13",
     "home_team": "Pachuca",
@@ -2936,7 +3204,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-28T19:00:00Z"
+      "window_opens_at": "2027-03-21T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2944,12 +3213,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-03-31T19:00:00Z"
+      "window_opens_at": "2027-03-21T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-14-2027-04-16-puebla-necaxa",
+    "fixture_id": "MEX-clausura-2027-14-2027-04-16-puebla-necaxa",
     "kickoff_utc": "2027-04-16T19:00:00Z",
     "round": "14",
     "home_team": "Puebla",
@@ -2961,7 +3231,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-02T19:00:00Z"
+      "window_opens_at": "2027-03-26T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2969,12 +3240,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-05T19:00:00Z"
+      "window_opens_at": "2027-03-26T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-14-2027-04-16-fc-juarez-santos-laguna",
+    "fixture_id": "MEX-clausura-2027-14-2027-04-16-fc-juarez-santos-laguna",
     "kickoff_utc": "2027-04-16T21:00:00Z",
     "round": "14",
     "home_team": "FC Juarez",
@@ -2986,7 +3258,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-02T21:00:00Z"
+      "window_opens_at": "2027-03-26T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -2994,12 +3267,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-05T21:00:00Z"
+      "window_opens_at": "2027-03-26T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-14-2027-04-16-atletico-san-luis-atlante",
+    "fixture_id": "MEX-clausura-2027-14-2027-04-16-atletico-san-luis-atlante",
     "kickoff_utc": "2027-04-16T21:00:00Z",
     "round": "14",
     "home_team": "Atletico San Luis",
@@ -3011,7 +3285,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-02T21:00:00Z"
+      "window_opens_at": "2027-03-26T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3019,12 +3294,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-05T21:00:00Z"
+      "window_opens_at": "2027-03-26T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-14-2027-04-17-toluca-tigres-uanl",
+    "fixture_id": "MEX-clausura-2027-14-2027-04-17-toluca-tigres-uanl",
     "kickoff_utc": "2027-04-17T17:00:00Z",
     "round": "14",
     "home_team": "Toluca",
@@ -3036,7 +3312,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-03T17:00:00Z"
+      "window_opens_at": "2027-03-27T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3044,12 +3321,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-06T17:00:00Z"
+      "window_opens_at": "2027-03-27T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-14-2027-04-17-unam-pumas-guadalajara",
+    "fixture_id": "MEX-clausura-2027-14-2027-04-17-unam-pumas-guadalajara",
     "kickoff_utc": "2027-04-17T19:00:00Z",
     "round": "14",
     "home_team": "UNAM Pumas",
@@ -3061,7 +3339,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-03T19:00:00Z"
+      "window_opens_at": "2027-03-27T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3069,12 +3348,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-06T19:00:00Z"
+      "window_opens_at": "2027-03-27T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-14-2027-04-17-monterrey-club-america",
+    "fixture_id": "MEX-clausura-2027-14-2027-04-17-monterrey-club-america",
     "kickoff_utc": "2027-04-17T21:00:00Z",
     "round": "14",
     "home_team": "Monterrey",
@@ -3086,7 +3366,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-03T21:00:00Z"
+      "window_opens_at": "2027-03-27T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3094,12 +3375,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-06T21:00:00Z"
+      "window_opens_at": "2027-03-27T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-14-2027-04-18-pachuca-leon",
+    "fixture_id": "MEX-clausura-2027-14-2027-04-18-pachuca-leon",
     "kickoff_utc": "2027-04-18T17:00:00Z",
     "round": "14",
     "home_team": "Pachuca",
@@ -3111,7 +3393,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-04T17:00:00Z"
+      "window_opens_at": "2027-03-28T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3119,12 +3402,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-07T17:00:00Z"
+      "window_opens_at": "2027-03-28T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-14-2027-04-18-queretaro-atlas",
+    "fixture_id": "MEX-clausura-2027-14-2027-04-18-queretaro-atlas",
     "kickoff_utc": "2027-04-18T19:00:00Z",
     "round": "14",
     "home_team": "Queretaro",
@@ -3136,7 +3420,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-04T19:00:00Z"
+      "window_opens_at": "2027-03-28T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3144,12 +3429,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-07T19:00:00Z"
+      "window_opens_at": "2027-03-28T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-14-2027-04-18-cruz-azul-tijuana",
+    "fixture_id": "MEX-clausura-2027-14-2027-04-18-cruz-azul-tijuana",
     "kickoff_utc": "2027-04-18T21:00:00Z",
     "round": "14",
     "home_team": "Cruz Azul",
@@ -3161,7 +3447,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-04T21:00:00Z"
+      "window_opens_at": "2027-03-28T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3169,12 +3456,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-07T21:00:00Z"
+      "window_opens_at": "2027-03-28T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-15-2027-04-23-toluca-pachuca",
+    "fixture_id": "MEX-clausura-2027-15-2027-04-23-toluca-pachuca",
     "kickoff_utc": "2027-04-23T19:00:00Z",
     "round": "15",
     "home_team": "Toluca",
@@ -3186,7 +3474,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-09T19:00:00Z"
+      "window_opens_at": "2027-04-02T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3194,12 +3483,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-12T19:00:00Z"
+      "window_opens_at": "2027-04-02T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-15-2027-04-23-atlante-guadalajara",
+    "fixture_id": "MEX-clausura-2027-15-2027-04-23-atlante-guadalajara",
     "kickoff_utc": "2027-04-23T21:00:00Z",
     "round": "15",
     "home_team": "Atlante",
@@ -3211,7 +3501,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-09T21:00:00Z"
+      "window_opens_at": "2027-04-02T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3219,12 +3510,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-12T21:00:00Z"
+      "window_opens_at": "2027-04-02T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-15-2027-04-24-leon-queretaro",
+    "fixture_id": "MEX-clausura-2027-15-2027-04-24-leon-queretaro",
     "kickoff_utc": "2027-04-24T17:00:00Z",
     "round": "15",
     "home_team": "Leon",
@@ -3236,7 +3528,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-10T17:00:00Z"
+      "window_opens_at": "2027-04-03T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3244,12 +3537,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-13T17:00:00Z"
+      "window_opens_at": "2027-04-03T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-15-2027-04-24-tigres-uanl-monterrey",
+    "fixture_id": "MEX-clausura-2027-15-2027-04-24-tigres-uanl-monterrey",
     "kickoff_utc": "2027-04-24T19:00:00Z",
     "round": "15",
     "home_team": "Tigres UANL",
@@ -3261,7 +3555,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-10T19:00:00Z"
+      "window_opens_at": "2027-04-03T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3269,12 +3564,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-13T19:00:00Z"
+      "window_opens_at": "2027-04-03T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-15-2027-04-24-club-america-unam-pumas",
+    "fixture_id": "MEX-clausura-2027-15-2027-04-24-club-america-unam-pumas",
     "kickoff_utc": "2027-04-24T21:00:00Z",
     "round": "15",
     "home_team": "Club America",
@@ -3286,7 +3582,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-10T21:00:00Z"
+      "window_opens_at": "2027-04-03T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3294,12 +3591,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-13T21:00:00Z"
+      "window_opens_at": "2027-04-03T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-15-2027-04-25-santos-laguna-puebla",
+    "fixture_id": "MEX-clausura-2027-15-2027-04-25-santos-laguna-puebla",
     "kickoff_utc": "2027-04-25T17:00:00Z",
     "round": "15",
     "home_team": "Santos Laguna",
@@ -3311,7 +3609,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-11T17:00:00Z"
+      "window_opens_at": "2027-04-04T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3319,12 +3618,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-14T17:00:00Z"
+      "window_opens_at": "2027-04-04T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-15-2027-04-25-necaxa-atletico-san-luis",
+    "fixture_id": "MEX-clausura-2027-15-2027-04-25-necaxa-atletico-san-luis",
     "kickoff_utc": "2027-04-25T17:00:00Z",
     "round": "15",
     "home_team": "Necaxa",
@@ -3336,7 +3636,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-11T17:00:00Z"
+      "window_opens_at": "2027-04-04T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3344,12 +3645,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-14T17:00:00Z"
+      "window_opens_at": "2027-04-04T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-15-2027-04-25-atlas-cruz-azul",
+    "fixture_id": "MEX-clausura-2027-15-2027-04-25-atlas-cruz-azul",
     "kickoff_utc": "2027-04-25T19:00:00Z",
     "round": "15",
     "home_team": "Atlas",
@@ -3361,7 +3663,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-11T19:00:00Z"
+      "window_opens_at": "2027-04-04T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3369,12 +3672,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-14T19:00:00Z"
+      "window_opens_at": "2027-04-04T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-15-2027-04-25-tijuana-fc-juarez",
+    "fixture_id": "MEX-clausura-2027-15-2027-04-25-tijuana-fc-juarez",
     "kickoff_utc": "2027-04-25T21:00:00Z",
     "round": "15",
     "home_team": "Tijuana",
@@ -3386,7 +3690,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-11T21:00:00Z"
+      "window_opens_at": "2027-04-04T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3394,12 +3699,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-14T21:00:00Z"
+      "window_opens_at": "2027-04-04T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-16-2027-04-30-atletico-san-luis-puebla",
+    "fixture_id": "MEX-clausura-2027-16-2027-04-30-atletico-san-luis-puebla",
     "kickoff_utc": "2027-04-30T19:00:00Z",
     "round": "16",
     "home_team": "Atletico San Luis",
@@ -3411,7 +3717,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-16T19:00:00Z"
+      "window_opens_at": "2027-04-09T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3419,12 +3726,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-19T19:00:00Z"
+      "window_opens_at": "2027-04-09T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-16-2027-04-30-atlante-necaxa",
+    "fixture_id": "MEX-clausura-2027-16-2027-04-30-atlante-necaxa",
     "kickoff_utc": "2027-04-30T21:00:00Z",
     "round": "16",
     "home_team": "Atlante",
@@ -3436,7 +3744,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-16T21:00:00Z"
+      "window_opens_at": "2027-04-09T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3444,12 +3753,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-19T21:00:00Z"
+      "window_opens_at": "2027-04-09T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-16-2027-05-01-pachuca-atlas",
+    "fixture_id": "MEX-clausura-2027-16-2027-05-01-pachuca-atlas",
     "kickoff_utc": "2027-05-01T17:00:00Z",
     "round": "16",
     "home_team": "Pachuca",
@@ -3461,7 +3771,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-17T17:00:00Z"
+      "window_opens_at": "2027-04-10T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3469,12 +3780,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-20T17:00:00Z"
+      "window_opens_at": "2027-04-10T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-16-2027-05-01-fc-juarez-leon",
+    "fixture_id": "MEX-clausura-2027-16-2027-05-01-fc-juarez-leon",
     "kickoff_utc": "2027-05-01T17:00:00Z",
     "round": "16",
     "home_team": "FC Juarez",
@@ -3486,7 +3798,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-17T17:00:00Z"
+      "window_opens_at": "2027-04-10T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3494,12 +3807,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-20T17:00:00Z"
+      "window_opens_at": "2027-04-10T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-16-2027-05-01-unam-pumas-toluca",
+    "fixture_id": "MEX-clausura-2027-16-2027-05-01-unam-pumas-toluca",
     "kickoff_utc": "2027-05-01T19:00:00Z",
     "round": "16",
     "home_team": "UNAM Pumas",
@@ -3511,7 +3825,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-17T19:00:00Z"
+      "window_opens_at": "2027-04-10T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3519,12 +3834,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-20T19:00:00Z"
+      "window_opens_at": "2027-04-10T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-16-2027-05-01-tigres-uanl-tijuana",
+    "fixture_id": "MEX-clausura-2027-16-2027-05-01-tigres-uanl-tijuana",
     "kickoff_utc": "2027-05-01T19:00:00Z",
     "round": "16",
     "home_team": "Tigres UANL",
@@ -3536,7 +3852,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-17T19:00:00Z"
+      "window_opens_at": "2027-04-10T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3544,12 +3861,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-20T19:00:00Z"
+      "window_opens_at": "2027-04-10T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-16-2027-05-01-santos-laguna-club-america",
+    "fixture_id": "MEX-clausura-2027-16-2027-05-01-santos-laguna-club-america",
     "kickoff_utc": "2027-05-01T21:00:00Z",
     "round": "16",
     "home_team": "Santos Laguna",
@@ -3561,7 +3879,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-17T21:00:00Z"
+      "window_opens_at": "2027-04-10T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3569,12 +3888,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-20T21:00:00Z"
+      "window_opens_at": "2027-04-10T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-16-2027-05-02-guadalajara-monterrey",
+    "fixture_id": "MEX-clausura-2027-16-2027-05-02-guadalajara-monterrey",
     "kickoff_utc": "2027-05-02T17:00:00Z",
     "round": "16",
     "home_team": "Guadalajara",
@@ -3586,7 +3906,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-18T17:00:00Z"
+      "window_opens_at": "2027-04-11T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3594,12 +3915,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-21T17:00:00Z"
+      "window_opens_at": "2027-04-11T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-16-2027-05-02-cruz-azul-queretaro",
+    "fixture_id": "MEX-clausura-2027-16-2027-05-02-cruz-azul-queretaro",
     "kickoff_utc": "2027-05-02T19:00:00Z",
     "round": "16",
     "home_team": "Cruz Azul",
@@ -3611,7 +3933,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-18T19:00:00Z"
+      "window_opens_at": "2027-04-11T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3619,12 +3942,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-21T19:00:00Z"
+      "window_opens_at": "2027-04-11T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-17-2027-05-07-puebla-pachuca",
+    "fixture_id": "MEX-clausura-2027-17-2027-05-07-puebla-pachuca",
     "kickoff_utc": "2027-05-07T19:00:00Z",
     "round": "17",
     "home_team": "Puebla",
@@ -3636,7 +3960,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-23T19:00:00Z"
+      "window_opens_at": "2027-04-16T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3644,12 +3969,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-26T19:00:00Z"
+      "window_opens_at": "2027-04-16T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-17-2027-05-07-toluca-atlante",
+    "fixture_id": "MEX-clausura-2027-17-2027-05-07-toluca-atlante",
     "kickoff_utc": "2027-05-07T21:00:00Z",
     "round": "17",
     "home_team": "Toluca",
@@ -3661,7 +3987,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-23T21:00:00Z"
+      "window_opens_at": "2027-04-16T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3669,12 +3996,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-26T21:00:00Z"
+      "window_opens_at": "2027-04-16T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-17-2027-05-08-atlas-fc-juarez",
+    "fixture_id": "MEX-clausura-2027-17-2027-05-08-atlas-fc-juarez",
     "kickoff_utc": "2027-05-08T17:00:00Z",
     "round": "17",
     "home_team": "Atlas",
@@ -3686,7 +4014,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-24T17:00:00Z"
+      "window_opens_at": "2027-04-17T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3694,12 +4023,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-27T17:00:00Z"
+      "window_opens_at": "2027-04-17T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-17-2027-05-08-queretaro-santos-laguna",
+    "fixture_id": "MEX-clausura-2027-17-2027-05-08-queretaro-santos-laguna",
     "kickoff_utc": "2027-05-08T17:00:00Z",
     "round": "17",
     "home_team": "Queretaro",
@@ -3711,7 +4041,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-24T17:00:00Z"
+      "window_opens_at": "2027-04-17T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3719,12 +4050,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-27T17:00:00Z"
+      "window_opens_at": "2027-04-17T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-17-2027-05-08-club-america-tigres-uanl",
+    "fixture_id": "MEX-clausura-2027-17-2027-05-08-club-america-tigres-uanl",
     "kickoff_utc": "2027-05-08T19:00:00Z",
     "round": "17",
     "home_team": "Club America",
@@ -3736,7 +4068,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-24T19:00:00Z"
+      "window_opens_at": "2027-04-17T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3744,12 +4077,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-27T19:00:00Z"
+      "window_opens_at": "2027-04-17T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-17-2027-05-08-monterrey-unam-pumas",
+    "fixture_id": "MEX-clausura-2027-17-2027-05-08-monterrey-unam-pumas",
     "kickoff_utc": "2027-05-08T21:00:00Z",
     "round": "17",
     "home_team": "Monterrey",
@@ -3761,7 +4095,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-24T21:00:00Z"
+      "window_opens_at": "2027-04-17T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3769,12 +4104,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-27T21:00:00Z"
+      "window_opens_at": "2027-04-17T21:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-17-2027-05-09-leon-tijuana",
+    "fixture_id": "MEX-clausura-2027-17-2027-05-09-leon-tijuana",
     "kickoff_utc": "2027-05-09T17:00:00Z",
     "round": "17",
     "home_team": "Leon",
@@ -3786,7 +4122,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-25T17:00:00Z"
+      "window_opens_at": "2027-04-18T17:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3794,12 +4131,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-28T17:00:00Z"
+      "window_opens_at": "2027-04-18T17:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-17-2027-05-09-necaxa-guadalajara",
+    "fixture_id": "MEX-clausura-2027-17-2027-05-09-necaxa-guadalajara",
     "kickoff_utc": "2027-05-09T19:00:00Z",
     "round": "17",
     "home_team": "Necaxa",
@@ -3811,7 +4149,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-25T19:00:00Z"
+      "window_opens_at": "2027-04-18T19:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3819,12 +4158,13 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-28T19:00:00Z"
+      "window_opens_at": "2027-04-18T19:00:00Z",
+      "odds": null
      }
     ]
    },
    {
-    "fixture_id": "MEX-apertura-2026-17-2027-05-09-cruz-azul-atletico-san-luis",
+    "fixture_id": "MEX-clausura-2027-17-2027-05-09-cruz-azul-atletico-san-luis",
     "kickoff_utc": "2027-05-09T21:00:00Z",
     "round": "17",
     "home_team": "Cruz Azul",
@@ -3836,7 +4176,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-25T21:00:00Z"
+      "window_opens_at": "2027-04-18T21:00:00Z",
+      "odds": null
      },
      {
       "book": "pinnacle",
@@ -3844,7 +4185,8 @@
       "status": "outside_window",
       "captured_at": null,
       "last_checked_at": null,
-      "window_opens_at": "2027-04-28T21:00:00Z"
+      "window_opens_at": "2027-04-18T21:00:00Z",
+      "odds": null
      }
     ]
    }
