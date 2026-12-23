@@ -343,7 +343,8 @@ class BookConfig:
 
     * ``bet``       — a price we could actually take. EV is computed against it
                       and a signal can fire on it.
-    * ``anchor``    — never bet and never displayed; feeds the de-bias step only.
+    * ``anchor``    — never bet; feeds the de-bias step. Its opener is shown on the
+                      board for reference only (D61).
     * ``reference`` — captured for research and CLV, shown at most as context.
 
     ``poll_interval_minutes`` replaces the two pre-merge capture mechanisms with
