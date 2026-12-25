@@ -1,5 +1,5 @@
 {
-"listed_at": "2026-12-25T20:01:37Z",
+"listed_at": "2026-12-25T21:01:40Z",
 "events": [
 {
 "id": "77839478",
@@ -60,6 +60,18 @@
 "home": "Club Necaxa",
 "away": "Tigres UANL",
 "date": "2027-01-15T19:00:00Z"
+},
+{
+"id": "77840288",
+"home": "Club Tijuana de Caliente",
+"away": "CF America",
+"date": "2027-01-15T21:00:00Z"
+},
+{
+"id": "77840290",
+"home": "Club Puebla",
+"away": "Queretaro FC",
+"date": "2027-01-15T21:00:00Z"
 }
 ]
 }
