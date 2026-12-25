@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "league": "ligamx",
- "generated_at": "2026-12-24T06:23:13Z",
+ "generated_at": "2026-12-25T06:22:33Z",
  "competition": {
   "code": "MEX",
   "name": "Liga MX",
@@ -12,10 +12,10 @@
  "model": {
   "name": "Weighted Poisson on xG and goals with Dixon-Coles Time Decay",
   "version": "v1.2",
-  "updated_at": "2026-12-24T00:23:11-06:00"
+  "updated_at": "2026-12-25T00:22:32-06:00"
  },
  "data": {
-  "fixtures_updated_at": "2026-12-24T06:20:24+00:00",
+  "fixtures_updated_at": "2026-12-25T06:20:16+00:00",
   "matches_played": 1184,
   "last_completed_match": "2026-12-13",
   "next_fixture": "2027-01-09T01:00:00Z",
@@ -35,7 +35,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-24T06:11:15Z",
+      "last_checked_at": "2026-12-25T06:11:17Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -66,7 +66,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-24T06:11:15Z",
+      "last_checked_at": "2026-12-25T06:11:17Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -97,7 +97,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-24T06:11:15Z",
+      "last_checked_at": "2026-12-25T06:11:17Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -128,7 +128,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-24T06:11:15Z",
+      "last_checked_at": "2026-12-25T06:11:17Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -159,7 +159,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-24T06:11:15Z",
+      "last_checked_at": "2026-12-25T06:11:17Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -190,7 +190,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-24T06:11:15Z",
+      "last_checked_at": "2026-12-25T06:11:17Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -221,7 +221,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-24T06:11:15Z",
+      "last_checked_at": "2026-12-25T06:11:17Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -252,7 +252,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-24T06:11:15Z",
+      "last_checked_at": "2026-12-25T06:11:17Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -283,7 +283,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-24T06:11:15Z",
+      "last_checked_at": "2026-12-25T06:11:17Z",
       "window_opens_at": null,
       "odds": null
      },
