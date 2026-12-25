@@ -1,5 +1,5 @@
 {
-"listed_at": "2026-12-25T18:31:32Z",
+"listed_at": "2026-12-25T19:01:58Z",
 "events": [
 {
 "id": "77839478",
@@ -54,6 +54,12 @@
 "home": "CF Pachuca",
 "away": "CF Monterrey",
 "date": "2027-01-11T02:00:00Z"
+},
+{
+"id": "77840286",
+"home": "Club Necaxa",
+"away": "Tigres UANL",
+"date": "2027-01-15T19:00:00Z"
 }
 ]
 }
