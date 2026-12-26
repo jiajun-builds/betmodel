@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "league": "ligamx",
- "generated_at": "2026-12-25T06:22:33Z",
+ "generated_at": "2026-12-26T06:22:47Z",
  "signals": [
   {
    "fixture_id": "MEX-clausura-2027-1-2027-01-08-atlante-queretaro",
@@ -10,9 +10,9 @@
    "home_team": "Atlante",
    "away_team": "Queretaro",
    "model": {
-    "home": 0.4254205433106571,
-    "draw": 0.26629583876214197,
-    "away": 0.30828361792720105,
+    "home": 0.42544657056963486,
+    "draw": 0.26629507475589514,
+    "away": 0.30825835467446994,
     "method": "market_anchor",
     "anchor_proof": "exempt"
    },
@@ -34,9 +34,9 @@
    "home_team": "FC Juarez",
    "away_team": "Cruz Azul",
    "model": {
-    "home": 0.17810333728995256,
-    "draw": 0.2156006549008563,
-    "away": 0.6062960078091911,
+    "home": 0.1781497489839545,
+    "draw": 0.2156000408367116,
+    "away": 0.606250210179334,
     "method": "market_anchor",
     "anchor_proof": "exempt"
    },
@@ -58,9 +58,9 @@
    "home_team": "Atlas",
    "away_team": "Leon",
    "model": {
-    "home": 0.4133498080002296,
-    "draw": 0.2620107457619603,
-    "away": 0.32463944623781005,
+    "home": 0.41335593769675955,
+    "draw": 0.262010800477273,
+    "away": 0.3246332618259674,
     "method": "market_anchor",
     "anchor_proof": "exempt"
    },
@@ -82,9 +82,9 @@
    "home_team": "Atletico San Luis",
    "away_team": "UNAM Pumas",
    "model": {
-    "home": 0.3734374746663389,
-    "draw": 0.26610876950364154,
-    "away": 0.36045375583001965,
+    "home": 0.3734435877690861,
+    "draw": 0.26610869587848046,
+    "away": 0.36044771635243344,
     "method": "market_anchor",
     "anchor_proof": "exempt"
    },
@@ -106,9 +106,9 @@
    "home_team": "Club America",
    "away_team": "Necaxa",
    "model": {
-    "home": 0.652795332840356,
-    "draw": 0.19329048682347374,
-    "away": 0.15391418033617038,
+    "home": 0.6527775114204059,
+    "draw": 0.19329063057927623,
+    "away": 0.15393185800031792,
     "method": "market_anchor",
     "anchor_proof": "exempt"
    },
@@ -130,9 +130,9 @@
    "home_team": "Tigres UANL",
    "away_team": "Santos Laguna",
    "model": {
-    "home": 0.5353110477950782,
-    "draw": 0.2320892330370299,
-    "away": 0.23259971916789188,
+    "home": 0.5353243376996054,
+    "draw": 0.23208951067185568,
+    "away": 0.23258615162853893,
     "method": "market_anchor",
     "anchor_proof": "exempt"
    },
@@ -154,9 +154,9 @@
    "home_team": "Tijuana",
    "away_team": "Guadalajara",
    "model": {
-    "home": 0.25609978394477523,
-    "draw": 0.2633226578610333,
-    "away": 0.48057755819419146,
+    "home": 0.25614169677700294,
+    "draw": 0.263322147620352,
+    "away": 0.4805361556026452,
     "method": "market_anchor",
     "anchor_proof": "exempt"
    },
@@ -178,9 +178,9 @@
    "home_team": "Toluca",
    "away_team": "Puebla",
    "model": {
-    "home": 0.7295665013686794,
-    "draw": 0.16311704517786765,
-    "away": 0.10731645345345295,
+    "home": 0.7295565618898736,
+    "draw": 0.1631169420476264,
+    "away": 0.10732649606249994,
     "method": "market_anchor",
     "anchor_proof": "exempt"
    },
@@ -191,7 +191,7 @@
    "min_odds": {
     "home": 1.51,
     "draw": 6.75,
-    "away": 10.26
+    "away": 10.25
    },
    "state": ""
   },
@@ -202,9 +202,9 @@
    "home_team": "Pachuca",
    "away_team": "Monterrey",
    "model": {
-    "home": 0.4122187709073272,
-    "draw": 0.26357219025044326,
-    "away": 0.3242090388422295,
+    "home": 0.4122328572741297,
+    "draw": 0.2635719997918367,
+    "away": 0.3241951429340334,
     "method": "market_anchor",
     "anchor_proof": "exempt"
    },
