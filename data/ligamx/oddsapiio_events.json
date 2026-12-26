@@ -1,5 +1,5 @@
 {
-"listed_at": "2026-12-26T20:01:43Z",
+"listed_at": "2026-12-26T21:01:31Z",
 "events": [
 {
 "id": "77839478",
@@ -84,6 +84,12 @@
 "home": "CF Monterrey",
 "away": "Atlas FC",
 "date": "2027-01-16T19:00:00Z"
+},
+{
+"id": "77840296",
+"home": "CF Cruz Azul",
+"away": "CF Pachuca",
+"date": "2027-01-16T21:00:00Z"
 }
 ]
 }
