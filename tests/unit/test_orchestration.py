@@ -192,20 +192,19 @@ def test_every_data_file_has_something_that_writes_it():
     import re
 
     from betmodel import paths
-    from betmodel.config import available_leagues
+    from betmodel.config import load_all
 
     source = pathlib.Path(paths.__file__).read_text()
     known = set(re.findall(r'os\.path\.join\(self\.root, "([^"]+)"\)', source))
-    # Directories the helpers name, whose contents are managed as a unit.
-    dirs = {n for n in known if not n.endswith(".csv")}
+    assert "matches.csv" in known, "the pattern no longer reads paths.py"
 
     orphans = []
-    for league in available_leagues():
-        root = paths.for_league(league).root
-        for path in glob.glob(os.path.join(root, "*.csv")):
-            name = os.path.basename(path)
-            if name not in known and not any(d in path for d in dirs):
-                orphans.append(f"{league}/{name}")
+    for league, config in load_all().items():
+        # An auxiliary table is named by the league's own config, not by a helper.
+        named = known | {source.file for source in config.model.auxiliary}
+        for path in glob.glob(os.path.join(paths.for_league(league).root, "*.csv")):
+            if os.path.basename(path) not in named:
+                orphans.append(f"{league}/{os.path.basename(path)}")
     assert not orphans, (
         "no path helper names these, so nothing in the pipeline writes them: "
         + ", ".join(sorted(orphans))

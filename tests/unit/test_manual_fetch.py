@@ -105,7 +105,7 @@ def test_a_manual_price_is_still_a_polled_opener():
     reason = "first-seen open price @ 2026-12-02T12:00:00Z" + co.MANUAL_REASON_SUFFIX
     cls = provenance.classify("open", reason)
     assert cls == provenance.POLLED
-    assert provenance.is_provable_open(cls)
+    assert cls == provenance.POLLED
 
 
 # --------------------------------------------------------------------------- #

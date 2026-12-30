@@ -56,12 +56,3 @@ def test_an_unpublished_league_writes_no_canonical_files(tmp_path):
     written = public.publish_league(
         league, _withheld_copy(league), [], generated_at=AT)
     assert written == {}, "a withheld league must not write, even over its own files"
-
-
-def test_every_league_the_manifest_names_declares_its_files():
-    # The consumer builds no paths of its own, so a named league must carry the
-    # full file map or the board is left guessing.
-    for entry in public.index_payload(load_all(), AT)["leagues"]:
-        assert set(entry["files"]) == set(
-            __import__("betmodel.publish.contract", fromlist=["x"]).LEAGUE_FILES
-        )

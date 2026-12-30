@@ -837,6 +837,10 @@ class SignalConfig:
     #: stopped matching the evidence behind its threshold: the would-be bets keep
     #: accruing as a record, which is how the league earns its way back.
     paused: bool = False
+    #: How old a price may be when a bet on it is first published (D64). A bet already
+    #: published stands. None disables the check: a league calibrated on the anchor
+    #: fires when the anchor lands, whatever the age of the bet book's opener.
+    max_price_age_hours: float | None = None
     debias: DebiasConfig = field(default_factory=DebiasConfig)
 
     def __post_init__(self) -> None:
@@ -850,6 +854,8 @@ class SignalConfig:
             raise ConfigError(f"signals.odds_cap must be > 1.0, got {self.odds_cap}")
         if self.min_team_evidence < 0:
             raise ConfigError("signals.min_team_evidence must be >= 0")
+        if self.max_price_age_hours is not None and not self.max_price_age_hours > 0:
+            raise ConfigError("signals.max_price_age_hours must be > 0")
 
     @property
     def sides(self) -> tuple[str, ...]:
@@ -864,6 +870,8 @@ class SignalConfig:
             require_price_proof=bool(raw.get("require_price_proof", False)),
             min_team_evidence=float(raw.get("min_team_evidence", 0.0)),
             paused=bool(raw.get("paused", False)),
+            max_price_age_hours=(float(raw["max_price_age_hours"])
+                                 if raw.get("max_price_age_hours") is not None else None),
             debias=DebiasConfig.parse(raw.get("debias", {}) or {}),
         )
 

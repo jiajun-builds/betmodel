@@ -344,34 +344,28 @@ odds:
   open:
     lookahead_days: 14
     max_requests: 3
-    # What Duel is offering when Pinnacle's opener lands, where Duel's own opener
-    # is older than that. Written to bet_requote.csv, and the engine judges the edge
-    # on it where it exists (D56, which replaced D51's "measurement only").
-    requote_after_anchor: true
+    # Off since D64: nothing waits for the anchor here, so an edge is judged on the
+    # price Duel opened with, minutes after it opened. On, it would swap that price
+    # for a later one when Pinnacle opens and could withdraw a bet already placed.
+    requote_after_anchor: false
 
+# The model's own fair odds against the price a book opens at, with no Pinnacle price in
+# between (D64, the owner's rule). A bet is a home or away price more than 10% above fair.
+# Live on trial: on 2026 that was 18 bets at +9.6% against the close [-0.9%, +22.0%]. The
+# test that judges it is registered in research/ligamx_direct/PLAN.md.
 signals:
-  ev_min: 0.10                   # fraction; Betano's evidence, NOT validated at Duel (D52)
+  ev_min: 0.10                   # fraction; price x model probability - 1
   odds_cap: null                 # no cap here
-  # Off until a draw bet has evidence of its own. Under the anchor the draw IS
-  # Pinnacle's no-vig opening draw, so a draw signal is only Betano or Duel
-  # against Pinnacle -- a different bet from the one validated, which held 1
-  # draw in 145 (D31, re-run in D32). None of the 12 bets fired since 09-01 was
-  # a draw, so turning it off withdraws nothing. See D34.
+  # Off until a draw bet has evidence of its own (D34). The new model's draws lost to
+  # the close in both samples: -3.2% on 13 bets, -8.0% on 25 (D63).
   allow_draw: false
   require_price_proof: true
-  # PAUSED 2026-09-26 until Duel shows evidence. Betano stopped answering on
-  # 2026-08-13, so Duel is the only price this league can take, and the
-  # threshold's evidence is Betano's: the rule earned +5.5% CLV on 131 Betano
-  # bets and -2.1% on 15 Duel bets, with the live Duel bets since 09-01 at -7.6%
-  # on the 8 with a captured close. Every fixture is still priced and every would-be
-  # bet is still published, as `paused`, so the record that decides this keeps
-  # growing. See D35.
-  #
-  # Tested 2026-12-23 and still paused: 7 Duel bets clear 0.10 where the plan
-  # needed 20, and many of those prices were hours old when the anchor landed
-  # (D52). The forward test on Clausura 2027 that could end this is registered in
-  # research/ligamx_threshold/PLAN.md.
-  paused: true
+  paused: false
+  # The daily refit moves the model's odds, so an edge can appear on a price Duel posted
+  # days ago and has since changed. A bet is announced only on a price captured within
+  # this many hours; one already announced stands. Duel is asked every 10 minutes, so
+  # this only has to cover a failed run or two.
+  max_price_age_hours: 3
   # Fifteen weighted matches before a club's fixtures may fire.
   #
   # Shrinkage regularises a thin rating; it does not make it bettable. Its target
@@ -385,54 +379,21 @@ signals:
   # +0.00008 (95% CI [-0.00176, +0.00195]). The problem is not their influence on
   # the league, it is betting on the club itself.
   #
-  # Self-expiring, like every threshold here: Atlante is at 5.8 and clears this in
-  # roughly half a season. Established clubs sit at 35-52, so this cannot catch one.
+  # Self-expiring, like every threshold here: Atlante stood at 14.98 when the Apertura
+  # ended, so its first match of the Clausura clears it. Established clubs sit at 35-52.
   min_team_evidence: 15
   debias:
-    # All three outcomes are pooled with Pinnacle's no-vig OPENING price (D40; until
-    # then only the draw was replaced). The opening price, never the current one: by the
-    # time a current price exists it has absorbed news the model has not, and
-    # anchoring on it calibrates today's probability against tomorrow's market.
-    #
-    # No-vig by the logarithmic function, engine-wide and not settable here: against
-    # a proportional shave the no-vig draw comes out 0.2 to 1.1 points lower on every
-    # priced fixture. See D32. This league no longer bets the draw (D34).
-    #
-    # Turned on once this league had anchors for every priced fixture. It does
-    # change which bets fire -- measured on the Chinese Super League the same
-    # correction moves EV by 2.3 to 6.4 points, downward every time -- so the
-    # effect on this league is recorded in D30 rather than assumed to be small.
-    #
-    # Since D40 all three outcomes are pooled with the opener rather than the
-    # draw alone replaced, p ∝ model^0.38 · opener^0.62 -- CSL's weight, taken
-    # unfitted because Liga MX has openers for one tournament only. On its 45
-    # fixtures with an opener: three-way cross-entropy against the close
-    # -0.0060, 95% CI [-0.0128, -0.0011], better in both halves. A weight
-    # re-estimated each matchday could not be told from the fixed one.
-    pool_weight: 0.38
-    method: market_anchor
-    lambda: 1.0
+    # No calibration on Pinnacle's opener. It used to be pooled in at 0.62 (D40); the
+    # weight was set for the old model. The opener is still captured, for the board and
+    # for research, which is what `anchor_book` names here. To go back: `method:
+    # market_anchor`, `pool_weight: 0.38`, `requote_after_anchor: true` above.
+    method: none
     anchor_book: pinnacle
 
 publish:
-  # Validated 2026-08-31. The caveat named two blockers and both were downstream,
-  # not here: the board hardcoded CSL's 0.20 bar so every Liga MX signal above its
-  # own threshold read as thin, and it dropped the opener proof the contract had
-  # been carrying all along. Both are fixed and deployed.
-  #
-  # The threshold itself was re-measured rather than taken on trust. Walk-forward
-  # over 464 Betano openers, refitting per matchday, the EV >= 10% rule fired 177
-  # bets and beat Pinnacle's closing line by +0.073 on average, 95% CI
-  # [+0.033, +0.113]. See D31 for what that does and does not establish.
-  #
-  # Unvalidated again from 2026-09-26: that evidence is Betano's, and the only
-  # book left to bet is Duel. See `signals.paused` and D35.
+  # False until the test in research/ligamx_direct/PLAN.md passes.
   validated: false
-  caveat: "Paused: Liga MX can only be bet at Duel, where the model has no CLV evidence yet. Signals are recorded, not bet."
-
+  caveat: "On trial since Clausura 2027: bets are the model's own odds against Duel's opener, gap above 10%. The model is closer to Pinnacle's close than the old one; its bets are not proven yet."
 
 notify:
-  # Off while the league is paused (see `signals.paused`). Nothing fires, so there
-  # is nothing to alert; off as well so that the signals live now are withdrawn
-  # quietly instead of with a message per fixture. Back on with the unpause.
-  telegram: false
+  telegram: true

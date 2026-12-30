@@ -9,12 +9,14 @@ often trains the reader to ignore it, and not telling is the incident again.
 from __future__ import annotations
 
 import csv
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 
 import pandas as pd
 import pytest
 
 from betmodel.config import load_league
+from betmodel.config.schema import NotifyConfig
 from betmodel.notify import close_report as cr
 from betmodel.odds import capture_store
 
@@ -278,10 +280,10 @@ def test_the_balance_is_read_only_when_a_close_is_missing(tmp_path, sent):
     assert "可算 CLV 3/3 场" in sent[0]
 
 
-def test_the_report_is_not_switched_off_with_the_signal_alerts(tmp_path, sent):
-    """Liga MX's signal alerts are off while it is paused. Its closes are the
-    record that decides the unpause, so they are reported regardless."""
-    assert CONFIG.notify.telegram is False
+def test_the_report_is_not_switched_off_with_the_signal_alerts(tmp_path, sent, monkeypatch):
+    """A paused league's closes are the record that decides whether it comes back,
+    so they are reported with its signal alerts off."""
+    monkeypatch.setitem(globals(), "CONFIG", replace(CONFIG, notify=NotifyConfig(telegram=False)))
     Setup(tmp_path, played=ROUND).run(AFTER)
     assert len(sent) == 1
 

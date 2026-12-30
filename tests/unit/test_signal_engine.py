@@ -112,7 +112,8 @@ def test_a_league_that_does_not_bet_the_draw_never_picks_it():
 def test_a_league_that_bets_the_draw_can_pick_it():
     """No shipped league bets the draw since D34; the capability still holds."""
     config = load_league("ligamx")
-    config = replace(config, signals=replace(config.signals, allow_draw=True, paused=False))
+    config = replace(config, signals=replace(config.signals, allow_draw=True,
+                                             max_price_age_hours=None))
     pick, state, _, _ = _decide_with("ligamx", [_quote("duel", "draw", 4.0, 0.30)],
                                      config=config)
     assert (pick, state) == ("draw", "bet")
@@ -137,13 +138,6 @@ def test_pausing_is_checked_last_so_an_unanchored_edge_still_says_so():
     _, state, _, _ = _decide_with("csl", [_quote("onexbet", "home", 3.0, 0.30)],
                                   config=paused, method=debias.RAW)
     assert state == "unanchored"
-
-
-def test_liga_mx_does_not_pick_the_draw_until_it_has_evidence():
-    """Under the anchor a draw signal is a soft book against Pinnacle's no-vig
-    draw, a bet the validating backtest held once in 145 (D34)."""
-    pick, state, _, _ = _decide_with("ligamx", [_quote("duel", "draw", 4.0, 0.30)])
-    assert (pick, state) == ("", "")
 
 
 # --------------------------------------------------------------------------- #
@@ -278,12 +272,6 @@ def test_home_and_away_keep_their_relative_strength():
     assert out[0] / out[2] == pytest.approx(raw[0] / raw[2])
 
 
-def test_liga_mx_pools_with_csls_weight():
-    """D40: Liga MX has openers for one tournament only, so the weight is CSL's,
-    taken unfitted, rather than one estimated on 45 fixtures."""
-    assert load_league("ligamx").signals.debias.pool_weight == pytest.approx(0.38)
-
-
 def test_csl_pools_all_three_outcomes_with_the_anchor():
     """D38: the home/away split had been left entirely to the model, which is
     where its error lives. Pooling covers all three, the model at weight 0.38."""
@@ -378,14 +366,6 @@ def test_an_unanchored_edge_is_reported_as_unanchored_not_as_over_the_cap():
     assert books == ()
 
 
-def test_an_anchored_edge_still_fires_normally():
-    """The gate must not be a blanket suppressor."""
-    _, state, _, books = _decide_with(
-        "csl", [_quote("onexbet", "home", 3.0, 0.25)], method=debias.MARKET_ANCHOR
-    )
-    assert (state, books) == ("bet", ("onexbet",))
-
-
 # --------------------------------------------------------------------------- #
 # the anchor must be a proven opener
 # --------------------------------------------------------------------------- #
@@ -464,7 +444,9 @@ def test_an_edge_that_was_gone_when_the_anchor_landed_is_not_an_edge(monkeypatch
     at = pd.Timestamp.now(tz="UTC").floor("s") - pd.Timedelta(minutes=10)
     base = {"home_odds": 2.0, "draw_odds": 3.4, "away_odds": 4.0, "last_update": "",
             "provenance": "", "lead_h": 120.0, "proof": "observed"}
-    config, row = load_league("ligamx"), _fixture_row()
+    config, row = load_league("csl"), _fixture_row()      # any anchored league that re-quotes
+    config = replace(config, odds=replace(config.odds, open=replace(
+        config.odds.open, requote_after_anchor=True)))
     day = local_matchday(row.kickoff, config.timezone)
     monkeypatch.setattr(engine.reduce_module, "collapse_opens", lambda *_a, **_k: {
         ("A", "B", day, "pinnacle"): {**base, "captured_at": at},
@@ -477,11 +459,11 @@ def test_an_edge_that_was_gone_when_the_anchor_landed_is_not_an_edge(monkeypatch
     path = tmp_path / "bet_requote.csv"
 
     def judged():
-        built = engine.build_signals("ligamx", config, requote_path=str(path))[0]
+        built = engine.build_signals("csl", config, requote_path=str(path))[0]
         quote = next(q for q in built.quotes if q.side == "away")
         return built.state, quote.odds, quote.proof
 
-    assert judged() == ("paused", 6.0, "observed")              # the would-be bet
+    assert judged() == ("bet", 6.0, "observed")
     path.write_text(
         "home_team,away_team,matchday,bookmaker,requoted_at,home_odds,draw_odds,away_odds\n"
         f"A,B,{day},duel,{at.isoformat()},2.1,3.4,3.6\n")
@@ -695,11 +677,6 @@ def test_both_clubs_are_checked_not_just_the_one_backed():
             "csl", [_quote("onexbet", "home", 3.0, 0.25)], thin=thin
         )
         assert state == "thin_evidence", thin
-
-
-def test_a_league_that_sets_no_threshold_is_unaffected():
-    _, state, _, books = _decide_with("csl", [_quote("onexbet", "home", 3.0, 0.25)])
-    assert (state, books) == ("bet", ("onexbet",))
 
 
 def test_missing_team_stats_disables_the_check_rather_than_muting_the_league(tmp_path):

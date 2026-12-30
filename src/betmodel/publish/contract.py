@@ -53,9 +53,11 @@ STATE_UNANCHORED = "unanchored"
 STATE_THIN_EVIDENCE = "thin_evidence"
 #: Would have fired, but the league is paused. A record, never a bet.
 STATE_PAUSED = "paused"
+#: The edge appeared on a price too old to still be on offer. Never a bet.
+STATE_STALE_PRICE = "stale_price"
 STATE_NONE = ""
 STATES = (STATE_BET, STATE_ODDS_CAP, STATE_UNANCHORED, STATE_THIN_EVIDENCE,
-          STATE_PAUSED, STATE_NONE)
+          STATE_PAUSED, STATE_STALE_PRICE, STATE_NONE)
 
 
 class ContractError(ValueError):

@@ -13,6 +13,8 @@ import os
 import numpy as np
 import pandas as pd
 
+from dataclasses import replace
+
 from betmodel.config import load_league
 
 _SPEC = importlib.util.spec_from_file_location(
@@ -23,6 +25,13 @@ walkforward = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(walkforward)
 
 START = "2026-08-01"
+
+
+def _anchored_ligamx():
+    """Liga MX under the anchored rule it ran until D64, which is what its captures test."""
+    config = load_league("ligamx")
+    return replace(config, signals=replace(
+        config.signals, debias=load_league("csl").signals.debias))
 
 
 def test_a_short_window_is_priced_and_scored():
@@ -103,7 +112,7 @@ def test_after_the_cutover_only_an_admitted_anchor_calibrates():
     """A `window` anchor is refused, as the engine refuses it, and an unanchored
     fixture does not bet however large its raw edge. In Liga MX's Duel replay
     every bet had come from exactly such fixtures."""
-    config = load_league("ligamx")
+    config = _anchored_ligamx()
     frame = _fixture("2026-10-18T01:00:00Z")
 
     def score(opens):
@@ -126,7 +135,7 @@ def test_after_the_cutover_only_an_admitted_anchor_calibrates():
 def test_an_unanchored_fixture_does_not_bet_before_the_cutover_either():
     """The cutover sets how strong an anchor's proof must be; it does not date the
     refusal of a fixture with no anchor. Liga MX's August Duel bets were these."""
-    config = load_league("ligamx")
+    config = _anchored_ligamx()
     frame = _fixture("2026-08-21T01:00:00Z")
     scored = walkforward.score("ligamx", config, frame, opens={}, gate_from=CAPTURE_BEGAN)
     assert scored.loc[0, "unanchored"] and scored.loc[0, "side"] == ""
@@ -145,7 +154,7 @@ def test_before_capture_began_the_historical_replay_is_unchanged():
 
 
 def test_no_live_bet_is_made_without_an_admitted_anchor():
-    config = load_league("ligamx")
+    config = _anchored_ligamx()
     frame = walkforward.predict("ligamx", config, "2026-07-01")
     scored = walkforward.score("ligamx", config, frame, book="duel")
     assert scored["unanchored"].any()

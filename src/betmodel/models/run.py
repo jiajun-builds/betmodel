@@ -177,7 +177,7 @@ def run_model(league: str, *, write: bool = True,
                 lp.team_offsets_csv, index=False)
         stamped = datetime.now(ZoneInfo(config.timezone)).isoformat(timespec="seconds")
         with open(lp.model_meta_json, "w", encoding="utf-8") as fh:
-            json.dump({"model_updated_at": stamped}, fh)
+            json.dump({"model_updated_at": stamped, "model_version": config.model_version}, fh)
         log.info(
             "%s: wrote %d teams and %d pairings, fitted on %d matches to %s",
             league, len(stats), len(sims), fit.n_matches, as_of,

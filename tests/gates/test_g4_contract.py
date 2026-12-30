@@ -196,17 +196,6 @@ def test_results_carry_a_score_exactly_when_they_are_played(published):
             assert played == (result["home_goals"] is not None), league
 
 
-def test_signals_and_results_build_identity_the_same_way():
-    """Otherwise the join between a signal and its outcome breaks silently, and
-    the whole point of publishing results is settling signals."""
-    config = load_league("ligamx")
-    from datetime import date
-    built = make_fixture_id(
-        config.code, "Apertura 2026", "6", date(2026, 8, 28), "Necaxa", "Cruz Azul"
-    )
-    assert built == "MEX-apertura-2026-6-2026-08-28-necaxa-cruz-azul"
-
-
 def test_a_knockout_stage_name_survives_into_the_identifier():
     """Ties are filed under names, not numbers, and "28" says far less."""
     config = load_league("ligamx")

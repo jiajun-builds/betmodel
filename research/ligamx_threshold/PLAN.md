@@ -93,6 +93,9 @@ so the plan was more optimistic about 20 bets than it should have been.
 
 # Forward test, Clausura 2027 (registered 2026-12-23, before any fixture has a price)
 
+**Withdrawn 2026-12-30, before any match of its sample.** It judged the old model on the old
+calibration, and neither runs any more (D63, D64). `research/ligamx_direct/PLAN.md` replaces it.
+
 **Sample.** Every regular-season and playoff fixture of Clausura 2027 with an admitted
 Pinnacle opener, a clean Pinnacle close (margin 5% or less) and both clubs above
 `min_team_evidence`. No fixture from the result above is reused.
@@ -134,6 +137,3 @@ than 20. Why the first test failed is D57.
 **Corrected 2026-12-23.** Three of the 79 openers were later than the true one (D59 in
 `docs/DECISIONS.md`). Without them, 76 candidates: **T1 fails**, slope +1.483 [-0.222,
 +2.079]; T2 is 5 bets, +0.264 [+0.014, +0.650]; T3 still has no bar. The decision is the same.
-
-**Note, 2026-12-30, before any match of the sample.** Production's 1X2 is now the ensemble (D63).
-Nothing above changes: this test is scored on the recipe it names, with `model.ensemble` off.

@@ -9,6 +9,7 @@ data falls back to production instead of publishing a hole.
 from __future__ import annotations
 
 import dataclasses
+import json
 
 import numpy as np
 import pandas as pd
@@ -191,6 +192,9 @@ def test_the_model_stage_publishes_the_ensemble(monkeypatch, tmp_path, fixture_f
     sims = pd.read_csv(tmp_path / "sims.csv").set_index(["Home Team", "Away Team"])
     assert sims.loc[("Atlas", "Leon"), ["Home Win Probability", "Draw Probability",
                                         "Away Win Probability"]].tolist() == [0.5, 0.3, 0.2]
+    # the engine fires nothing on a file that does not name the configured model (D64)
+    meta = json.loads((tmp_path / "meta.json").read_text())
+    assert meta["model_version"] == load_league("ligamx").model_version
     if fixture_file == "listed":
         assert asked["upcoming"]["Round"].tolist() == ["Final"]
     else:

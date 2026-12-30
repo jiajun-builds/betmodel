@@ -89,16 +89,6 @@ def is_opening_price(cls: str) -> bool:
     return cls in (POLLED, WINDOWED, VERIFY, MANUAL)
 
 
-def is_provable_open(cls: str) -> bool:
-    """Whether we can show the price was the first the book posted.
-
-    Only polling can establish this, and only together with a ``capture_watch``
-    observation from before the price appeared. A signal that requires price
-    proof needs this, not merely :func:`is_opening_price`.
-    """
-    return cls == POLLED
-
-
 def classify_frame(frame, *, column: str = "provenance"):
     """Add a provenance column to a capture-history DataFrame.
 

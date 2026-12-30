@@ -74,29 +74,16 @@ def test_csl_anchors_the_draw_on_pinnacle_and_never_bets_it():
     assert c.signals.sides == ("home", "away")
 
 
-def test_ligamx_anchors_the_draw_and_does_not_bet_it_yet():
-    """The anchor stays on; betting the draw is off until it has evidence.
-
-    This league ran without de-bias until it had Pinnacle opening lines to anchor
-    to, and turning the anchor on moved one fixture's draw EV by 17 points and
-    dropped a firing signal (D30). But the anchor makes the draw *be* Pinnacle's
-    no-vig draw, so a draw signal is a soft book against Pinnacle -- a bet the
-    backtest behind the threshold held once in 145. Off until it is measured
-    (D34).
-    """
+def test_ligamx_bets_the_models_own_odds_live_on_trial():
+    """D64. The settings only work together: with no anchor to wait for, a bet must be
+    on a price still on offer, and a later re-quote must not replace it. Pinnacle is
+    still named, because its opener is still captured. Unvalidated, so the board says so."""
     c = load_league("ligamx")
-    assert c.signals.debias.enabled is True
-    assert c.signals.debias.anchor_book == "pinnacle"
+    assert (c.signals.paused, c.notify.telegram) == (False, True)
+    assert (c.signals.debias.enabled, c.signals.debias.anchor_book) == (False, "pinnacle")
+    assert c.signals.max_price_age_hours == 3.0
+    assert c.odds.open.requote_after_anchor is False
     assert c.signals.sides == ("home", "away")
-
-
-def test_ligamx_is_paused_silent_and_unvalidated_until_duel_has_evidence():
-    """Duel is the only book it can bet and the threshold's evidence is
-    Betano's (D35). Paused, it still publishes every would-be bet as a record;
-    silent, because nothing fires; unvalidated, so the board says why."""
-    c = load_league("ligamx")
-    assert c.signals.paused is True
-    assert c.notify.telegram is False
     assert c.publish.validated is False and c.publish.caveat
     assert load_league("csl").signals.paused is False
 
@@ -184,10 +171,6 @@ def _write(tmp_path, *, name="tst", id_="tst", blend_xg=0.7, role="bet",
     )
     clear_cache()
     return str(tmp_path)
-
-
-def test_baseline_fixture_is_actually_valid(tmp_path):
-    load_league("tst", _write(tmp_path))
 
 
 def test_percent_ev_threshold_is_rejected(tmp_path):

@@ -5,12 +5,15 @@ changes here come from optimising a part without knowing what the whole is doing
 
 ## What this tool does
 
-Two layers, and they meet in one place.
+Two layers, and they meet in one place. **Liga MX is on a different rule since D64**: its bets
+are the model's own odds against Duel's opener, with no Pinnacle calibration. What this file says
+about calibration, the anchor's proof and `unanchored` decides bets for CSL only.
 
 **The model layer.** On a schedule it fetches xG and match results, fits the
 league's model, and produces team strengths and 1X2 outcome probabilities. Each
 club's persistent gap to Pinnacle's close is then taken off the home/away split
-(`model.team_offset`; D38 for CSL, D40 for Liga MX).
+(`model.team_offset`; D38 for CSL, D40 for Liga MX). For Liga MX that is one input to an
+average of two further models (`model.ensemble`, D63).
 
 China League One is pooled into the CSL fit as **auxiliary evidence**
 (`model.auxiliary`, D42): half-weighted, on its own scoring level and home
@@ -28,18 +31,19 @@ When new data changes the model and a signal is invalidated or no longer clears
 the bar, that is also worth a message — saying what changed and why the signal is
 withdrawn.
 
-## Where things stand (2026-12-23)
+## Where things stand (2026-12-30)
 
 Dated on purpose: check it against `leagues/*.yml` and `public/` before relying on it.
 
 - **CSL** is out of season (last match 2026-11-08) and its fixture list is empty, so it
   publishes no signals. Re-test the 0.38 pool weight before it restarts (D58).
-- **Liga MX is paused** (`signals.paused`, Telegram off): it is priced and every would-be
-  bet is recorded as `paused`, never bet. Clausura 2027 round 1 is 8-10 January; its nine
-  anchors are `exempt`, not `observed` (D60). Round 2 on should earn `observed`.
-- **What can unpause it** is the forward test registered in
-  `research/ligamx_threshold/PLAN.md`: run once, after the Clausura final, no interim
-  look decides anything. It replaces D35's "about 50 bets".
+- **Liga MX is live on trial** (D64), Telegram on: a home or away price at Duel more than 10%
+  above the model's fair odds, first published on a price under 3 hours old. Clausura 2027
+  round 1 is 8-10 January.
+- **What judges it** is `research/ligamx_direct/PLAN.md`, after the Clausura final. Looking
+  earlier is allowed; the only thing a look may do is pause. Grade with its `score.py`.
+- **After merging a change to an ensemble league's model, run `refresh`**: nothing fires until the
+  fitted file carries the config's `model_version`.
 
 `docs/DECISIONS.md` is a log, so old entries describe old rules. Its "In force today"
 table says which value holds; the YAML wins if they differ.
@@ -51,14 +55,13 @@ them is the most expensive mistake available in this repo.
 
 | Capture | Why | Timing |
 |---|---|---|
-| **Pinnacle opening price** | calibrates the model. `debias.apply` combines the model with the anchor's no-vig price (logarithmic-function devig, D32): both leagues pool all three outcomes, `model^0.38 · anchor^0.62`, because the home/away split is where the model's error turned out to be (D38 for CSL; D40 for Liga MX, which borrows CSL's weight because it has openers for one tournament only) | median about 6 days before kickoff, but the spread is wide: a whole round goes up at once, and Clausura 2027's round 1 was up 16-18 days ahead. **Do not assume Pinnacle is first**: a soft book was captured first on 79 of 107 Liga MX fixtures and 18 of 37 CSL ones (D47) |
+| **Pinnacle opening price** | calibrates the model. `debias.apply` combines the model with the anchor's no-vig price (logarithmic-function devig, D32). CSL pools all three outcomes, `model^0.38 · anchor^0.62`, because the home/away split is where the model's error turned out to be (D38). Liga MX did the same until D64; now it only records this price | median about 6 days before kickoff, but the spread is wide: a whole round goes up at once, and Clausura 2027's round 1 was up 16-18 days ahead. **Do not assume Pinnacle is first**: a soft book was captured first on 79 of 107 Liga MX fixtures and 18 of 37 CSL ones (D47) |
 | **Betting platform opening prices** (CSL: 1xBet and Duel; Liga MX: Duel only) | the price you actually bet. The edge lives in the gap between the calibrated model and that opener; at Duel it is nearly all on matches Duel posted *before* Pinnacle (D58) | median 6-7 days before kickoff, up to 13 |
 | **Pinnacle closing price** | after the fact, for CLV. The closing line is the market's final word and the yardstick for whether the strategy has edge | a 15-minute window before kickoff |
 
 **Nothing between open and close is captured.** It is neither bet into nor
-calibrated against. One exception: Liga MX asks Duel again
-when Pinnacle's opener lands (`bet_requote.csv`, D51) and judges the edge on that
-answer, because Duel's opener is often days old by then (D56).
+calibrated against. A league can ask its bet book again when Pinnacle's opener lands and judge the
+edge on that (`odds.open.requote_after_anchor`, D51, D56); none does since D64.
 
 The board's **Fetch** button runs the opening-price capture for one league now
 instead of at its interval (D45). It is the same capture, under the same proof,
@@ -67,8 +70,8 @@ and it only helps while a book still owes an open.
 ## The principles
 
 **A signal must be calibrated with Pinnacle's TRUE opening price, or it is not
-published.** Not to Telegram, not to the board. This is not a preference, it is
-what keeps the tool inside the evidence that validates it: the backtest that
+published** (CSL; the owner suspended this for Liga MX, D64). Not to Telegram, not to
+the board. This is not a preference, it is what keeps the tool inside the evidence that validates it: the backtest that
 establishes long-run +CLV on the soft books was run on true opening prices. A
 signal calibrated on a later Pinnacle price is not a weaker version of the
 strategy, it is an untested variant, and nothing says the two are equivalent.
@@ -93,8 +96,8 @@ EV above zero is not an edge. The model has error and the vig is a wall, so a
 threshold (CSL 0.20, Liga MX 0.10) selects edges large enough to survive both.
 Neither is validated under today's calibration. CSL's was a backtest result under the
 old one; D38 changed the calibration, re-tested the bar and kept 0.20 only because no
-other choice was stable. Liga MX's is Betano's and failed its test at Duel, so the
-league is paused (D52). Calibrating differently invalidates a threshold: re-test it.
+other choice was stable. Liga MX's 0.10 is on trial (D64). Calibrating differently
+invalidates a threshold: re-test it.
 
 ## Things that will bite you
 

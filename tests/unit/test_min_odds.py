@@ -32,9 +32,11 @@ def test_the_bar_is_the_leagues_own_and_the_draw_has_one_though_it_never_fires()
 
 
 def test_an_uncalibrated_or_thin_fixture_has_no_floor():
-    config, none = load_league("ligamx"), {"home": None, "draw": None, "away": None}
+    config, none = load_league("csl"), {"home": None, "draw": None, "away": None}
     assert engine._min_odds(config, P, debias.RAW) == none
     assert engine._min_odds(config, P, debias.MARKET_ANCHOR, ("Atlante",)) == none
+    # a league that bets the model's own odds has one before Pinnacle opens (D64)
+    assert engine._min_odds(load_league("ligamx"), P, debias.RAW)["away"] == 2.5
 
 
 def test_a_floor_above_the_odds_cap_is_not_a_price_to_look_for():
