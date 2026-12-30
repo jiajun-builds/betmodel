@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "league": "ligamx",
- "generated_at": "2026-12-30T03:07:58Z",
+ "generated_at": "2026-12-30T06:23:22Z",
  "signals": [
   {
    "fixture_id": "MEX-clausura-2027-1-2027-01-08-atlante-queretaro",
@@ -10,9 +10,9 @@
    "home_team": "Atlante",
    "away_team": "Queretaro",
    "model": {
-    "home": 0.4186810428231531,
-    "draw": 0.27460236864959686,
-    "away": 0.30671658852725,
+    "home": 0.4187117300691083,
+    "draw": 0.27459284412991114,
+    "away": 0.3066954258009805,
     "method": "raw",
     "anchor_proof": "exempt"
    },
@@ -21,7 +21,7 @@
      "book": "duel",
      "side": "home",
      "odds": 2.22,
-     "ev": -0.07052808493259999,
+     "ev": -0.07045995924657955,
      "captured_at": "2026-12-30T01:01:30Z",
      "last_update": "2026-12-30T01:00:16.641Z",
      "proof": "observed"
@@ -30,7 +30,7 @@
      "book": "duel",
      "side": "draw",
      "odds": 3.45,
-     "ev": -0.05262182815889083,
+     "ev": -0.052654687751806484,
      "captured_at": "2026-12-30T01:01:30Z",
      "last_update": "2026-12-30T01:00:16.641Z",
      "proof": "observed"
@@ -39,7 +39,7 @@
      "book": "duel",
      "side": "away",
      "odds": 3.1,
-     "ev": -0.04917857556552507,
+     "ev": -0.04924418001696029,
      "captured_at": "2026-12-30T01:01:30Z",
      "last_update": "2026-12-30T01:00:16.641Z",
      "proof": "observed"
@@ -49,24 +49,24 @@
     "home": {
      "book": "duel",
      "odds": 2.22,
-     "ev": -0.07052808493259999
+     "ev": -0.07045995924657955
     },
     "draw": {
      "book": "duel",
      "odds": 3.45,
-     "ev": -0.05262182815889083
+     "ev": -0.052654687751806484
     },
     "away": {
      "book": "duel",
      "odds": 3.1,
-     "ev": -0.04917857556552507
+     "ev": -0.04924418001696029
     }
    },
    "judged": {
     "side": "away",
     "book": "duel",
     "odds": 3.1,
-    "ev": -0.04917857556552507,
+    "ev": -0.04924418001696029,
     "proof": "observed",
     "captured_at": "2026-12-30T01:01:30Z"
    },
@@ -75,6 +75,25 @@
     "home": null,
     "draw": null,
     "away": null
+   },
+   "opener": {
+    "book": "pinnacle",
+    "status": "open",
+    "captured_at": "2026-12-23T13:21:14Z",
+    "sides": {
+     "home": {
+      "fair": 2.291478852808323,
+      "agrees": false
+     },
+     "draw": {
+      "fair": 3.7281692954899253,
+      "agrees": false
+     },
+     "away": {
+      "fair": 3.385556262506618,
+      "agrees": false
+     }
+    }
    },
    "state": ""
   },
@@ -85,9 +104,9 @@
    "home_team": "FC Juarez",
    "away_team": "Cruz Azul",
    "model": {
-    "home": 0.17746862521283216,
-    "draw": 0.21658262439694045,
-    "away": 0.6059487503902273,
+    "home": 0.17752569310950425,
+    "draw": 0.21660982683089447,
+    "away": 0.6058644800596013,
     "method": "raw",
     "anchor_proof": "exempt"
    },
@@ -96,7 +115,7 @@
      "book": "duel",
      "side": "home",
      "odds": 5.4,
-     "ev": -0.041669423850706266,
+     "ev": -0.041361257208677005,
      "captured_at": "2026-12-30T03:01:28Z",
      "last_update": "2026-12-30T03:00:21.474Z",
      "proof": "observed"
@@ -105,7 +124,7 @@
      "book": "duel",
      "side": "draw",
      "odds": 4.5,
-     "ev": -0.02537819021376797,
+     "ev": -0.025255779260974887,
      "captured_at": "2026-12-30T03:01:28Z",
      "last_update": "2026-12-30T03:00:21.474Z",
      "proof": "observed"
@@ -114,7 +133,7 @@
      "book": "duel",
      "side": "away",
      "odds": 1.53,
-     "ev": -0.07289841190295221,
+     "ev": -0.07302734550881007,
      "captured_at": "2026-12-30T03:01:28Z",
      "last_update": "2026-12-30T03:00:21.474Z",
      "proof": "observed"
@@ -124,24 +143,24 @@
     "home": {
      "book": "duel",
      "odds": 5.4,
-     "ev": -0.041669423850706266
+     "ev": -0.041361257208677005
     },
     "draw": {
      "book": "duel",
      "odds": 4.5,
-     "ev": -0.02537819021376797
+     "ev": -0.025255779260974887
     },
     "away": {
      "book": "duel",
      "odds": 1.53,
-     "ev": -0.07289841190295221
+     "ev": -0.07302734550881007
     }
    },
    "judged": {
     "side": "home",
     "book": "duel",
     "odds": 5.4,
-    "ev": -0.041669423850706266,
+    "ev": -0.041361257208677005,
     "proof": "observed",
     "captured_at": "2026-12-30T03:01:28Z"
    },
@@ -150,6 +169,25 @@
     "home": 6.2,
     "draw": 5.08,
     "away": 1.82
+   },
+   "opener": {
+    "book": "pinnacle",
+    "status": "open",
+    "captured_at": "2026-12-23T13:21:14Z",
+    "sides": {
+     "home": {
+      "fair": 5.379817030412186,
+      "agrees": true
+     },
+     "draw": {
+      "fair": 4.871380489441026,
+      "agrees": false
+     },
+     "away": {
+      "fair": 1.6424691166443663,
+      "agrees": false
+     }
+    }
    },
    "state": ""
   },
@@ -160,9 +198,9 @@
    "home_team": "Atlas",
    "away_team": "Leon",
    "model": {
-    "home": 0.39650760265387386,
-    "draw": 0.2705996437633803,
-    "away": 0.33289275358274584,
+    "home": 0.39652030565336704,
+    "draw": 0.2705917066824783,
+    "away": 0.33288798766415467,
     "method": "raw",
     "anchor_proof": "exempt"
    },
@@ -171,7 +209,7 @@
      "book": "duel",
      "side": "home",
      "odds": 2.22,
-     "ev": -0.11975312210839995,
+     "ev": -0.11972492144952507,
      "captured_at": "2026-12-30T03:01:28Z",
      "last_update": "2026-12-30T03:00:21.474Z",
      "proof": "observed"
@@ -180,7 +218,7 @@
      "book": "duel",
      "side": "draw",
      "odds": 3.45,
-     "ev": -0.06643122901633791,
+     "ev": -0.06645861194544989,
      "captured_at": "2026-12-30T03:01:28Z",
      "last_update": "2026-12-30T03:00:21.474Z",
      "proof": "observed"
@@ -189,7 +227,7 @@
      "book": "duel",
      "side": "away",
      "odds": 3.1,
-     "ev": 0.03196753610651215,
+     "ev": 0.03195276175887951,
      "captured_at": "2026-12-30T03:01:28Z",
      "last_update": "2026-12-30T03:00:21.474Z",
      "proof": "observed"
@@ -199,24 +237,24 @@
     "home": {
      "book": "duel",
      "odds": 2.22,
-     "ev": -0.11975312210839995
+     "ev": -0.11972492144952507
     },
     "draw": {
      "book": "duel",
      "odds": 3.45,
-     "ev": -0.06643122901633791
+     "ev": -0.06645861194544989
     },
     "away": {
      "book": "duel",
      "odds": 3.1,
-     "ev": 0.03196753610651215
+     "ev": 0.03195276175887951
     }
    },
    "judged": {
     "side": "away",
     "book": "duel",
     "odds": 3.1,
-    "ev": 0.03196753610651215,
+    "ev": 0.03195276175887951,
     "proof": "observed",
     "captured_at": "2026-12-30T03:01:28Z"
    },
@@ -225,6 +263,25 @@
     "home": 2.78,
     "draw": 4.07,
     "away": 3.31
+   },
+   "opener": {
+    "book": "pinnacle",
+    "status": "open",
+    "captured_at": "2026-12-23T13:21:14Z",
+    "sides": {
+     "home": {
+      "fair": 2.4742640465578094,
+      "agrees": false
+     },
+     "draw": {
+      "fair": 3.6799316319040214,
+      "agrees": false
+     },
+     "away": {
+      "fair": 3.0855127852389375,
+      "agrees": true
+     }
+    }
    },
    "state": ""
   },
@@ -235,9 +292,9 @@
    "home_team": "Atletico San Luis",
    "away_team": "UNAM Pumas",
    "model": {
-    "home": 0.3650400662916763,
-    "draw": 0.27471644263257866,
-    "away": 0.3602434910757449,
+    "home": 0.3650557765994658,
+    "draw": 0.27471249091350863,
+    "away": 0.3602317324870255,
     "method": "raw",
     "anchor_proof": "exempt"
    },
@@ -250,6 +307,25 @@
     "draw": 4.01,
     "away": 3.06
    },
+   "opener": {
+    "book": "pinnacle",
+    "status": "open",
+    "captured_at": "2026-12-23T13:21:14Z",
+    "sides": {
+     "home": {
+      "fair": 2.6687404144939344,
+      "agrees": null
+     },
+     "draw": {
+      "fair": 3.6553799494904533,
+      "agrees": null
+     },
+     "away": {
+      "fair": 2.8431543636814296,
+      "agrees": null
+     }
+    }
+   },
    "state": ""
   },
   {
@@ -259,9 +335,9 @@
    "home_team": "Club America",
    "away_team": "Necaxa",
    "model": {
-    "home": 0.6310188107429805,
-    "draw": 0.2118493884068991,
-    "away": 0.15713180085012035,
+    "home": 0.6309793988068645,
+    "draw": 0.21186038402164417,
+    "away": 0.15716021717149126,
     "method": "raw",
     "anchor_proof": "exempt"
    },
@@ -272,7 +348,26 @@
    "min_odds": {
     "home": 1.75,
     "draw": 5.2,
-    "away": 7.01
+    "away": 7.0
+   },
+   "opener": {
+    "book": "pinnacle",
+    "status": "open",
+    "captured_at": "2026-12-23T13:21:14Z",
+    "sides": {
+     "home": {
+      "fair": 1.505506654146118,
+      "agrees": null
+     },
+     "draw": {
+      "fair": 5.462036267647672,
+      "agrees": null
+     },
+     "away": {
+      "fair": 6.549222545547326,
+      "agrees": null
+     }
+    }
    },
    "state": ""
   },
@@ -283,9 +378,9 @@
    "home_team": "Tigres UANL",
    "away_team": "Santos Laguna",
    "model": {
-    "home": 0.5221819391776836,
-    "draw": 0.24712790085212427,
-    "away": 0.23069015997019202,
+    "home": 0.5221858942638588,
+    "draw": 0.24712488684988007,
+    "away": 0.23068921888626115,
     "method": "raw",
     "anchor_proof": "exempt"
    },
@@ -298,6 +393,25 @@
     "draw": 4.46,
     "away": 4.77
    },
+   "opener": {
+    "book": "pinnacle",
+    "status": "open",
+    "captured_at": "2026-12-23T13:21:14Z",
+    "sides": {
+     "home": {
+      "fair": 1.9197094284880338,
+      "agrees": null
+     },
+     "draw": {
+      "fair": 4.169000228031553,
+      "agrees": null
+     },
+     "away": {
+      "fair": 4.180214566740392,
+      "agrees": null
+     }
+    }
+   },
    "state": ""
   },
   {
@@ -307,9 +421,9 @@
    "home_team": "Tijuana",
    "away_team": "Guadalajara",
    "model": {
-    "home": 0.2860046947402916,
-    "draw": 0.2657565595950443,
-    "away": 0.4482387456646641,
+    "home": 0.28605547242321155,
+    "draw": 0.26577136079429053,
+    "away": 0.44817316678249786,
     "method": "raw",
     "anchor_proof": "exempt"
    },
@@ -322,6 +436,25 @@
     "draw": 4.14,
     "away": 2.46
    },
+   "opener": {
+    "book": "pinnacle",
+    "status": "open",
+    "captured_at": "2026-12-23T13:21:14Z",
+    "sides": {
+     "home": {
+      "fair": 3.8469514991252787,
+      "agrees": null
+     },
+     "draw": {
+      "fair": 3.757964450578669,
+      "agrees": null
+     },
+     "away": {
+      "fair": 2.109916504986074,
+      "agrees": null
+     }
+    }
+   },
    "state": ""
   },
   {
@@ -331,9 +464,9 @@
    "home_team": "Toluca",
    "away_team": "Puebla",
    "model": {
-    "home": 0.7384943624458411,
-    "draw": 0.1617273647136002,
-    "away": 0.09977827284055871,
+    "home": 0.7384585612666689,
+    "draw": 0.16174543670532182,
+    "away": 0.09979600202800933,
     "method": "raw",
     "anchor_proof": "exempt"
    },
@@ -346,6 +479,25 @@
     "draw": 6.81,
     "away": 11.03
    },
+   "opener": {
+    "book": "pinnacle",
+    "status": "open",
+    "captured_at": "2026-12-23T13:21:14Z",
+    "sides": {
+     "home": {
+      "fair": 1.3615160984852752,
+      "agrees": null
+     },
+     "draw": {
+      "fair": 6.5308933008811,
+      "agrees": null
+     },
+     "away": {
+      "fair": 8.896302534939332,
+      "agrees": null
+     }
+    }
+   },
    "state": ""
   },
   {
@@ -355,9 +507,9 @@
    "home_team": "Pachuca",
    "away_team": "Monterrey",
    "model": {
-    "home": 0.4021487453840861,
-    "draw": 0.27370347660913563,
-    "away": 0.32414777800677835,
+    "home": 0.4021675281668152,
+    "draw": 0.27369771527850295,
+    "away": 0.32413475655468177,
     "method": "raw",
     "anchor_proof": "exempt"
    },
@@ -369,6 +521,25 @@
     "home": 2.74,
     "draw": 4.02,
     "away": 3.4
+   },
+   "opener": {
+    "book": "pinnacle",
+    "status": "open",
+    "captured_at": "2026-12-23T13:21:14Z",
+    "sides": {
+     "home": {
+      "fair": 2.407244933971621,
+      "agrees": null
+     },
+     "draw": {
+      "fair": 3.7308096525649646,
+      "agrees": null
+     },
+     "away": {
+      "fair": 3.1590684220518064,
+      "agrees": null
+     }
+    }
    },
    "state": ""
   }
