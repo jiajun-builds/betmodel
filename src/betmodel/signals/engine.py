@@ -45,7 +45,7 @@ from betmodel.odds import capture_watch
 from betmodel.odds import reduce as reduce_module
 from betmodel.odds import requote as requote_module
 from betmodel.signals import debias as debias_module
-from betmodel.signals import held
+from betmodel.signals import held, opener_check
 from betmodel.signals.ev import expected_value, min_odds
 
 log = logging.getLogger(__name__)
@@ -196,6 +196,9 @@ class Signal:
     #: would: a thin club, or no calibration yet. The draw has one even where draws
     #: are never bet, for the reader's own comparison (D62).
     min_odds: dict[str, float | None] = field(default_factory=dict)
+    #: What the anchor's opener says of the prices above, for the reader only (D67).
+    #: None where the opener is already part of ``probabilities``.
+    opener: opener_check.OpenerCheck | None = None
 
     @property
     def fires(self) -> bool:
@@ -470,6 +473,11 @@ def build_signals(
     requoted = requote_module.latest(
         requote_path or default_requotes
     ) if config.odds.open.requote_after_anchor else {}
+    checks_opener = bool(anchor_key) and (
+        config.signals.debias.method != debias_module.MARKET_ANCHOR)
+    unpriced_at = capture_watch.watched_until(
+        watch_path or paths.for_league(league).capture_watch_csv
+    ) if checks_opener else {}
 
     signals: list[Signal] = []
     fixtures = fixtures_path or paths.for_league(league).upcoming_fixtures_csv
@@ -508,6 +516,7 @@ def build_signals(
                               anchor)
             if anchor is not None else ""
         )
+        anchor_on_file = anchor is not None
         if anchor is not None and not admission:
             log.info("%s: anchor for %s is not a proven opener (%r); treating as absent",
                      league, fixture.label, anchor.get("proof") or "no proof")
@@ -595,6 +604,14 @@ def build_signals(
             anchor_captured_at=_iso((anchor or {}).get("captured_at")),
             anchor_proof=admission if anchor else "",
             min_odds=_min_odds(config, probabilities, method, thin),
+            opener=opener_check.check(
+                anchor_key, anchor_odds=anchor_odds,
+                captured_at=_iso((anchor or {}).get("captured_at")),
+                best_odds={s: b.odds for s, b in best.items()},
+                on_file=anchor_on_file, now=now,
+                last_unpriced=capture_watch.lookup(
+                    unpriced_at, fixture.home, fixture.away, anchor_key, day),
+            ) if checks_opener else None,
         ))
     return signals
 

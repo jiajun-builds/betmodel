@@ -46,14 +46,22 @@ def world(tmp_path, monkeypatch):
         (tmp_path / "fixtures.csv").write_text(
             "Season,Round,Date,Time,Home,Away,kickoff_utc\n"
             f"Clausura 2027,2,{day},01:00,Atlas,Leon,{kickoff}\n")
+        bank("duel", at, day, kickoff, home)
+
+    def pinnacle_opens(after_hours, home):
+        at = OPENED + timedelta(hours=after_hours)
+        day = local_matchday(datetime.fromisoformat(KICKOFF.replace("Z", "+00:00")), CONFIG.timezone)
+        bank("pinnacle", at, day, KICKOFF, home)
+
+    def bank(book, at, day, kickoff, home):
         opens.append({
             "event_id": f"oddsapiio:{len(opens)}", "commence_time": kickoff, "home_team": "Atlas",
             "away_team": "Leon", "home_odds": home, "draw_odds": 3.4, "away_odds": 2.8,
-            "bookmaker": "duel", "market": "h2h", "regions": "oddsapiio",
+            "bookmaker": book, "market": "h2h", "regions": "oddsapiio",
             "last_update": stamp(at), "fetched_at": stamp(at), "snapshot_type": "open",
             "capture_reason": f"first-seen open price @ {stamp(at)}"})
         sightings.append({
-            "home_team": "Atlas", "away_team": "Leon", "bookmaker": "duel", "matchday": day,
+            "home_team": "Atlas", "away_team": "Leon", "bookmaker": book, "matchday": day,
             "first_seen_unpriced_at": stamp(at - timedelta(hours=1)),
             "last_seen_unpriced_at": stamp(at - timedelta(minutes=10))})
         pd.DataFrame(opens).reindex(columns=HISTORY_COLUMNS).to_csv(files["history.csv"], index=False)
@@ -89,6 +97,7 @@ def world(tmp_path, monkeypatch):
         return payload["signals"][0], list(inbox)
 
     tick.telegram_up, tick.duel_opens, tick.published = True, duel_opens, published
+    tick.pinnacle_opens = pinnacle_opens
     return tick
 
 
@@ -112,6 +121,32 @@ def test_a_bet_stands_as_its_price_ages_and_is_withdrawn_when_the_model_moves(wo
     # the edge returns, on a price now four days old: not a new bet
     row, sent = world(120, EDGE)
     assert (row["state"], row["bet"], sent) == ("stale_price", None, [])
+
+
+@pytest.mark.parametrize("home, agrees, verdict", [(2.0, True, "✅ 同意"), (3.2, False, "⚠️ 不同意")])
+def test_a_bet_is_sent_whatever_the_opener_says_of_it(world, home, agrees, verdict):
+    world.pinnacle_opens(-1, home)
+    row, sent = world(0.1, EDGE)
+    said = row["opener"]["sides"]["home"]
+    assert row["state"] == "bet" and said["agrees"] is agrees
+    assert len(sent) == 1 and "下注信号" in sent[0]
+    assert f"Fair odds (Pinnacle): <b>{said['fair']:.2f}</b> {verdict}" in sent[0]
+
+
+def test_the_opener_arriving_or_changing_its_mind_is_not_a_message(world):
+    row, sent = world(0.1, EDGE)
+    assert row["opener"]["status"] == "unknown" and len(sent) == 1
+    assert "Fair odds (Pinnacle): 暂无数据" in sent[0]
+    world.pinnacle_opens(5, 3.2)
+    row, sent = world(5.1, EDGE)
+    assert (row["state"], row["opener"]["sides"]["home"]["agrees"], sent) == ("bet", False, [])
+    # an opener is banked once, so a flip can only come from the published file
+    world.published["rows"][0]["opener"]["sides"]["home"]["agrees"] = True
+    row, sent = world(5.2, EDGE)
+    assert (row["opener"]["sides"]["home"]["agrees"], sent) == (False, [])
+    # and what is withdrawn later is the model's change, told without the opener
+    sent = world(24, NO_EDGE)[1]
+    assert len(sent) == 1 and "信号撤回" in sent[0] and "Pinnacle" not in sent[0]
 
 
 def test_an_edge_the_refit_finds_on_an_old_price_is_not_a_bet(world):

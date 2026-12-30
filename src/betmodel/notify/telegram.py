@@ -386,6 +386,26 @@ def _escape(text) -> str:
     return html.escape(str(text), quote=False)
 
 
+def _opener_lines(signal: dict) -> list[str]:
+    """What Pinnacle's opener says of the bet's price: one line, or none (D67).
+
+    Read from the published row, never worked out here, so the board and the alert
+    cannot differ. Information only: a row this cannot read says so and is still sent.
+    """
+    opener = signal.get("opener")
+    if opener is None:
+        return []  # the opener is already in the model's odds, or the file predates this
+    status = opener.get("status") if isinstance(opener, dict) else None
+    text = "尚未开盘" if status == "not_open" else "暂无数据"
+    if status == "open":
+        sides = opener.get("sides")
+        said = sides.get(signal["bet"]["side"]) if isinstance(sides, dict) else None
+        fair, agrees = (said.get("fair"), said.get("agrees")) if isinstance(said, dict) else (None, None)
+        if type(fair) in (int, float) and 1 < fair < float("inf") and type(agrees) is bool:
+            text = f"<b>{fair:.2f}</b> {'✅ 同意' if agrees else '⚠️ 不同意'}"
+    return [f"Fair odds (Pinnacle): {text}"]
+
+
 def format_message(config: LeagueConfig, signal: dict) -> str:
     """A bet instruction readable at a glance.
 
@@ -416,6 +436,7 @@ def format_message(config: LeagueConfig, signal: dict) -> str:
         f"{_escape(label)} 开盘价: <b>{bet['odds']:.2f}</b>",
         f"EV: <b>{bet['ev']:+.3f}</b>",
         f"Fair odds (模型): <b>{fair:.2f}</b>" if fair else "Fair odds (模型): --",
+        *_opener_lines(signal),
         # One timezone for every league, and it is the reader's. Showing each
         # league in its own zone puts two timezones in one inbox and answers a
         # question nobody asked: what matters is when to be at a screen.

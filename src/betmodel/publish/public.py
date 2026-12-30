@@ -24,6 +24,7 @@ from betmodel.dates import parse_date_only_series
 from betmodel.fixtures.sync import KICKOFF_COLUMN
 from betmodel.publish import contract
 from betmodel.signals.engine import Signal, make_fixture_id
+from betmodel.signals.opener_check import OpenerCheck
 from betmodel.fixtures.upcoming import load_upcoming
 from betmodel.odds import capture_status
 
@@ -110,11 +111,28 @@ def signals_payload(
             # none would. The draw has one even where `allow_draw` is off and it cannot
             # fire. Published so no consumer works it out from `ev_min` (D62).
             "min_odds": {side: signal.min_odds.get(side) for side in contract.SIDES},
+            # What Pinnacle's opener says of these prices. Information for the reader:
+            # it decides nothing, and is null where the opener is already in `model` (D67).
+            "opener": _opener(signal.opener),
             "state": signal.state,
         })
     payload = _envelope(config, generated_at, "signals", rows)
     contract.validate_signals(payload)
     return payload
+
+
+def _opener(check: OpenerCheck | None) -> dict | None:
+    if check is None:
+        return None
+    return {
+        "book": check.book,
+        "status": check.status,
+        "captured_at": check.captured_at or None,
+        "sides": {
+            side: {"fair": check.fair[side], "agrees": check.agrees[side]}
+            for side in contract.SIDES
+        } if check.fair else None,
+    }
 
 
 # --------------------------------------------------------------------------- #

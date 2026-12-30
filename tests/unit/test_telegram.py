@@ -220,6 +220,93 @@ def test_alternate_books_are_listed_with_their_own_prices():
 
 
 # --------------------------------------------------------------------------- #
+# Pinnacle's opener, beside the model's fair odds
+# --------------------------------------------------------------------------- #
+
+def _with_opener(opener, side="home"):
+    return {**_signal(side=side), "opener": opener}
+
+
+def _open(**home):
+    """An open check whose other sides say the opposite, so reading the wrong one shows."""
+    other = {"fair": 9.99, "agrees": not home.get("agrees")}
+    return {"book": "pinnacle", "status": "open", "captured_at": "2026-08-28T12:00:00Z",
+            "sides": {"home": home, "draw": other, "away": other}}
+
+
+def _closed(status):
+    return {"book": "pinnacle", "status": status, "captured_at": None, "sides": None}
+
+
+@pytest.mark.parametrize("opener, line", [
+    (_open(fair=2.0, agrees=True), "Fair odds (Pinnacle): <b>2.00</b> ✅ 同意"),
+    (_open(fair=3.194, agrees=False), "Fair odds (Pinnacle): <b>3.19</b> ⚠️ 不同意"),
+    (_closed("not_open"), "Fair odds (Pinnacle): 尚未开盘"),
+    (_closed("unknown"), "Fair odds (Pinnacle): 暂无数据"),
+])
+def test_the_opener_is_one_line_between_the_models_odds_and_the_kickoff(opener, line):
+    config = load_league("ligamx")
+    plain = telegram.format_message(config, _signal()).split("\n")
+    lines = telegram.format_message(config, _with_opener(opener)).split("\n")
+    at = lines.index(line)
+    assert lines[at - 1].startswith("Fair odds (模型)") and lines[at + 1].startswith("开赛")
+    assert lines[:at] + lines[at + 1:] == plain
+
+
+def test_the_opener_line_is_about_the_side_bet():
+    opener = _open(fair=2.0, agrees=True)
+    opener["sides"]["away"] = {"fair": 3.19, "agrees": False}
+    message = telegram.format_message(load_league("ligamx"), _with_opener(opener, side="away"))
+    assert "Fair odds (Pinnacle): <b>3.19</b> ⚠️ 不同意" in message
+
+
+def test_the_published_verdict_stands_where_two_decimals_look_equal():
+    message = telegram.format_message(
+        load_league("ligamx"), _with_opener(_open(fair=3.801, agrees=False)))
+    assert "开盘价: <b>3.80</b>" in message
+    assert "Fair odds (Pinnacle): <b>3.80</b> ⚠️ 不同意" in message
+
+
+@pytest.mark.parametrize("league", ["csl", "ligamx"])
+def test_a_row_without_an_opener_reads_as_it_always_did(league, monkeypatch):
+    """CSL, whose model already holds the opener, and any file from before the field."""
+    monkeypatch.setenv(display.ENV, "Europe/London")
+    config = load_league(league)
+    book = next(b for b in config.odds.bet_books if b.key == "duel")
+    expected = "\n".join([
+        "🟢 <b>下注信号</b>", f"<b>{config.name}</b>", "<b>Necaxa vs Cruz Azul</b>",
+        "方向: <b>主胜</b>", f"{book.label} 开盘价: <b>3.80</b>", "EV: <b>+0.210</b>",
+        "Fair odds (模型): <b>3.12</b>", f"开赛: 08-29 02:00 {display.label()}",
+        *([f'下注: <a href="{book.url}">{book.label}</a>'] if book.url else [])])
+    assert telegram.format_message(config, _signal()) == expected
+    assert telegram.format_message(config, _with_opener(None)) == expected
+
+
+@pytest.mark.parametrize("opener", [
+    {}, [], "open", {"status": None}, {"status": "open"}, {**_open(), "sides": []},
+    {**_open(), "sides": {"away": {"fair": 2.0, "agrees": True}}},
+    {**_open(), "sides": {"home": None}}, _open(),
+    _open(fair=2.0, agrees=None), _open(fair=2.0, agrees="true"),
+    _open(fair=None, agrees=True), _open(fair="2.00", agrees=True), _open(fair=True, agrees=True),
+    _open(fair=float("nan"), agrees=True), _open(fair=float("inf"), agrees=True),
+    _open(fair=0, agrees=True),
+])
+def test_an_opener_that_cannot_be_read_says_so_and_never_blocks_the_alert(opener):
+    message = telegram.format_message(load_league("ligamx"), _with_opener(opener))
+    assert "\nFair odds (Pinnacle): 暂无数据\n" in message
+
+
+def test_the_opener_is_no_part_of_what_makes_an_alert_new_or_withdrawn():
+    """Asked of the comparison itself: in a full run the held record would hide a slip."""
+    said = [_signal(), *(_with_opener(o) for o in (
+        None, _closed("not_open"), _open(fair=2.0, agrees=True), _open(fair=3.9, agrees=False)))]
+    for before in said:
+        for after in said:
+            assert telegram.new_signals([after], [before]) == []
+            assert telegram.withdrawn_signals([after], [before]) == []
+
+
+# --------------------------------------------------------------------------- #
 # the anchor gate
 # --------------------------------------------------------------------------- #
 
@@ -328,6 +415,14 @@ def test_the_withdrawal_message_cannot_be_read_as_a_new_bet():
     assert "信号撤回" in message
     assert "🟢" not in message
     assert "原方向" in message and "原 EV" in message
+
+
+def test_a_withdrawal_says_nothing_of_the_opener():
+    opener = _open(fair=2.0, agrees=False)
+    config = load_league("ligamx")
+    assert telegram.format_withdrawal_message(
+        config, _with_opener(opener), {**_no_longer_firing(), "opener": opener},
+    ) == telegram.format_withdrawal_message(config, _signal(), _no_longer_firing())
 
 
 def test_a_pick_that_switches_sides_withdraws_the_old_one_and_fires_the_new():
