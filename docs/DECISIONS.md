@@ -26,7 +26,8 @@ Check `leagues/*.yml` before relying on a number here: the YAML is what runs.
 | Pinnacle openers from | The Odds API, hourly, 8 days out | PinnAPI, 20 min, 21 days out; The Odds API as fallback, prices only | D49, D61 |
 | Pinnacle closes from | The Odds API | The Odds API | D49 |
 | price an edge is judged on | the bet book's opener | the opener, and no more than 3 hours old when the bet is first published | D64 |
-| anchor admitted if | `observed`, or a pinned exemption | the same rule, but nothing depends on it | D33, D64 |
+| anchor admitted if | `observed`, or a pinned exemption | the same rule, but no bet depends on it | D33, D64 |
+| opener beside a bet | not shown: already in the odds | shown on Telegram and the board, decides nothing | D67 |
 
 ---
 
@@ -2821,3 +2822,17 @@ priced more than 5 minutes earlier, it asks Duel once more and writes the answer
 on offer. A price that has vanished is written as a blank, or the survival rate would flatter itself. Nothing that prices,
 publishes or alerts reads the file, and an error in it cannot fail a capture. It is the D51 request without D56's
 consequence. **Cost, replayed over the Apertura: 40 requests, 3 on the worst day**, of 500 a day; a blank is asked again for up to 30 minutes.
+
+## D67 — Every Liga MX bet says whether Pinnacle's opener agrees with it. It decides nothing.
+
+**2026-12-30, the owner's choice after D66.** The skip rule there rests on five skipped bets, so it is not a rule. But
+the reader should know when a bet goes out against an opener already on file, and Pinnacle had all nine matches of round 1
+up a week before Duel.
+
+- `signals.json` rows carry `opener`: `open` with Pinnacle's no-vig odds per side and whether the best price beats them,
+  `not_open`, or `unknown`. Telegram and the board both show it, so they cannot disagree.
+- **`not_open` needs an unpriced sighting under 2 hours old**, and Pinnacle is asked every 20 minutes. Without one, or
+  with a price not proven to be the opener, it is `unknown`: a feed that is down must not read as "not up yet".
+- **Every bet is still sent**, so the trial in `research/ligamx_direct/PLAN.md` is not touched. The alert is a snapshot:
+  an opener that lands later sends no second message, but the board picks it up.
+- CSL has none. Its odds already contain the opener, and comparing them with it again would count it twice.

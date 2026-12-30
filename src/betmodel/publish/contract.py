@@ -60,6 +60,10 @@ STATES = (STATE_BET, STATE_ODDS_CAP, STATE_UNANCHORED, STATE_THIN_EVIDENCE,
           STATE_PAUSED, STATE_STALE_PRICE, STATE_NONE)
 
 
+#: What Pinnacle's opener says of a row's prices; see `signals.opener_check`.
+OPENER_STATUSES = ("open", "not_open", "unknown")
+
+
 class ContractError(ValueError):
     """A payload does not satisfy the contract. Never published."""
 
@@ -134,6 +138,12 @@ def validate_signals(payload: dict) -> None:
 
         _require(signal.get("state") in STATES,
                  f"signals: {fixture_id} has state {signal.get('state')!r}")
+        opener = signal.get("opener")
+        if opener is not None:
+            _require(opener.get("status") in OPENER_STATUSES,
+                     f"signals: {fixture_id} opener has status {opener.get('status')!r}")
+            _require((opener["status"] == "open") == (opener.get("sides") is not None),
+                     f"signals: {fixture_id} opener status and sides disagree")
         bet = signal.get("bet")
         _require((signal["state"] == STATE_BET) == (bet is not None),
                  f"signals: {fixture_id} state and bet disagree")
