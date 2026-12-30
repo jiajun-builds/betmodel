@@ -13,7 +13,7 @@ one, and lost 9.8 units on results. The bar was seen on that data, so this is no
 it; it is the reason to test it. "Any price above fair" lost and is not tested.
 
 **Sample.** Every bet first published from the merge to the Clausura 2027 final, one per fixture
-and side. It counts at the price first published, **whether or not it was withdrawn later**,
+and side; a match whose date moves by 3 days or less is still one fixture. It counts at the price first published, **whether or not it was withdrawn later**,
 because by then it had been bet. Read from the git history of `public/ligamx/signals.json`, so
 nobody has to keep a ledger.
 

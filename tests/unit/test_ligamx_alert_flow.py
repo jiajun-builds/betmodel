@@ -16,6 +16,7 @@ import pytest
 
 from betmodel import paths
 from betmodel.config import load_league
+from betmodel.dates import local_matchday, stamp
 from betmodel.notify import telegram
 from betmodel.odds import capture_watch
 from betmodel.odds.capture_store import HISTORY_COLUMNS
@@ -35,27 +36,35 @@ def world(tmp_path, monkeypatch):
     files = {name: str(tmp_path / name) for name in (
         "history.csv", "watch.csv", "fixtures.csv", "sims.csv", "stats.csv", "meta.json",
         "signals.json", "outbox.json")}
-    (tmp_path / "fixtures.csv").write_text(
-        "Season,Round,Date,Time,Home,Away,kickoff_utc\n"
-        f"Clausura 2027,2,2027-01-16,01:00,Atlas,Leon,{KICKOFF}\n")
     (tmp_path / "stats.csv").write_text("Team,WeightedMatches\nAtlas,40\nLeon,40\n")
-    pd.DataFrame([{
-        "event_id": "oddsapiio:1", "commence_time": KICKOFF, "home_team": "Atlas",
-        "away_team": "Leon", "home_odds": 2.5, "draw_odds": 3.4, "away_odds": 2.8,
-        "bookmaker": "duel", "market": "h2h", "regions": "oddsapiio",
-        "last_update": "2027-01-09T14:58:00Z", "fetched_at": "2027-01-09T15:00:00Z",
-        "snapshot_type": "open",
-        "capture_reason": "first-seen open price @ 2027-01-09T15:00:00Z",
-    }]).reindex(columns=HISTORY_COLUMNS).to_csv(files["history.csv"], index=False)
-    pd.DataFrame([{
-        "home_team": "Atlas", "away_team": "Leon", "bookmaker": "duel", "matchday": "2027-01-16",
-        "first_seen_unpriced_at": "2027-01-05T00:00:00Z",
-        "last_seen_unpriced_at": "2027-01-09T14:50:00Z",
-    }]).reindex(columns=capture_watch.COLUMNS).to_csv(files["watch.csv"], index=False)
+    opens, sightings = [], []
+
+    def duel_opens(after_hours=0.0, kickoff=KICKOFF, home=2.5):
+        """The match is listed at ``kickoff`` and Duel prices it, seen unpriced before."""
+        at = OPENED + timedelta(hours=after_hours)
+        day = local_matchday(datetime.fromisoformat(kickoff.replace("Z", "+00:00")), CONFIG.timezone)
+        (tmp_path / "fixtures.csv").write_text(
+            "Season,Round,Date,Time,Home,Away,kickoff_utc\n"
+            f"Clausura 2027,2,{day},01:00,Atlas,Leon,{kickoff}\n")
+        opens.append({
+            "event_id": f"oddsapiio:{len(opens)}", "commence_time": kickoff, "home_team": "Atlas",
+            "away_team": "Leon", "home_odds": home, "draw_odds": 3.4, "away_odds": 2.8,
+            "bookmaker": "duel", "market": "h2h", "regions": "oddsapiio",
+            "last_update": stamp(at), "fetched_at": stamp(at), "snapshot_type": "open",
+            "capture_reason": f"first-seen open price @ {stamp(at)}"})
+        sightings.append({
+            "home_team": "Atlas", "away_team": "Leon", "bookmaker": "duel", "matchday": day,
+            "first_seen_unpriced_at": stamp(at - timedelta(hours=1)),
+            "last_seen_unpriced_at": stamp(at - timedelta(minutes=10))})
+        pd.DataFrame(opens).reindex(columns=HISTORY_COLUMNS).to_csv(files["history.csv"], index=False)
+        pd.DataFrame(sightings).reindex(columns=capture_watch.COLUMNS).to_csv(
+            files["watch.csv"], index=False)
+
+    duel_opens()
     inbox, published = [], {"rows": []}
     monkeypatch.setenv(telegram.TOKEN_ENV, "test")
     monkeypatch.setenv(telegram.CHAT_ENV, "test")
-    monkeypatch.setattr(telegram, "send", lambda token, chat, text, **_: not inbox.append(text))
+    monkeypatch.setattr(telegram, "send", lambda token, chat, text, **_: tick.telegram_up and not inbox.append(text))
     monkeypatch.setattr(telegram, "previous_signals", lambda path: published["rows"])
 
     def tick(after_hours, probabilities, version=CONFIG.model_version):
@@ -70,15 +79,16 @@ def world(tmp_path, monkeypatch):
             "ligamx", CONFIG, now=now, simulations_path=files["sims.csv"],
             fixtures_path=files["fixtures.csv"], history_path=files["history.csv"],
             watch_path=files["watch.csv"], team_stats_path=files["stats.csv"],
-            published_path=files["signals.json"], model_meta_path=files["meta.json"])
+            alerts_path=files["outbox.json"], model_meta_path=files["meta.json"])
         payload = public.signals_payload(CONFIG, signals, now)
         (tmp_path / "signals.json").write_text(json.dumps(payload))
         del inbox[:]
         telegram.notify("ligamx", CONFIG, signals_path=files["signals.json"],
-                        outbox_path=files["outbox.json"])
+                        outbox_path=files["outbox.json"], now=now)
         published["rows"] = payload["signals"]      # what the workflow then commits
         return payload["signals"][0], list(inbox)
 
+    tick.telegram_up, tick.duel_opens, tick.published = True, duel_opens, published
     return tick
 
 
@@ -116,6 +126,45 @@ def test_nothing_fires_on_the_previous_models_odds(world):
     assert (row["state"], sent) == ("paused", [])
     row, sent = world(1, EDGE)
     assert row["state"] == "bet" and len(sent) == 1
+
+
+def test_a_match_whose_date_moves_is_not_a_second_bet(world):
+    """Monterrey v Guadalajara, December 2026: listed on three dates in two days, each with
+    its own Duel opener. The bet already placed is on the match, not on the date."""
+    assert len(world(0.1, EDGE)[1]) == 1
+    world.duel_opens(4, "2027-01-18T01:00:00Z", home=2.45)
+    row, sent = world(4.1, EDGE)
+    assert (row["state"], sent) == ("bet", [])
+    row, sent = world(30, EDGE)                       # and it stands under the new date
+    assert (row["state"], sent) == ("bet", [])
+    # a postponement is a new market: the first bet is void at the book
+    world.duel_opens(48, "2027-01-27T01:00:00Z", home=2.45)
+    assert len(world(48.1, EDGE)[1]) == 1
+
+
+def test_an_alert_telegram_refused_is_retried_only_while_the_price_is_fresh(world):
+    world.telegram_up = False
+    assert world(0.1, EDGE)[1] == []
+    world.telegram_up = True
+    assert len(world(1, EDGE)[1]) == 1                # still on offer: sent now, once
+    assert world(1.2, EDGE)[1] == []
+
+
+def test_a_refused_alert_is_dropped_once_the_price_is_old(world):
+    world.telegram_up = False
+    world(0.1, EDGE)
+    world.telegram_up = True
+    row, sent = world(20, EDGE)                       # nor a withdrawal of a bet never seen
+    assert (row["state"], sent) == ("stale_price", [])
+    assert world(21, EDGE)[1] == []
+
+
+def test_a_bet_dropped_from_the_published_file_is_not_announced_again(world):
+    """The daily refresh and a capture tick can publish at once, and one file wins."""
+    assert len(world(0.1, EDGE)[1]) == 1
+    world.published["rows"] = []
+    row, sent = world(5, EDGE)
+    assert (row["state"], sent) == ("bet", [])
 
 
 def test_the_capture_job_can_publish_without_the_model_dependencies():

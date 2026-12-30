@@ -363,8 +363,8 @@ signals:
   paused: false
   # The daily refit moves the model's odds, so an edge can appear on a price Duel posted
   # days ago and has since changed. A bet is announced only on a price captured within
-  # this many hours; one already announced stands. Duel is asked every 10 minutes, so
-  # this only has to cover a failed run or two.
+  # this many hours; one already announced stands. Duel is asked every 10 minutes, and a
+  # publish that failed is tried again on the next tick (scripts/republish_due.py).
   max_price_age_hours: 3
   # Fifteen weighted matches before a club's fixtures may fire.
   #

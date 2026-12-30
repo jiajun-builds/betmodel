@@ -2751,12 +2751,26 @@ Nothing waits for the anchor now, and three things had been relying on that wait
 
 - **A price must still be on offer.** The model is refitted daily, so an edge can appear on a price
   Duel posted days ago. A bet is first published only on a price captured within 3 hours
-  (`signals.max_price_age_hours`), else the row is `stale_price`. A bet already published stands.
+  (`signals.max_price_age_hours`), else the row is `stale_price`. A bet the reader has been sent stands.
 - **The re-quote is off.** It would replace the price a bet was made at when Pinnacle opened, and
   could withdraw it for that alone.
 - **Nothing fires on another model's odds.** A merge changes the config at once and the fitted file
   only at the next refit. The refit now stamps `model_version`, and an ensemble league is treated as
   paused until the file and the config agree. **So run `refresh` after merging a model change.**
+
+A rehearsal that tried to break this found six faults, all fixed here, for both leagues:
+
+- **What was delivered is on record** (`sent` in `alert_outbox.json`, `signals/held.py`). Alerts were
+  compared with the last published file, which forgets a match whose date moves: Monterrey v
+  Guadalajara would have been announced three times in December. Kickoffs within 3 days are one
+  match: date corrections were 1-2 days, postponements 4 or more. A bet that never arrived does not
+  stand, so a refused alert is retried while its price is fresh and then dropped.
+- **A lost publish is made up on the next tick** (`scripts/republish_due.py`). It used to wait for the
+  next new price, which came more than 3 hours later after 45% of Duel's past openers.
+- **The refresh commits its data, which pulls, and only then publishes.** From its old checkout it
+  could overwrite a bet a capture tick had just announced. It now also commits whenever it published.
+- **`notify` runs even if a publish failed**, so one league's error cannot swallow the other's alert.
+- `score.py` reads the matches from the same ref as the bets, and a moved match is one bet.
 
 `tests/unit/test_ligamx_alert_flow.py` follows a bet through all of it, from Duel's price to the
 message. Known and accepted: a daily refit can withdraw a bet whose gap slips from just above 10% to
@@ -2766,5 +2780,5 @@ just below, after it was placed; the test counts it as a bet.
 `method: market_anchor`, `pool_weight: 0.38`, `requote_after_anchor: true`, no `max_price_age_hours`.
 
 Also removed: eight tests another test already covers, two whose rule or code is gone, and
-`scripts/sync_upstream_captures.py`, which read the archived pre-merge repositories, with its five. The check that every data file has
-a writer skipped every file, because `model` is part of `betmodel`; it checks now.
+`scripts/sync_upstream_captures.py`, which read the archived pre-merge repositories, with its five.
+The check that every data file has a writer skipped every file, because `model` is part of `betmodel`; it checks now.

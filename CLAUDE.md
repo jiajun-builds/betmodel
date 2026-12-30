@@ -218,8 +218,9 @@ previously committed signals file, read with `git show HEAD:`. A run whose commi
 never lands re-alerts next time. The fixture is compared without its round
 (`telegram.fixture_key`), so a corrected or relabelled round is not a new bet. A
 send Telegram refuses goes to `data/<league>/alert_outbox.json`, committed with
-the signals file, and is retried next run if it still stands; `notify` still
-exits 0, because a failing step would skip the refresh's data commit.
+the signals file, and is retried next run if it still stands. What was delivered is
+kept there too, under `sent` (`signals/held.py`): a bet already held on that match, side
+and book is not sent again, even if the match moves by up to 3 days (D64).
 
 ## Where things are
 
