@@ -1,0 +1,329 @@
+################ study.py 1
+
+Liga MX: 129 matches | opener's own distance to the close 7.98 | weight d 0.25, last 0.22; e from 0.03 to 0.68
+  b model alone - opener, Pinnacle close       n 129  +4.16 [+0.56, +9.15]  WORSE
+       exchange close                          n 104  +2.11 [-0.10, +4.25]  not separated
+       results, log loss                       n 129  +0.0147 [-0.0057, +0.0378]  not separated
+  c fixed 0.38 - opener, Pinnacle close        n 129  -0.05 [-1.08, +0.87]  not separated
+       exchange close                          n 104  -0.33 [-1.40, +0.57]  not separated
+       results, log loss                       n 129  +0.0039 [-0.0034, +0.0118]  not separated
+  d fitted weight - opener, Pinnacle close     n 129  +0.61 [-0.77, +2.83]  not separated
+       exchange close                          n 104  -0.31 [-0.90, +0.19]  not separated
+       results, log loss                       n 129  +0.0062 [-0.0012, +0.0177]  not separated
+  e weight by lead time - opener, Pinnacle close n 129  +0.78 [-0.55, +2.94]  not separated
+       exchange close                          n 104  -0.13 [-0.59, +0.33]  not separated
+       results, log loss                       n 129  +0.0067 [-0.0005, +0.0185]  not separated
+  d, first half                                n  67  +1.50 [-1.06, +5.40]  not separated
+  d, second half                               n  62  -0.35 [-1.06, +0.21]  not separated
+     share of the gap to the model the close moved, opener up 5 days or less before  n  60  +0.29 [+0.01, +0.56]
+     share of the gap to the model the close moved, 6 or 7 days                      n  55  +0.03 [-0.16, +0.40]
+     share of the gap to the model the close moved, 8 days or more                   n  14  +0.74 [+0.45, +0.84]
+     diagnostic: slope of the close on the opener 1.020 [0.937, 1.097]  (1 = neither stretched nor squeezed)
+
+CSL: 569 matches | opener's own distance to the close 21.05 | weight d 0.45, last 0.48; e from 0.31 to 0.53
+  b model alone - opener, Pinnacle close       n 569  +0.12 [-1.84, +2.13]  not separated
+       exchange close                          n  70  +9.34 [+3.10, +17.84]  WORSE
+       results, log loss                       n 569  -0.0008 [-0.0085, +0.0067]  not separated
+  c fixed 0.38 - opener, Pinnacle close        n 569  -1.21 [-1.99, -0.47]  BETTER
+       exchange close                          n  70  +2.08 [+0.15, +4.44]  WORSE
+       results, log loss                       n 569  -0.0016 [-0.0045, +0.0013]  not separated
+  d fitted weight - opener, Pinnacle close     n 569  -1.18 [-2.04, -0.31]  BETTER
+       exchange close                          n  70  +3.10 [+0.50, +6.26]  WORSE
+       results, log loss                       n 569  -0.0012 [-0.0047, +0.0022]  not separated
+  e weight by lead time - opener, Pinnacle close n 569  -1.17 [-2.04, -0.30]  BETTER
+       exchange close                          n  70  +3.14 [+0.48, +6.46]  WORSE
+       results, log loss                       n 569  -0.0012 [-0.0047, +0.0021]  not separated
+  d, first half                                n 285  -1.27 [-2.36, -0.33]  BETTER
+  d, second half                               n 284  -1.08 [-2.40, +0.46]  not separated
+     share of the gap to the model the close moved, opener up 5 days or less before  n  15  +0.01 [-0.66, +0.92]
+     share of the gap to the model the close moved, 6 or 7 days                      n 546  +0.53 [+0.36, +0.70]
+     diagnostic: slope of the close on the opener 0.966 [0.917, 1.014]  (1 = neither stretched nor squeezed)
+################ study.py 2
+
+Liga MX, just before the match's own Pinnacle opener: 119 matches, 10 with an unplayed opener for either club
+  A state-space reads them - v2.0, Pinnacle's opener n  10  -0.11 [-0.23, +0.01]  not separated
+  A state-space reads them - v2.0, Pinnacle's close n   7  +0.07 [-0.03, +0.33]  not separated
+  A state-space reads them - v2.0, exchange close n   5  +0.11 [-0.00, +0.51]  not separated
+  B market rating too - v2.0, Pinnacle's opener n  10  -0.13 [-0.28, +0.01]  not separated
+  B market rating too - v2.0, Pinnacle's close n   7  +0.10 [-0.03, +0.40]  not separated
+  B market rating too - v2.0, exchange close   n   5  +0.14 [-0.01, +0.61]  not separated
+  placebo, wrong clubs - v2.0, Pinnacle's opener n  10  +0.17 [-0.10, +0.55]  not separated
+  A state-space reads them - v2.0, Pinnacle's opener (all) n 119  -0.01 [-0.04, +0.01]  not separated
+  A state-space reads them - v2.0, Pinnacle's close (all) n 107  -0.01 [-0.03, +0.01]  not separated
+  B market rating too - v2.0, Pinnacle's opener (all) n 119  -0.01 [-0.04, +0.01]  not separated
+  B market rating too - v2.0, Pinnacle's close (all) n 107  -0.01 [-0.03, +0.02]  not separated
+  placebo, wrong clubs - v2.0, Pinnacle's opener (all) n 119  +0.21 [-0.02, +0.43]  not separated
+     v2.0's own distance on those matches: to the opener 2.9, to the close 7.6
+
+Liga MX, when duel posted: 103 matches, 32 with an unplayed opener for either club
+  A state-space reads them - v2.0, Pinnacle's opener n  32  -0.03 [-0.09, +0.08]  not separated
+  A state-space reads them - v2.0, Pinnacle's close n  29  -0.12 [-0.25, -0.01]  BETTER
+  A state-space reads them - v2.0, exchange close n  27  -0.14 [-0.28, -0.02]  BETTER
+  B market rating too - v2.0, Pinnacle's opener n  32  -0.04 [-0.12, +0.09]  not separated
+  B market rating too - v2.0, Pinnacle's close n  29  -0.14 [-0.29, -0.01]  BETTER
+  B market rating too - v2.0, exchange close   n  27  -0.15 [-0.32, -0.02]  BETTER
+  placebo, wrong clubs - v2.0, Pinnacle's opener n  32  +0.53 [+0.32, +0.82]  WORSE
+  A state-space reads them - v2.0, Pinnacle's opener (all) n 103  -0.01 [-0.03, +0.02]  not separated
+  A state-space reads them - v2.0, Pinnacle's close (all) n  94  -0.05 [-0.10, -0.00]  BETTER
+  B market rating too - v2.0, Pinnacle's opener (all) n 103  -0.01 [-0.04, +0.02]  not separated
+  B market rating too - v2.0, Pinnacle's close (all) n  94  -0.05 [-0.11, -0.00]  BETTER
+  placebo, wrong clubs - v2.0, Pinnacle's opener (all) n 103  +0.28 [+0.07, +0.48]  WORSE
+     v2.0's own distance on those matches: to the opener 4.4, to the close 6.8
+
+CSL, just before the match's own Pinnacle opener: 109 matches, 0 with an unplayed opener for either club
+     too few to score
+
+CSL, when onexbet posted: 45 matches, 3 with an unplayed opener for either club
+     too few to score
+################ study.py 3
+
+=== LIGA MX, DUEL: 138 openers, 119 with Pinnacle's; the soft price was old when Pinnacle opened on 73, fresh on 46 (Pinnacle already up on 31) ===
+ bar 3%
+  EARLY: model, as soon as the soft book posts                41 bets  CLV  +0.9% [-6.0%, +9.4%] on 38, w/o best -1.9%, exchange +1.4% on 36  P&L -4.6u  needs ~4856
+  WAIT: opener, every old price survived                      24 bets  CLV +10.1% [+0.0%, +18.2%] on 22, w/o best +5.4%, exchange +10.4% on 22  P&L -3.9u  needs ~47
+  WAIT: opener, no old price survived                          5 bets  CLV  -7.2% [-15.5%, +1.1%] on 4, w/o best -10.8%, exchange -8.2% on 4  P&L +3.2u  needs ~15
+  WAIT: mix, every old price survived                         20 bets  CLV +13.2% [+2.9%, +21.9%] on 19, w/o best +8.0%, exchange +13.5% on 19  P&L -11.7u  needs ~29
+  WAIT: mix, no old price survived                             4 bets  CLV +0.6% on 3
+  CONFIRM: early bets the opener agrees with                  12 bets  CLV +14.0% [+0.3%, +29.5%] on 12, w/o best +5.6%, exchange +14.5% on 12  P&L -8.5u  needs ~41
+           early bets the opener rejects                      22 bets  CLV  -6.1% [-13.7%, +1.9%] on 19, w/o best -8.0%, exchange -6.7% on 17  P&L +1.8u  needs ~53
+  ALREADY OPEN: model alone                                   14 bets  CLV  -1.4% [-7.3%, +6.6%] on 12, w/o best -4.1%, exchange -1.3% on 11  P&L -3.8u  needs ~778
+                opener alone                                   5 bets  CLV  -7.2% [-15.5%, +1.1%] on 4, w/o best -10.8%, exchange -8.2% on 4  P&L +3.2u  needs ~15
+                both agree                                     2 bets  CLV -0.3% on 2
+ bar 5%
+  EARLY: model, as soon as the soft book posts                29 bets  CLV  +2.6% [-5.3%, +13.5%] on 27, w/o best -1.4%, exchange +3.0% on 25  P&L -18.2u  needs ~732
+  WAIT: opener, every old price survived                      18 bets  CLV +13.6% [+1.3%, +22.0%] on 16, w/o best +7.4%, exchange +14.2% on 16  P&L -4.5u  needs ~33
+  WAIT: opener, no old price survived                          2 bets  CLV -17.6% on 1
+  WAIT: mix, every old price survived                         15 bets  CLV +16.5% [+3.2%, +25.3%] on 14, w/o best +9.5%, exchange +16.9% on 14  P&L -9.9u  needs ~24
+  WAIT: mix, no old price survived                             1 bets  none graded
+  CONFIRM: early bets the opener agrees with                  10 bets  CLV +18.2% [+3.5%, +34.8%] on 10, w/o best +8.4%, exchange +18.8% on 10  P&L -8.5u  needs ~27
+           early bets the opener rejects                      13 bets  CLV  -8.2% [-18.4%, +0.3%] on 11, w/o best -10.4%, exchange -10.4% on 9  P&L -6.2u  needs ~23
+  ALREADY OPEN: model alone                                    9 bets  CLV  -5.3% [-10.6%, +1.5%] on 8, w/o best -8.0%, exchange -5.7% on 7  P&L -5.8u  needs ~50
+                opener alone                                   2 bets  CLV -17.6% on 1
+                both agree                                     2 bets  CLV -0.3% on 2
+ bar 10%
+  EARLY: model, as soon as the soft book posts                16 bets  CLV +10.7% [-0.7%, +25.2%] on 15, w/o best +3.8%, exchange +12.3% on 14  P&L -6.7u  needs ~58
+  WAIT: opener, every old price survived                      13 bets  CLV +15.7% [-1.5%, +27.9%] on 12, w/o best +7.4%, exchange +16.4% on 12  P&L -4.4u  needs ~33
+  WAIT: opener, no old price survived                          2 bets  CLV -17.6% on 1
+  WAIT: mix, every old price survived                          6 bets  CLV +30.3% [+2.3%, +43.0%] on 6, w/o best +15.0%, exchange +31.0% on 6  P&L -3.9u  needs ~14
+  WAIT: mix, no old price survived                             0 bets  none graded
+  CONFIRM: early bets the opener agrees with                   6 bets  CLV +25.8% [+5.5%, +48.3%] on 6, w/o best +9.6%, exchange +26.3% on 6  P&L -6.0u  needs ~20
+           early bets the opener rejects                       7 bets  CLV  -2.0% [-10.2%, +5.1%] on 6, w/o best -5.2%, exchange -0.8% on 5  P&L -0.2u  needs ~176
+  ALREADY OPEN: model alone                                    5 bets  CLV  -1.5% [-11.0%, +8.1%] on 4, w/o best -6.5%, exchange +0.6% on 3  P&L -1.8u  needs ~529
+                opener alone                                   2 bets  CLV -17.6% on 1
+                both agree                                     0 bets  none graded
+ every priced match, larger gap of home and away
+  model's gap                                                 96 matches  slope +0.97 [-0.09, +1.19]  CLV at gap 0 -3.9%
+  opener's gap                                                96 matches  slope +1.14 [+0.05, +1.75]  CLV at gap 0 +0.3%
+  mix's gap                                                   96 matches  slope +1.45 [+0.07, +1.94]  CLV at gap 0 +1.0%
+  both gaps together on the model's side: model +0.69 [-0.15, +0.93], opener +0.84 [+0.45, +1.32]  (96 matches)
+
+=== CSL, 1XBET (extra sample): 99 openers, 99 with Pinnacle's; the soft price was old when Pinnacle opened on 22, fresh on 77 (Pinnacle already up on 69) ===
+ bar 3%
+  EARLY: model, as soon as the soft book posts                29 bets  CLV -10.5% [-21.8%, -0.6%] on 21, w/o best -12.2%, exchange -9.7% on 21  P&L -13.0u  needs ~32
+  WAIT: opener, every old price survived                      14 bets  CLV  -2.0% [-16.5%, +8.1%] on 13, w/o best -4.7%, exchange -2.5% on 13  P&L -0.4u  needs ~1412
+  WAIT: opener, no old price survived                          6 bets  CLV -15.6% [-27.7%, -0.3%] on 5, w/o best -20.5%, exchange -15.3% on 5  P&L -1.5u  needs ~16
+  WAIT: mix, every old price survived                         10 bets  CLV  -4.9% [-31.1%, +4.3%] on 9, w/o best -8.5%, exchange -5.0% on 9  P&L +2.2u  needs ~295
+  WAIT: mix, no old price survived                             3 bets  CLV -33.1% on 2
+  CONFIRM: early bets the opener agrees with                   6 bets  CLV -24.0% [-43.3%, -2.4%] on 5, w/o best -32.0%, exchange -23.2% on 5  P&L +1.7u  needs ~11
+           early bets the opener rejects                      23 bets  CLV  -6.3% [-17.9%, +0.4%] on 16, w/o best -8.3%, exchange -5.4% on 16  P&L -14.7u  needs ~61
+  ALREADY OPEN: model alone                                   21 bets  CLV  -7.7% [-14.4%, +1.4%] on 13, w/o best -10.3%, exchange -6.6% on 13  P&L -9.6u  needs ~45
+                opener alone                                   6 bets  CLV -15.6% [-27.7%, -0.3%] on 5, w/o best -20.5%, exchange -15.3% on 5  P&L -1.5u  needs ~16
+                both agree                                     3 bets  CLV -33.1% on 2
+ bar 5%
+  EARLY: model, as soon as the soft book posts                24 bets  CLV -13.2% [-25.3%, -1.0%] on 17, w/o best -15.4%, exchange -12.2% on 17  P&L -10.8u  needs ~22
+  WAIT: opener, every old price survived                      10 bets  CLV  -5.4% [-31.1%, +2.9%] on 9, w/o best -9.0%, exchange -5.3% on 9  P&L +0.2u  needs ~245
+  WAIT: opener, no old price survived                          4 bets  CLV -20.8% on 3
+  WAIT: mix, every old price survived                          8 bets  CLV -11.3% [-33.1%, +4.3%] on 7, w/o best -17.1%, exchange -11.0% on 7  P&L +1.2u  needs ~62
+  WAIT: mix, no old price survived                             3 bets  CLV -33.1% on 2
+  CONFIRM: early bets the opener agrees with                   6 bets  CLV -24.0% [-43.3%, -2.4%] on 5, w/o best -32.0%, exchange -23.2% on 5  P&L +1.7u  needs ~11
+           early bets the opener rejects                      18 bets  CLV  -8.6% [-20.5%, -0.0%] on 12, w/o best -11.5%, exchange -7.6% on 12  P&L -12.5u  needs ~37
+  ALREADY OPEN: model alone                                   17 bets  CLV  -8.7% [-20.0%, +5.5%] on 10, w/o best -12.2%, exchange -7.4% on 10  P&L -8.4u  needs ~44
+                opener alone                                   4 bets  CLV -20.8% on 3
+                both agree                                     3 bets  CLV -33.1% on 2
+ bar 10%
+  EARLY: model, as soon as the soft book posts                10 bets  CLV -19.1% [-30.6%, +3.1%] on 9, w/o best -24.3%, exchange -17.2% on 9  P&L -7.4u  needs ~17
+  WAIT: opener, every old price survived                       4 bets  CLV  +1.3% [-53.5%, +20.5%] on 4, w/o best -6.2%, exchange +1.0% on 4  P&L -0.9u  needs ~6523
+  WAIT: opener, no old price survived                          1 bets  CLV -53.5% on 1
+  WAIT: mix, every old price survived                          3 bets  CLV -38.5% on 3
+  WAIT: mix, no old price survived                             1 bets  CLV -53.5% on 1
+  CONFIRM: early bets the opener agrees with                   3 bets  CLV -38.5% on 3
+           early bets the opener rejects                       7 bets  CLV  -9.4% [-27.9%, +7.4%] on 6, w/o best -15.8%, exchange -7.0% on 6  P&L -7.0u  needs ~53
+  ALREADY OPEN: model alone                                    7 bets  CLV  -9.9% [-22.8%, +9.5%] on 6, w/o best -16.4%, exchange -7.8% on 6  P&L -7.0u  needs ~52
+                opener alone                                   1 bets  CLV -53.5% on 1
+                both agree                                     1 bets  CLV -53.5% on 1
+ every priced match, larger gap of home and away
+  model's gap                                                 72 matches  slope -0.97 [-1.46, +0.24]  CLV at gap 0 -4.6%
+  opener's gap                                                72 matches  slope +0.31 [-1.27, +1.75]  CLV at gap 0 -1.1%
+  mix's gap                                                   72 matches  slope -1.16 [-1.84, +0.37]  CLV at gap 0 -1.7%
+  both gaps together on the model's side: model -1.06 [-1.50, +0.26], opener +0.87 [-0.09, +1.70]  (72 matches)
+
+=== CSL, DUEL (extra sample): 72 openers, 72 with Pinnacle's; the soft price was old when Pinnacle opened on 23, fresh on 49 (Pinnacle already up on 39) ===
+ bar 3%
+  EARLY: model, as soon as the soft book posts                36 bets  CLV -12.7% [-23.2%, -4.5%] on 36, w/o best -13.9%, exchange -12.3% on 36  P&L -16.4u  needs ~25
+  WAIT: opener, every old price survived                       6 bets  CLV -18.4% [-56.1%, +0.4%] on 6, w/o best -26.9%, exchange -16.9% on 6  P&L -2.9u  needs ~24
+  WAIT: opener, no old price survived                          5 bets  CLV -26.9% [-56.1%, -7.4%] on 5, w/o best -33.4%, exchange -24.5% on 5  P&L -1.9u  needs ~8
+  WAIT: mix, every old price survived                         17 bets  CLV  -7.4% [-18.5%, +2.3%] on 17, w/o best -9.6%, exchange -6.5% on 17  P&L -8.3u  needs ~82
+  WAIT: mix, no old price survived                            13 bets  CLV -13.4% [-22.8%, -2.0%] on 13, w/o best -16.1%, exchange -11.9% on 13  P&L -4.3u  needs ~24
+  CONFIRM: early bets the opener agrees with                   8 bets  CLV -22.0% [-36.1%, -11.8%] on 8, w/o best -25.1%, exchange -20.8% on 8  P&L -0.9u  needs ~8
+           early bets the opener rejects                      28 bets  CLV -10.1% [-23.4%, -1.3%] on 28, w/o best -11.4%, exchange -9.8% on 28  P&L -15.5u  needs ~39
+  ALREADY OPEN: model alone                                   22 bets  CLV -18.4% [-28.5%, -7.6%] on 22, w/o best -20.2%, exchange -18.2% on 22  P&L -10.0u  needs ~14
+                opener alone                                   5 bets  CLV -26.9% [-56.1%, -7.4%] on 5, w/o best -33.4%, exchange -24.5% on 5  P&L -1.9u  needs ~8
+                both agree                                     8 bets  CLV -22.0% [-36.1%, -11.8%] on 8, w/o best -25.1%, exchange -20.8% on 8  P&L -0.9u  needs ~8
+ bar 5%
+  EARLY: model, as soon as the soft book posts                29 bets  CLV -12.6% [-26.1%, -1.5%] on 29, w/o best -14.0%, exchange -12.0% on 29  P&L -15.8u  needs ~31
+  WAIT: opener, every old price survived                       4 bets  CLV -10.8% [-54.8%, +6.3%] on 4, w/o best -22.3%, exchange -11.3% on 4  P&L -0.9u  needs ~73
+  WAIT: opener, no old price survived                          3 bets  CLV -22.3% on 3
+  WAIT: mix, every old price survived                          8 bets  CLV -17.0% [-35.9%, +7.3%] on 8, w/o best -22.8%, exchange -14.6% on 8  P&L -2.4u  needs ~25
+  WAIT: mix, no old price survived                             7 bets  CLV -22.8% [-38.7%, +0.9%] on 7, w/o best -29.6%, exchange -19.7% on 7  P&L -1.4u  needs ~11
+  CONFIRM: early bets the opener agrees with                   7 bets  CLV -25.1% [-38.7%, -11.8%] on 7, w/o best -27.8%, exchange -23.5% on 7  P&L -1.4u  needs ~6
+           early bets the opener rejects                      22 bets  CLV  -8.6% [-24.9%, +3.7%] on 22, w/o best -10.2%, exchange -8.3% on 22  P&L -14.3u  needs ~66
+  ALREADY OPEN: model alone                                   19 bets  CLV -20.6% [-32.2%, -7.7%] on 19, w/o best -22.7%, exchange -20.2% on 19  P&L -8.5u  needs ~12
+                opener alone                                   3 bets  CLV -22.3% on 3
+                both agree                                     7 bets  CLV -25.1% [-38.7%, -11.8%] on 7, w/o best -27.8%, exchange -23.5% on 7  P&L -1.4u  needs ~6
+ bar 10%
+  EARLY: model, as soon as the soft book posts                19 bets  CLV -10.6% [-27.5%, +2.8%] on 19, w/o best -12.7%, exchange -10.0% on 19  P&L -12.8u  needs ~46
+  WAIT: opener, every old price survived                       1 bets  CLV +23.8% on 1
+  WAIT: opener, no old price survived                          0 bets  none graded
+  WAIT: mix, every old price survived                          5 bets  CLV -25.8% [-47.6%, +6.9%] on 5, w/o best -38.2%, exchange -23.4% on 5  P&L -5.0u  needs ~14
+  WAIT: mix, no old price survived                             4 bets  CLV -38.2% [-57.4%, -10.0%] on 4, w/o best -47.6%, exchange -34.4% on 4  P&L -4.0u  needs ~3
+  CONFIRM: early bets the opener agrees with                   5 bets  CLV -30.6% [-48.3%, -12.4%] on 5, w/o best -35.8%, exchange -28.6% on 5  P&L -1.9u  needs ~5
+           early bets the opener rejects                      14 bets  CLV  -3.5% [-22.9%, +10.7%] on 14, w/o best -5.8%, exchange -3.4% on 14  P&L -10.9u  needs ~345
+  ALREADY OPEN: model alone                                   13 bets  CLV -19.1% [-32.8%, -2.7%] on 13, w/o best -22.3%, exchange -18.4% on 13  P&L -6.8u  needs ~14
+                opener alone                                   0 bets  none graded
+                both agree                                     5 bets  CLV -30.6% [-48.3%, -12.4%] on 5, w/o best -35.8%, exchange -28.6% on 5  P&L -1.9u  needs ~5
+ every priced match, larger gap of home and away
+  model's gap                                                 70 matches  slope -0.67 [-0.92, +0.15]  CLV at gap 0 -2.4%
+  opener's gap                                                70 matches  slope +0.01 [-5.22, +0.79]  CLV at gap 0 -1.3%
+  mix's gap                                                   70 matches  slope -1.05 [-2.73, +1.06]  CLV at gap 0 -3.0%
+  both gaps together on the model's side: model -0.59 [-0.87, +0.13], opener +0.83 [-0.95, +1.53]  (70 matches)
+################ breakit.py
+TEST 1. proportional no-vig on the opener
+
+Liga MX: 129 matches | opener's own distance to the close 8.19 | weight d 0.26, last 0.23; e from 0.06 to 0.73
+  d fitted weight - opener, Pinnacle close     n 129  +0.84 [-0.68, +3.41]  not separated
+       exchange close                          n 104  -0.28 [-0.74, +0.13]  not separated
+
+CSL: 569 matches | opener's own distance to the close 20.97 | weight d 0.61, last 0.58; e from 0.54 to 0.79
+  d fitted weight - opener, Pinnacle close     n 569  -1.21 [-2.23, -0.10]  BETTER
+       exchange close                          n  70  +3.29 [+0.44, +6.87]  WORSE
+
+observed openers only (Liga MX)
+
+Liga MX: 80 matches | opener's own distance to the close 8.41 | weight d 0.26, last 0.25; e from 0.02 to 0.51
+  d fitted weight - opener, Pinnacle close     n  80  -0.00 [-0.82, +0.82]  not separated
+       exchange close                          n  74  +0.00 [-0.92, +0.97]  not separated
+
+CSL: 569 matches | opener's own distance to the close 21.05 | weight d 0.45, last 0.48; e from 0.31 to 0.53
+  d fitted weight - opener, Pinnacle close     n 569  -1.18 [-2.04, -0.31]  BETTER
+       exchange close                          n  70  +3.10 [+0.50, +6.26]  WORSE
+
+Liga MX, c fixed 0.38, without the match that matters most
+  Pinnacle close                               n 128  -0.54 [-1.53, +0.26]  not separated
+
+Liga MX, d fitted weight, without the match that matters most
+  Pinnacle close                               n 128  -0.42 [-0.94, +0.01]  not separated
+
+Liga MX, model frozen 14 days ahead
+  model alone - opener                         n 107  +4.12 [+1.92, +6.01]  WORSE
+  0.38 mix - opener                            n 107  +0.07 [-0.89, +0.87]  not separated
+
+CSL's 2026 matches with an exchange close, judged on both closes: is it the yardstick or the months?
+  0.38 mix - opener, Pinnacle close            n  70  +2.28 [+0.43, +4.54]  WORSE
+  0.38 mix - opener, exchange close            n  70  +2.08 [+0.23, +4.31]  WORSE
+     clubs that hurt the model most: {'Qingdao Hainiu': 1.14, 'Chongqing Tonglianglong': 0.54, 'Dalian Yingbo': 0.46} | all 1.62
+       0.38 mix - opener without Qingdao Hainiu n  61  +1.32 [+0.01, +2.98]  WORSE
+
+TEST 3, Liga MX
+ bar 3%
+  opener agrees v rejects                                        +14.0% on 12 v -6.1% on 19, difference +20.1% [+4.3%, +37.4%]
+       on the exchange close                                     +14.5% on 12 v -6.7% on 17, difference +21.2% [+4.5%, +40.4%]
+  Duel first v Pinnacle already up or same tick                  +3.7% on 19 v -1.4% on 12, difference +5.1% [-5.8%, +20.2%]
+ bar 5%
+  opener agrees v rejects                                        +18.2% on 10 v -8.2% on 11, difference +26.4% [+6.7%, +46.7%]
+       on the exchange close                                     +18.8% on 10 v -10.4% on 9, difference +29.2% [+7.0%, +51.3%]
+  Duel first v Pinnacle already up or same tick                  +10.4% on 13 v -5.3% on 8, difference +15.6% [-0.3%, +35.8%]
+ bar 10%
+  opener agrees v rejects                                        +25.8% on 6 v -2.0% on 6, difference +27.9% [+2.3%, +57.7%]
+       on the exchange close                                     +26.3% on 6 v -0.8% on 5, difference +27.1% [+0.6%, +59.8%]
+  Duel first v Pinnacle already up or same tick                  +18.6% on 8 v -1.5% on 4, difference +20.1% [-1.9%, +47.8%]
+ bar 5%, harsher samples
+  agrees v rejects, opener proven observed                       +20.6% on 8 v -7.9% on 9, difference +28.4% [+3.8%, +53.0%]
+  agrees v rejects, Duel certainly first                         +28.5% on 5 v -2.2% on 2, difference +30.7% [+3.3%, +57.4%]
+  agrees v rejects, without the best bet                         +8.4% on 9 v -8.2% on 11, difference +16.6% [+3.0%, +31.2%]
+  agrees v rejects, proportional no-vig                          +20.5% on 9 v -7.7% on 12, difference +28.1% [+10.4%, +49.4%]
+     leaving out any one club, the smallest agrees-minus-rejects gap is +16.6% (without Necaxa)
+
+ every early bet above 10%, in order:
+       day                       match  side  odds   gap      q    clv   xclv          order  lag_h
+2026-08-16 Santos Laguna v Guadalajara     0  5.60 0.251    NaN -0.052 -0.012                   NaN
+2026-08-22      Puebla v Santos Laguna     0  2.52 0.140    NaN  0.166  0.140                   NaN
+2026-08-22           Cruz Azul v Atlas     0  1.75 0.185    NaN  0.060  0.051                   NaN
+2026-08-29           Atlas v Queretaro     2  3.60 0.169 -0.069 -0.070 -0.066    soft first?  165.3
+2026-09-12     Monterrey v Tigres UANL     2  3.10 0.114 -0.071    NaN    NaN pinnacle first  -37.2
+2026-09-19          Atlas v UNAM Pumas     2  3.00 0.126 -0.060 -0.132 -0.152      same tick    0.0
+2026-10-10         Atlas v Guadalajara     2  2.36 0.189  0.028  0.125  0.063    soft first?  104.5
+2026-10-30       FC Juarez v Queretaro     0  3.20 0.104 -0.001  0.024  0.011      same tick    0.0
+2026-10-31         Monterrey v Tijuana     2  6.20 0.155 -0.001  0.006  0.008     soft first   59.3
+2026-11-14       Queretaro v Monterrey     0  3.65 0.115 -0.106 -0.087    NaN      same tick    0.0
+2026-11-21            Pachuca v Toluca     2  2.58 0.197  0.136  0.017  0.030     soft first   96.7
+2026-11-22          Queretaro v Necaxa     2  6.20 0.796  0.215  1.069  1.120     soft first  128.8
+2026-11-28              Atlas v Toluca     2  2.28 0.187  0.010  0.017  0.022     soft first   16.0
+2026-11-28    Club America v Monterrey     0  2.30 0.149 -0.066  0.137  0.159 pinnacle first  -28.2
+2026-11-29            Cruz Azul v Leon     0  1.93 0.184  0.109  0.023  0.035     soft first   18.0
+2026-12-06     Guadalajara v Monterrey     0  2.44 0.251  0.218  0.300  0.308     soft first    4.5
+
+ADDED AFTER SCORING
+matches the owner's hand check moves to Pinnacle first: ['Cruz Azul v Toluca 2026-12-05', 'Guadalajara v Monterrey 2026-12-06', 'Guadalajara v Cruz Azul 2026-12-13']
+ bar 5%, orders corrected by hand
+  Duel first v Pinnacle already up or same tick                  +8.7% on 12 v -1.4% on 9, difference +10.1% [-7.6%, +32.2%]
+  live rule                                                   29 bets  CLV  +2.6% [-5.3%, +13.5%] on 27, w/o best -1.4%, exchange +3.0% on 25  P&L -18.2u  needs ~732
+  live rule, skipping bets an opener already up rejects       22 bets  CLV  +5.4% [-3.4%, +18.3%] on 21, w/o best +0.3%, exchange +5.7% on 20  P&L -14.4u  needs ~208
+       the bets skipped                                        7 bets  CLV  -6.9% [-15.6%, +2.8%] on 6, w/o best -11.1%, exchange -7.9% on 5  P&L -3.8u  needs ~29
+ bar 10%, orders corrected by hand
+  Duel first v Pinnacle already up or same tick                  +17.0% on 7 v +4.8% on 5, difference +12.1% [-13.4%, +41.8%]
+  live rule                                                   16 bets  CLV +10.7% [-0.7%, +25.2%] on 15, w/o best +3.8%, exchange +12.3% on 14  P&L -6.7u  needs ~58
+  live rule, skipping bets an opener already up rejects       11 bets  CLV +15.1% [+1.2%, +31.5%] on 11, w/o best +5.9%, exchange +15.5% on 11  P&L -4.9u  needs ~36
+       the bets skipped                                        5 bets  CLV  -1.5% [-11.0%, +8.1%] on 4, w/o best -6.5%, exchange +0.6% on 3  P&L -1.8u  needs ~529
+  CSL, 1xBet, 3% bar: agrees v rejects                           -24.0% on 5 v -6.3% on 16, difference -17.7% [-38.9%, +4.9%]
+  CSL, 1xBet, 3% bar without Qingdao Hainiu: agrees v rejects    -4.6% on 3 v -6.3% on 16, difference +1.7% [-10.0%, +15.1%]
+  CSL, Duel, 3% bar: agrees v rejects                            -22.0% on 8 v -10.1% on 28, difference -11.9% [-29.8%, +4.3%]
+  CSL, Duel, 3% bar without Qingdao Hainiu: agrees v rejects     -8.8% on 5 v -7.5% on 26, difference -1.3% [-9.3%, +11.1%]
+     graded bets needed in each group to show a 26% gap 8 times in 10: 16  (Apertura gave 10 and 11)
+     graded bets needed in each group to show a 13% gap 8 times in 10: 61  (Apertura gave 10 and 11)
+################ test 2 with openers trusted almost like closes (MOVE_SD=0.15, added after scoring)
+
+Liga MX, just before the match's own Pinnacle opener: 119 matches, 10 with an unplayed opener for either club
+  A state-space reads them - v2.0, Pinnacle's opener n  10  -0.18 [-0.38, +0.01]  not separated
+  A state-space reads them - v2.0, Pinnacle's close n   7  +0.13 [-0.05, +0.57]  not separated
+  A state-space reads them - v2.0, exchange close n   5  +0.19 [-0.01, +0.87]  not separated
+  B market rating too - v2.0, Pinnacle's opener n  10  -0.22 [-0.46, +0.02]  not separated
+  B market rating too - v2.0, Pinnacle's close n   7  +0.18 [-0.05, +0.68]  not separated
+  B market rating too - v2.0, exchange close   n   5  +0.25 [-0.02, +1.05]  not separated
+  placebo, wrong clubs - v2.0, Pinnacle's opener n  10  +0.51 [+0.01, +1.32]  WORSE
+  A state-space reads them - v2.0, Pinnacle's opener (all) n 119  -0.02 [-0.06, +0.01]  not separated
+  A state-space reads them - v2.0, Pinnacle's close (all) n 107  -0.02 [-0.05, +0.02]  not separated
+  B market rating too - v2.0, Pinnacle's opener (all) n 119  -0.02 [-0.07, +0.02]  not separated
+  B market rating too - v2.0, Pinnacle's close (all) n 107  -0.01 [-0.05, +0.03]  not separated
+  placebo, wrong clubs - v2.0, Pinnacle's opener (all) n 119  +0.47 [+0.05, +0.88]  WORSE
+     v2.0's own distance on those matches: to the opener 2.9, to the close 7.6
+
+Liga MX, when duel posted: 103 matches, 32 with an unplayed opener for either club
+  A state-space reads them - v2.0, Pinnacle's opener n  32  -0.04 [-0.16, +0.14]  not separated
+  A state-space reads them - v2.0, Pinnacle's close n  29  -0.21 [-0.44, -0.02]  BETTER
+  A state-space reads them - v2.0, exchange close n  27  -0.23 [-0.48, -0.04]  BETTER
+  B market rating too - v2.0, Pinnacle's opener n  32  -0.06 [-0.20, +0.16]  not separated
+  B market rating too - v2.0, Pinnacle's close n  29  -0.24 [-0.50, -0.02]  BETTER
+  B market rating too - v2.0, exchange close   n  27  -0.27 [-0.55, -0.04]  BETTER
+  placebo, wrong clubs - v2.0, Pinnacle's opener n  32  +1.21 [+0.79, +1.71]  WORSE
+  A state-space reads them - v2.0, Pinnacle's opener (all) n 103  -0.01 [-0.06, +0.03]  not separated
+  A state-space reads them - v2.0, Pinnacle's close (all) n  94  -0.08 [-0.17, -0.01]  BETTER
+  B market rating too - v2.0, Pinnacle's opener (all) n 103  -0.01 [-0.07, +0.04]  not separated
+  B market rating too - v2.0, Pinnacle's close (all) n  94  -0.09 [-0.19, -0.00]  BETTER
+  placebo, wrong clubs - v2.0, Pinnacle's opener (all) n 103  +0.62 [+0.19, +0.99]  WORSE
+     v2.0's own distance on those matches: to the opener 4.4, to the close 6.8
+
+CSL, just before the match's own Pinnacle opener: 109 matches, 0 with an unplayed opener for either club
+     too few to score
+
+CSL, when onexbet posted: 45 matches, 3 with an unplayed opener for either club
+     too few to score

@@ -61,7 +61,8 @@ them is the most expensive mistake available in this repo.
 
 **Nothing between open and close is captured.** It is neither bet into nor
 calibrated against. A league can ask its bet book again when Pinnacle's opener lands and judge the
-edge on that (`odds.open.requote_after_anchor`, D51, D56); none does since D64.
+edge on that (`odds.open.requote_after_anchor`, D51, D56); none does since D64. Liga MX asks and
+only writes the answer to `bet_recheck.csv` (D66): never let a bet, alert or board read it.
 
 The board's **Fetch** button runs the opening-price capture for one league now
 instead of at its interval (D45). It is the same capture, under the same proof,

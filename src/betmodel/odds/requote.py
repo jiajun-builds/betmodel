@@ -18,6 +18,11 @@ it, needs no second look; its opener is the price that was on offer.
 provider's event id, so no listing is needed. A fixture not answered within
 ``WINDOW_MINUTES`` is let go, because a price from an hour later answers a
 different question.
+
+**Record-only** (``odds.open.record_after_anchor``, D66) asks the same question and
+writes the answer to ``bet_recheck.csv``, which nothing that decides reads. There a
+book that answers without a price is written down too, with ``survived`` blank: left
+out, the prices that vanished would be missing from the count of those that lasted.
 """
 
 from __future__ import annotations
@@ -49,12 +54,22 @@ COLUMNS = [
     "open_at", "open_home_odds", "open_draw_odds", "open_away_odds",
     "anchor_at", "requoted_at", "home_odds", "draw_odds", "away_odds", "last_update",
 ]
+#: Record-only adds the sides still on offer at the opener's price or better.
+RECHECK_COLUMNS = [*COLUMNS, "survived"]
+SIDES = ("home", "draw", "away")
 
 
-def load(path: str) -> pd.DataFrame:
+def load(path: str, columns: list[str] = COLUMNS) -> pd.DataFrame:
     if not os.path.exists(path):
-        return pd.DataFrame(columns=COLUMNS)
-    return pd.read_csv(path, dtype=str, keep_default_na=False).reindex(columns=COLUMNS)
+        return pd.DataFrame(columns=columns)
+    return pd.read_csv(path, dtype=str, keep_default_na=False).reindex(columns=columns)
+
+
+def survived(row: dict, prices: dict) -> str:
+    """The sides a reader could still have taken at the opener's price, or ``none``."""
+    still = [s for s in SIDES
+             if float(prices[f"{s}_odds"]) >= float(row[f"open_{s}_odds"]) - 1e-9]
+    return " ".join(still) or "none"
 
 
 def latest(path: str) -> dict[tuple[str, str, str, str], dict]:
@@ -136,14 +151,17 @@ def requote(
 ) -> dict[str, int]:
     """One pass. A provider's refusal is reported and survived: this is a nicety."""
     stats = {"wanted": 0, "requoted": 0, "requests": 0}
-    if not config.odds.open.requote_after_anchor:
+    recording = config.odds.open.record_after_anchor
+    if not (config.odds.open.requote_after_anchor or recording):
         return stats
     now = now or datetime.now(timezone.utc)
     lp = paths.for_league(league)
-    path = requote_path or lp.bet_requote_csv
-    done = load(path)
+    path = requote_path or (lp.bet_recheck_csv if recording else lp.bet_requote_csv)
+    columns = RECHECK_COLUMNS if recording else COLUMNS
+    done = load(path, columns)
     rows = wanted(config, capture_store.load_history(history_path or lp.capture_history_csv),
-                  done, now)
+                  # Asked until it gives a price; a blank on file is not an answer.
+                  done[done["home_odds"] != ""], now)
     stats["wanted"] = len(rows)
     if not rows or dry_run:
         return stats
@@ -152,6 +170,7 @@ def requote(
     books = {b.key: oddsapiio.Book(b.provider_name or b.key, b.key)
              for b in config.odds.bet_books if b.provider == PROVIDER and b.poll_interval_minutes}
     answered: list[dict] = []
+    blank: list[dict] = []
     try:
         client = client or oddsapiio.OddsApiIoClient(
             provider.require("league_slugs"),
@@ -172,15 +191,18 @@ def requote(
                 if prices:
                     answered.append({**row, "requoted_at": stamp(now), **{
                         k: prices.get(k, "") for k in
-                        ("home_odds", "draw_odds", "away_odds", "last_update")}})
+                        ("home_odds", "draw_odds", "away_odds", "last_update")},
+                        **({"survived": survived(row, prices)} if recording else {})})
+                elif recording and row["event_id"] in batch:
+                    blank.append({**row, "requoted_at": stamp(now)})
     except (oddsapiio.RateLimited, oddsapiio.EntitlementError, http.HttpError) as exc:
         log.warning("%s: re-quote refused, %s; tried again while the anchor is under "
                     "%d minutes old", league, exc, WINDOW_MINUTES)
     finally:
         stats["requests"] = client.requests if client is not None else 0
-        if answered:
-            pd.concat([done, pd.DataFrame(answered)[COLUMNS]], ignore_index=True).to_csv(
-                path, index=False)
+        if answered or blank:
+            pd.concat([done, pd.DataFrame(answered + blank).reindex(columns=columns)],
+                      ignore_index=True).to_csv(path, index=False)
     stats["requoted"] = len(answered)
     if len(answered) < len(rows):
         got = {(a["home_team"], a["away_team"], a["bookmaker"]) for a in answered}
