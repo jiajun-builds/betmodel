@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "league": "ligamx",
- "generated_at": "2026-12-30T01:01:36Z",
+ "generated_at": "2026-12-30T03:01:33Z",
  "signals": [
   {
    "fixture_id": "MEX-clausura-2027-1-2027-01-08-atlante-queretaro",
@@ -10,10 +10,10 @@
    "home_team": "Atlante",
    "away_team": "Queretaro",
    "model": {
-    "home": 0.42552541401271726,
-    "draw": 0.2662927700665008,
-    "away": 0.3081818159207818,
-    "method": "market_anchor",
+    "home": 0.40762367087297285,
+    "draw": 0.26268897470744906,
+    "away": 0.32968735441957814,
+    "method": "raw",
     "anchor_proof": "exempt"
    },
    "quotes": [
@@ -21,7 +21,7 @@
      "book": "duel",
      "side": "home",
      "odds": 2.22,
-     "ev": -0.05533358089176754,
+     "ev": -0.09507545066200018,
      "captured_at": "2026-12-30T01:01:30Z",
      "last_update": "2026-12-30T01:00:16.641Z",
      "proof": "observed"
@@ -30,7 +30,7 @@
      "book": "duel",
      "side": "draw",
      "odds": 3.45,
-     "ev": -0.08128994327057215,
+     "ev": -0.09372303725930065,
      "captured_at": "2026-12-30T01:01:30Z",
      "last_update": "2026-12-30T01:00:16.641Z",
      "proof": "observed"
@@ -39,7 +39,7 @@
      "book": "duel",
      "side": "away",
      "odds": 3.1,
-     "ev": -0.04463637064557635,
+     "ev": 0.022030798700692245,
      "captured_at": "2026-12-30T01:01:30Z",
      "last_update": "2026-12-30T01:00:16.641Z",
      "proof": "observed"
@@ -49,24 +49,24 @@
     "home": {
      "book": "duel",
      "odds": 2.22,
-     "ev": -0.05533358089176754
+     "ev": -0.09507545066200018
     },
     "draw": {
      "book": "duel",
      "odds": 3.45,
-     "ev": -0.08128994327057215
+     "ev": -0.09372303725930065
     },
     "away": {
      "book": "duel",
      "odds": 3.1,
-     "ev": -0.04463637064557635
+     "ev": 0.022030798700692245
     }
    },
    "judged": {
     "side": "away",
     "book": "duel",
     "odds": 3.1,
-    "ev": -0.04463637064557635,
+    "ev": 0.022030798700692245,
     "proof": "observed",
     "captured_at": "2026-12-30T01:01:30Z"
    },
@@ -85,20 +85,71 @@
    "home_team": "FC Juarez",
    "away_team": "Cruz Azul",
    "model": {
-    "home": 0.1782903563886981,
-    "draw": 0.2155982126466398,
-    "away": 0.6061114309646621,
-    "method": "market_anchor",
+    "home": 0.16626583378806756,
+    "draw": 0.2331350368190586,
+    "away": 0.6005991293928739,
+    "method": "raw",
     "anchor_proof": "exempt"
    },
-   "quotes": [],
-   "best": {},
-   "judged": null,
+   "quotes": [
+    {
+     "book": "duel",
+     "side": "home",
+     "odds": 5.4,
+     "ev": -0.10216449754443513,
+     "captured_at": "2026-12-30T03:01:28Z",
+     "last_update": "2026-12-30T03:00:21.474Z",
+     "proof": "observed"
+    },
+    {
+     "book": "duel",
+     "side": "draw",
+     "odds": 4.5,
+     "ev": 0.049107665685763635,
+     "captured_at": "2026-12-30T03:01:28Z",
+     "last_update": "2026-12-30T03:00:21.474Z",
+     "proof": "observed"
+    },
+    {
+     "book": "duel",
+     "side": "away",
+     "odds": 1.53,
+     "ev": -0.08108333202890294,
+     "captured_at": "2026-12-30T03:01:28Z",
+     "last_update": "2026-12-30T03:00:21.474Z",
+     "proof": "observed"
+    }
+   ],
+   "best": {
+    "home": {
+     "book": "duel",
+     "odds": 5.4,
+     "ev": -0.10216449754443513
+    },
+    "draw": {
+     "book": "duel",
+     "odds": 4.5,
+     "ev": 0.049107665685763635
+    },
+    "away": {
+     "book": "duel",
+     "odds": 1.53,
+     "ev": -0.08108333202890294
+    }
+   },
+   "judged": {
+    "side": "away",
+    "book": "duel",
+    "odds": 1.53,
+    "ev": -0.08108333202890294,
+    "proof": "observed",
+    "captured_at": "2026-12-30T03:01:28Z"
+   },
    "bet": null,
    "min_odds": {
-    "home": 6.17,
-    "draw": 5.11,
-    "away": 1.82
+    "home": 6.62,
+    "draw": 4.72,
+    "away": 1.84
    },
    "state": ""
   },
@@ -109,19 +160,70 @@
    "home_team": "Atlas",
    "away_team": "Leon",
    "model": {
-    "home": 0.41337440288517335,
-    "draw": 0.2620109658420485,
-    "away": 0.32461463127277806,
-    "method": "market_anchor",
+    "home": 0.42834756829996273,
+    "draw": 0.24657790651545647,
+    "away": 0.32507452518458096,
+    "method": "raw",
     "anchor_proof": "exempt"
    },
-   "quotes": [],
-   "best": {},
-   "judged": null,
+   "quotes": [
+    {
+     "book": "duel",
+     "side": "home",
+     "odds": 2.22,
+     "ev": -0.04906839837408261,
+     "captured_at": "2026-12-30T03:01:28Z",
+     "last_update": "2026-12-30T03:00:21.474Z",
+     "proof": "observed"
+    },
+    {
+     "book": "duel",
+     "side": "draw",
+     "odds": 3.45,
+     "ev": -0.14930622252167514,
+     "captured_at": "2026-12-30T03:01:28Z",
+     "last_update": "2026-12-30T03:00:21.474Z",
+     "proof": "observed"
+    },
+    {
+     "book": "duel",
+     "side": "away",
+     "odds": 3.1,
+     "ev": 0.007731028072200941,
+     "captured_at": "2026-12-30T03:01:28Z",
+     "last_update": "2026-12-30T03:00:21.474Z",
+     "proof": "observed"
+    }
+   ],
+   "best": {
+    "home": {
+     "book": "duel",
+     "odds": 2.22,
+     "ev": -0.04906839837408261
+    },
+    "draw": {
+     "book": "duel",
+     "odds": 3.45,
+     "ev": -0.14930622252167514
+    },
+    "away": {
+     "book": "duel",
+     "odds": 3.1,
+     "ev": 0.007731028072200941
+    }
+   },
+   "judged": {
+    "side": "away",
+    "book": "duel",
+    "odds": 3.1,
+    "ev": 0.007731028072200941,
+    "proof": "observed",
+    "captured_at": "2026-12-30T03:01:28Z"
+   },
    "bet": null,
    "min_odds": {
-    "home": 2.67,
-    "draw": 4.2,
+    "home": 2.57,
+    "draw": 4.47,
     "away": 3.39
    },
    "state": ""
@@ -133,10 +235,10 @@
    "home_team": "Atletico San Luis",
    "away_team": "UNAM Pumas",
    "model": {
-    "home": 0.37346202520501465,
-    "draw": 0.26610847434729107,
-    "away": 0.3604295004476942,
-    "method": "market_anchor",
+    "home": 0.3710999197133499,
+    "draw": 0.254138881838273,
+    "away": 0.3747611984483772,
+    "method": "raw",
     "anchor_proof": "exempt"
    },
    "quotes": [],
@@ -144,9 +246,9 @@
    "judged": null,
    "bet": null,
    "min_odds": {
-    "home": 2.95,
-    "draw": 4.14,
-    "away": 3.06
+    "home": 2.97,
+    "draw": 4.33,
+    "away": 2.94
    },
    "state": ""
   },
@@ -157,10 +259,10 @@
    "home_team": "Club America",
    "away_team": "Necaxa",
    "model": {
-    "home": 0.652723574256103,
-    "draw": 0.19329107058914832,
-    "away": 0.15398535515474876,
-    "method": "market_anchor",
+    "home": 0.6333111109762601,
+    "draw": 0.2108290505839212,
+    "away": 0.15585983843981877,
+    "method": "raw",
     "anchor_proof": "exempt"
    },
    "quotes": [],
@@ -168,9 +270,9 @@
    "judged": null,
    "bet": null,
    "min_odds": {
-    "home": 1.69,
-    "draw": 5.7,
-    "away": 7.15
+    "home": 1.74,
+    "draw": 5.22,
+    "away": 7.06
    },
    "state": ""
   },
@@ -181,10 +283,10 @@
    "home_team": "Tigres UANL",
    "away_team": "Santos Laguna",
    "model": {
-    "home": 0.535364674182089,
-    "draw": 0.2320903558687607,
-    "away": 0.2325449699491504,
-    "method": "market_anchor",
+    "home": 0.5588045297545031,
+    "draw": 0.21954630892416624,
+    "away": 0.22164916132133072,
+    "method": "raw",
     "anchor_proof": "exempt"
    },
    "quotes": [],
@@ -192,9 +294,9 @@
    "judged": null,
    "bet": null,
    "min_odds": {
-    "home": 2.06,
-    "draw": 4.74,
-    "away": 4.74
+    "home": 1.97,
+    "draw": 5.02,
+    "away": 4.97
    },
    "state": ""
   },
@@ -205,10 +307,10 @@
    "home_team": "Tijuana",
    "away_team": "Guadalajara",
    "model": {
-    "home": 0.2562687382991353,
-    "draw": 0.2633206278905094,
-    "away": 0.4804106338103551,
-    "method": "market_anchor",
+    "home": 0.25028932599879106,
+    "draw": 0.2587517137991178,
+    "away": 0.490958960202091,
+    "method": "raw",
     "anchor_proof": "exempt"
    },
    "quotes": [],
@@ -216,9 +318,9 @@
    "judged": null,
    "bet": null,
    "min_odds": {
-    "home": 4.3,
-    "draw": 4.18,
-    "away": 2.29
+    "home": 4.4,
+    "draw": 4.26,
+    "away": 2.25
    },
    "state": ""
   },
@@ -229,10 +331,10 @@
    "home_team": "Toluca",
    "away_team": "Puebla",
    "model": {
-    "home": 0.7295264350165268,
-    "draw": 0.16311663113696329,
-    "away": 0.10735693384650993,
-    "method": "market_anchor",
+    "home": 0.7201015428711178,
+    "draw": 0.18049384672891364,
+    "away": 0.09940461039996853,
+    "method": "raw",
     "anchor_proof": "exempt"
    },
    "quotes": [],
@@ -240,9 +342,9 @@
    "judged": null,
    "bet": null,
    "min_odds": {
-    "home": 1.51,
-    "draw": 6.75,
-    "away": 10.25
+    "home": 1.53,
+    "draw": 6.1,
+    "away": 11.07
    },
    "state": ""
   },
@@ -253,10 +355,10 @@
    "home_team": "Pachuca",
    "away_team": "Monterrey",
    "model": {
-    "home": 0.4122756118259888,
-    "draw": 0.2635714245473465,
-    "away": 0.3241529636266648,
-    "method": "market_anchor",
+    "home": 0.40696219968707725,
+    "draw": 0.2562877288701423,
+    "away": 0.33675007144278035,
+    "method": "raw",
     "anchor_proof": "exempt"
    },
    "quotes": [],
@@ -264,9 +366,9 @@
    "judged": null,
    "bet": null,
    "min_odds": {
-    "home": 2.67,
-    "draw": 4.18,
-    "away": 3.4
+    "home": 2.71,
+    "draw": 4.3,
+    "away": 3.27
    },
    "state": ""
   }
