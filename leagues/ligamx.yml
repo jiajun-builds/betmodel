@@ -14,10 +14,10 @@ timezone: America/Mexico_City
 total_rounds: 17
 
 # Was "Negative Binomial with Dixon-Coles Time Decay", kept knowingly stale for
-# gate G3, which was retired on 2026-08-31. The fitter is CSL's weighted Poisson
-# on a continuous target, here an even blend of xG and goals (D41).
-model_name: Weighted Poisson on xG and goals with Dixon-Coles Time Decay
-model_version: v1.2
+# gate G3, which was retired on 2026-08-31. v1.2 was CSL's weighted Poisson on an
+# even blend of xG and goals (D41); it is now one input to the ensemble (D63).
+model_name: Average of a state-space rating and a learned correction to a weighted Poisson
+model_version: v2.0
 
 sources:
   # Liga MX stays on SofaScore for both, and MUST NOT be moved to TheSportsDB.
@@ -82,6 +82,66 @@ model:
     lam: 2.0
     window_months: 18
     book: pinnacle
+  # Two further views of a match, averaged in place of the plain 1X2: a rating
+  # filter that reads goals, xG and past closes, and a correction to the fit above
+  # learned from past closes. Neither reads any price of the match itself. Chosen
+  # among 240 configurations on 2024-25 and run once on 2026: distance to the
+  # close 8.05 against 10.29, then 13.64 against 14.66. See D63 and
+  # research/ligamx_model_upgrade/BRIEF.md.
+  ensemble:
+    enabled: true
+    state_space_weight: 0.5
+    state_space:
+      close_sd: 0.4               # noise of each reading; smaller = trusted more
+      xg_sd: 0.7
+      goals_sd: 1.6
+      goal_to_logit: 1.25
+      drift_per_day: 0.0004
+      tournament_jump: 0.03
+      prior_var: 0.5
+      home_start: 0.4
+      home_prior_var: 0.05
+      home_drift_per_day: 0.00002
+      offset_prior_var: 0.02
+      min_closes: 30
+    correction:
+      ridge: 30
+      lead_days: 7
+      min_matches: 80
+      window_months: 24
+      form_matches: 10
+      max_close_margin: 0.05
+      market_xi: 0.008
+      market_ridge: 1.0
+      market_draw_ridge: 8.0
+      market_window_months: 18
+      min_closes: 30
+      fast_xi: 0.0015
+      fast_ridge: 3.0
+      tournament_carry: 0.5
+      min_fast_matches: 60
+    # Latitude, longitude, altitude in metres. Approximate on purpose: moving every
+    # club by about 33 km and 100 m changes the score by 0.01.
+    locations:
+      Atlante: [19.4, -99.1, 2240]          # Estadio Azteca since Apertura 2026
+      Atlas: [20.7, -103.3, 1566]
+      Atletico San Luis: [22.2, -101.0, 1864]
+      Club America: [19.4, -99.1, 2240]
+      Cruz Azul: [19.4, -99.1, 2240]
+      FC Juarez: [31.7, -106.5, 1137]
+      Guadalajara: [20.7, -103.5, 1566]
+      Leon: [21.1, -101.7, 1815]
+      Mazatlan: [23.2, -106.4, 10]
+      Monterrey: [25.7, -100.2, 540]
+      Necaxa: [21.9, -102.3, 1888]
+      Pachuca: [20.1, -98.7, 2400]
+      Puebla: [19.1, -98.2, 2135]
+      Queretaro: [20.6, -100.4, 1820]
+      Santos Laguna: [25.6, -103.4, 1120]
+      Tigres UANL: [25.7, -100.3, 540]
+      Tijuana: [32.5, -117.0, 20]
+      Toluca: [19.3, -99.7, 2660]
+      UNAM Pumas: [19.3, -99.2, 2240]
 
 odds:
   # Low on purpose. The floor is not what keeps the monthly account inside its

@@ -11,6 +11,7 @@ unattended in CI and publishes to a live board.
 
 from __future__ import annotations
 
+import math
 import os
 from dataclasses import dataclass, field
 from typing import Any, Mapping, Sequence
@@ -266,6 +267,122 @@ def _parse_auxiliary(raw: Any, where: str) -> tuple[AuxiliarySource, ...]:
 
 
 @dataclass(frozen=True)
+class StateSpaceConfig:
+    """The rating filter of the ensemble (D63). Strengths are ``log(P home / P away)``."""
+
+    close_sd: float = 0.4                #: noise of one past close, as a reading of strength
+    xg_sd: float = 0.7                   #: noise of one xG difference, in goals
+    goals_sd: float = 1.6                #: noise of one goal difference, in goals
+    goal_to_logit: float = 1.25          #: strength per goal of difference
+    drift_per_day: float = 0.0004        #: variance a club's strength gains a day
+    tournament_jump: float = 0.03        #: and once more when a tournament starts
+    prior_var: float = 0.5
+    home_start: float = 0.4
+    home_prior_var: float = 0.05
+    home_drift_per_day: float = 0.00002
+    offset_prior_var: float = 0.02
+    min_closes: int = 30                 #: closes needed before the draw curve is fitted
+
+    def __post_init__(self) -> None:
+        for name in ("close_sd", "xg_sd", "goals_sd", "goal_to_logit", "prior_var",
+                     "home_prior_var", "offset_prior_var"):
+            if getattr(self, name) <= 0:
+                raise ConfigError(f"model.ensemble.state_space.{name} must be > 0")
+        for name in ("drift_per_day", "tournament_jump", "home_drift_per_day"):
+            if getattr(self, name) < 0:
+                raise ConfigError(f"model.ensemble.state_space.{name} must be >= 0")
+        if self.min_closes < 2:
+            raise ConfigError("model.ensemble.state_space.min_closes must be >= 2: "
+                              "the draw curve has two coefficients")
+
+
+@dataclass(frozen=True)
+class CorrectionConfig:
+    """The learned correction of the ensemble (D63)."""
+
+    ridge: float = 30.0                  #: per standardised column, in matches
+    lead_days: int = 7                   #: how far ahead past matches are re-priced to learn from
+    min_matches: int = 80
+    window_months: int = 24
+    form_matches: int = 10
+    max_close_margin: float = 0.05       #: a wider close is not a yardstick (D40)
+    market_xi: float = 0.008             #: the rating built from past closes
+    market_ridge: float = 1.0
+    market_draw_ridge: float = 8.0
+    market_window_months: int = 18
+    min_closes: int = 30
+    fast_xi: float = 0.0015              #: the faster xG rating
+    fast_ridge: float = 3.0
+    tournament_carry: float = 0.5        #: weight kept per tournament begun since a match
+    min_fast_matches: int = 60
+
+    def __post_init__(self) -> None:
+        for name in ("ridge", "market_ridge", "market_draw_ridge", "fast_ridge", "min_matches",
+                     "window_months", "form_matches", "market_window_months", "max_close_margin"):
+            if getattr(self, name) <= 0:
+                raise ConfigError(f"model.ensemble.correction.{name} must be > 0")
+        if self.lead_days < 0 or min(self.market_xi, self.fast_xi) < 0:
+            raise ConfigError("model.ensemble.correction: lead_days and decays must be >= 0")
+        if not 0 < self.tournament_carry <= 1:
+            raise ConfigError("model.ensemble.correction.tournament_carry out of (0, 1]")
+
+
+def _known(cls, raw: Any, where: str):
+    """Build a settings class from YAML, refusing a misspelt key."""
+    raw = raw or {}
+    fields = cls.__dataclass_fields__
+    unknown = sorted(set(raw) - set(fields))
+    if unknown:
+        raise ConfigError(f"{where}: unknown settings {unknown}")
+    values = {}
+    for name, value in raw.items():
+        kind = type(fields[name].default)
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+            raise ConfigError(f"{where}.{name}: expected a finite number, got {value!r}")
+        if kind is int and value != int(value):
+            raise ConfigError(f"{where}.{name}: expected a whole number, got {value!r}")
+        values[name] = kind(value)
+    return cls(**values)
+
+
+@dataclass(frozen=True)
+class EnsembleConfig:
+    """Two further views of a match, pooled in place of the plain 1X2 (D63).
+
+    ``locations`` is ``{club: (latitude, longitude, altitude in metres)}``. A club
+    without one is priced as if its trips were no distance.
+    """
+
+    enabled: bool = False
+    state_space_weight: float = 0.5
+    state_space: StateSpaceConfig = field(default_factory=StateSpaceConfig)
+    correction: CorrectionConfig = field(default_factory=CorrectionConfig)
+    locations: Mapping[str, tuple[float, float, float]] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        if not 0.0 <= self.state_space_weight <= 1.0:
+            raise ConfigError("model.ensemble.state_space_weight out of [0, 1]")
+
+    @classmethod
+    def parse(cls, raw: Mapping[str, Any], where: str) -> "EnsembleConfig":
+        unknown = sorted(set(raw) - set(cls.__dataclass_fields__))
+        if unknown:
+            raise ConfigError(f"{where}: unknown settings {unknown}")
+        locations = {}
+        for club, spot in (raw.get("locations") or {}).items():
+            if not isinstance(spot, (list, tuple)) or len(spot) != 3:
+                raise ConfigError(f"{where}.locations[{club!r}]: expected [latitude, longitude, altitude]")
+            locations[str(club)] = tuple(float(v) for v in spot)
+        return cls(
+            enabled=bool(raw.get("enabled", False)),
+            state_space_weight=float(raw.get("state_space_weight", 0.5)),
+            state_space=_known(StateSpaceConfig, raw.get("state_space"), f"{where}.state_space"),
+            correction=_known(CorrectionConfig, raw.get("correction"), f"{where}.correction"),
+            locations=locations,
+        )
+
+
+@dataclass(frozen=True)
 class ModelConfig:
     xi: float                       # Dixon-Coles time decay
     lookback_months: int            # training window
@@ -278,6 +395,7 @@ class ModelConfig:
     team_offset: TeamOffset = field(default_factory=TeamOffset)
     #: Other competitions pooled into the fit as evidence (D42). Empty = off.
     auxiliary: tuple[AuxiliarySource, ...] = ()
+    ensemble: EnsembleConfig = field(default_factory=EnsembleConfig)
 
     @property
     def enabled_auxiliary(self) -> tuple[AuxiliarySource, ...]:
@@ -328,6 +446,7 @@ class ModelConfig:
             ah_lines=tuple(float(x) for x in raw.get("ah_lines", ())),
             team_offset=TeamOffset.parse(raw.get("team_offset", {}) or {}),
             auxiliary=_parse_auxiliary(raw.get("auxiliary"), f"{where}.auxiliary"),
+            ensemble=EnsembleConfig.parse(raw.get("ensemble") or {}, f"{where}.ensemble"),
         )
 
 

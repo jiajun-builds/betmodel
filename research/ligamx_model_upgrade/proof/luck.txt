@@ -1,0 +1,63 @@
+check: final 8.05 v production 10.29 on 623 | 2026 13.64 v 14.66 on 152
+closes per tournament {'Clausura 2024': 157, 'Apertura 2024': 168, 'Clausura 2025': 170, 'Apertura 2025': 128}
+
+1. SELECTION BIAS IN THE TRACKS, from results/*.jsonl. Best on three tournaments, read on the fourth.
+  t1        39 configs  naive best -1.04  held out -1.04  flattered by +0.00  [-0.96 -1.19 -0.73 -1.39]  picks: best, home8 xi.02
+  t2        39 configs  naive best -0.78  held out -0.70  flattered by +0.08  [-0.65 -0.93 -0.99 -0.08]  picks: regress rho=0.9 tau=20.0, BEST regress rho=0.9 tau=25
+  t3        38 configs  naive best -0.72  held out -0.72  flattered by +0.00  [-0.53 -1.13 -0.53 -0.69]  picks: p.5 + draw, blend 0.75
+  t4        37 configs  naive best -1.77  held out -1.72  flattered by +0.05  [-2.04 -1.91 -1.18 -1.81]  picks: d pool .7 production, xi.02, c xg+goals apart
+  t5        40 configs  naive best -1.65  held out -1.52  flattered by +0.13  [-1.64 -2.22 -0.52 -1.76]  picks: xg.5 keep1, xg.7 keep1 close.6, xg.7 keep1
+  t6        40 configs  naive best -1.89  held out -1.89  flattered by +0.00  [-0.79 -2.63 -1.7  -2.53]  picks: HGB all, draw
+  overall  233 configs  naive best -1.89  held out -1.41  flattered by +0.48  [-0.79 -1.91 -1.18 -1.81]  picks: HGB all, draw, c xg+goals apart
+
+2. THE FINAL PROCEDURE: best t5 and best t6 on three tournaments, their equal log pool on the fourth.
+  40 t5 and 19 learned t6 configurations re-run; largest gap to the logged difference 0.0000
+  Clausura 2024   t5 'xg.5 keep1' + t6 'HGB all, draw': held out -1.99  (the final model there -2.15)
+  Apertura 2024   t5 'xg.7 keep1 close.6' + t6 'HGB all, draw': held out -3.15  (the final model there -2.70)
+  Clausura 2025   t5 'xg.7 keep1' + t6 'HGB all, draw': held out -1.78  (the final model there -1.62)
+  Apertura 2025   t5 'xg.7 keep1 close.6' + t6 'HGB all, draw': held out -2.70  (the final model there -2.58)
+  same rule picked and read on all four: -2.42 | held out: -2.39 [-2.76, -2.03] | the model actually chosen, naive: -2.24
+  week bootstrap, 4000 times: pick on the drawn weeks, read on the weeks left out: -2.35, flattered by +0.13
+  NOT removed: ideas and later grids were shaped after seeing all four tournaments, and the pool itself was one of 7.
+
+3. SIGNIFICANCE
+  2024-25  -2.24 on 623  week [-2.61, -1.87]  month [-2.60, -1.84]  weeks won 74/81 (91%)  months won 19/20  matches won 70%  sign-flip p week 0.0000 month 0.0000  chance true diff < 0: bootstrap week 100.0% month 100.0%, t week 100.0% month 100.0%
+  2026     -1.02 on 152  week [-2.19, +0.56]  month [-2.64, +1.35]  weeks won 17/26 (65%)  months won 6/8  matches won 55%  sign-flip p week 0.2272 month 0.3851  chance true diff < 0: bootstrap week 90.8% month 84.5%, t week 92.0% month 84.1%
+  2024-26  -2.00 on 775  week [-2.39, -1.59]  month [-2.44, -1.49]  weeks won 91/107 (85%)  months won 25/28  matches won 67%  sign-flip p week 0.0000 month 0.0000  chance true diff < 0: bootstrap week 100.0% month 100.0%, t week 100.0% month 100.0%
+    Clausura 2026 -2.53 [-4.28, +0.72] on 32
+    Apertura 2026 -0.62 [-1.80, +1.11] on 120
+    2026 without its 3 best matches -0.31, without its 3 worst -1.71
+  2026 minus held-out 2024-25: +1.37, se 0.73, two-sided p 0.06
+  held-out 2024-25 and 2026 pooled by precision -2.30 +- 0.35; simple average of the two -1.71
+
+4. NO-SKILL CONTROLS, 2024-25 only (2026 is not scored for these)
+  final model                                                                      -2.24 [-2.61, -1.87]
+  A state-space alone                                                              -1.58 [-2.12, -1.02]
+  B learned correction alone                                                       -1.70 [-2.17, -1.20]
+  A, clubs shuffled (12 shuffles)                                                +118.95 range +70.39 to +159.54
+  B, clubs shuffled in every added column, production kept (12 shuffles)           -0.37 range -0.61 to -0.10
+  both shuffled, pooled (12 shuffles)                                             +28.76 range +16.65 to +36.57
+  A shuffled + real B (12 shuffles)                                               +27.58 range +15.73 to +36.71
+  real A + B shuffled (12 shuffles)                                                -1.44 range -1.55 to -1.37
+  production re-levelled: learned intercept, slope and draw, no new input          -0.64 [-0.84, -0.45]
+  A with every club equal, pooled with that                                       +13.83 [+12.02, +15.49]
+  production pooled with A-every-club-equal (pure shrinkage)                      +14.72 [+12.86, +16.43]
+  real A + re-levelled production                                                  -1.50 [-1.83, -1.18]
+
+5. RESULTS, every match with a result
+  2024-25  n  670  log loss new 0.9705 production 0.9711  diff -0.0007 week [-0.0051, +0.0038] month [-0.0048, +0.0033]  chance < 0 61%  sign-flip p 0.78  Brier diff -0.0005 [-0.0032, +0.0022]
+  2026     n  317  log loss new 1.0485 production 1.0479  diff +0.0006 week [-0.0055, +0.0071] month [-0.0050, +0.0065]  chance < 0 43%  sign-flip p 0.86  Brier diff +0.0011 [-0.0030, +0.0053]
+  2024-26  n  987  log loss new 0.9955 production 0.9958  diff -0.0003 week [-0.0039, +0.0034] month [-0.0036, +0.0030]  chance < 0 56%  sign-flip p 0.89  Brier diff +0.0000 [-0.0022, +0.0022]
+  per-match sd of the difference 0.0603, week-clustered 0.0585
+  matches for 80% power at 5%: observed, 2024-26                        effect -0.00026   401,483 matches, 1181 seasons of 340
+  matches for 80% power at 5%: implied by the 2026 KL gain              effect -0.00102    25,777 matches, 76 seasons of 340
+  matches for 80% power at 5%: implied by the held-out 2024-25 KL gain  effect -0.00239     4,712 matches, 14 seasons of 340
+  matches for 80% power at 5%: implied by the naive KL gain             effect -0.00224     5,355 matches, 16 seasons of 340
+  yardstick: Pinnacle's own close v production on results, 775 matches: -0.0114 [-0.0224, -0.0010]; new v production there -0.0009
+  reliability 2024-26: n, mean price, how often it happened, gap in standard errors
+    home production mean 0.454 v 0.461  avg gap 0.015  slope 1.15+-0.11 | 0.00-0.30: 167 0.233 0.228 (-0.2) | 0.30-0.40: 204 0.350 0.333 (-0.5) | 0.40-0.50: 222 0.446 0.446 (-0.0) | 0.50-0.60: 198 0.547 0.556 (+0.2) | 0.60-1.00: 196 0.667 0.714 (+1.4)
+    home new        mean 0.453 v 0.461  avg gap 0.020  slope 1.10+-0.11 | 0.00-0.30: 187 0.240 0.230 (-0.3) | 0.30-0.40: 206 0.353 0.335 (-0.6) | 0.40-0.50: 217 0.446 0.484 (+1.1) | 0.50-0.60: 183 0.550 0.552 (+0.1) | 0.60-1.00: 194 0.679 0.706 (+0.8)
+    draw production mean 0.244 v 0.253  avg gap 0.013  slope 1.87+-0.55 | 0.00-0.20:  67 0.180 0.149 (-0.7) | 0.20-0.23: 170 0.218 0.218 (+0.0) | 0.23-0.26: 485 0.247 0.260 (+0.6) | 0.26-0.29: 254 0.271 0.287 (+0.6) | 0.29-1.00:  11 0.295 0.364 (+0.5)
+    draw new        mean 0.248 v 0.253  avg gap 0.019  slope 1.27+-0.43 | 0.00-0.20:  91 0.166 0.154 (-0.3) | 0.20-0.23: 126 0.217 0.238 (+0.6) | 0.23-0.26: 270 0.247 0.226 (-0.8) | 0.26-0.29: 500 0.271 0.290 (+1.0)
+    away production mean 0.302 v 0.286  avg gap 0.023  slope 1.03+-0.12 | 0.00-0.15: 144 0.113 0.104 (-0.3) | 0.15-0.25: 240 0.199 0.183 (-0.6) | 0.25-0.35: 260 0.301 0.312 (+0.4) | 0.35-0.45: 188 0.398 0.324 (-2.1) | 0.45-1.00: 155 0.519 0.523 (+0.1)
+    away new        mean 0.299 v 0.286  avg gap 0.016  slope 1.04+-0.12 | 0.00-0.15: 128 0.111 0.102 (-0.4) | 0.15-0.25: 271 0.198 0.188 (-0.4) | 0.25-0.35: 253 0.301 0.296 (-0.2) | 0.35-0.45: 186 0.397 0.344 (-1.5) | 0.45-1.00: 149 0.521 0.530 (+0.2)

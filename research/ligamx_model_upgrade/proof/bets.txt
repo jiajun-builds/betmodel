@@ -1,0 +1,354 @@
+
+######## 2024-25: 269 matches with an opener and a usable close (of 670 priced); tournaments {'Clausura 2024': 98, 'Apertura 2024': 72, 'Apertura 2025': 99}
+  betano archive: 269 openers, mean margin 5.1%
+  no-skill yardstick, every side of every match at the best price: CLV -5.9%
+
+1. CLV by size of gap
+ NEW, any side
+  gap 0%-3%                  n  46  CLV  -2.7% [ -5.8%, +0.3%]  median  -1.0%  positive  41%  w/o best  -3.4%  P&L   -8.8u  odds 2.76
+  gap 3%-5%                  n  27  CLV  +1.9% [ -1.8%, +5.1%]  median  +2.9%  positive  56%  w/o best  +1.3%  P&L   +1.7u  odds 2.85
+  gap 5%-10%                 n  52  CLV  +6.3% [ +3.4%, +9.6%]  median  +6.0%  positive  67%  w/o best  +5.8%  P&L   +6.2u  odds 3.06
+  gap 10%-20%                n  45  CLV +12.8% [ +8.2%,+17.3%]  median +13.3%  positive  80%  w/o best +11.5%  P&L  +13.6u  odds 3.22
+  gap 20%+                   n  37  CLV +25.5% [+18.6%,+33.3%]  median +25.2%  positive  95%  w/o best +24.3%  P&L   +5.2u  odds 3.68
+  cumulative > 0%            n 207  CLV  +8.6% [ +6.6%,+10.6%]  median  +5.9%  positive  68%  w/o best  +8.3%  P&L  +17.9u  odds 3.11
+  cumulative > 3%            n 161  CLV +11.8% [ +9.4%,+14.2%]  median  +9.3%  positive  75%  w/o best +11.4%  P&L  +26.7u  odds 3.21
+  cumulative > 5%            n 134  CLV +13.8% [+10.8%,+17.0%]  median +11.2%  positive  79%  w/o best +13.4%  P&L  +25.0u  odds 3.28
+  cumulative > 10%           n  82  CLV +18.5% [+14.2%,+22.8%]  median +17.9%  positive  87%  w/o best +17.9%  P&L  +18.9u  odds 3.43
+  cumulative > 15%           n  55  CLV +21.3% [+16.2%,+26.5%]  median +20.3%  positive  93%  w/o best +20.5%  P&L  +15.6u  odds 3.45
+ PRODUCTION, any side
+  gap 0%-3%                  n  41  CLV  -2.7% [ -6.0%, +0.5%]  median  -1.9%  positive  41%  w/o best  -3.6%  P&L   -4.5u  odds 3.23
+  gap 3%-5%                  n  31  CLV  -0.6% [ -3.3%, +2.2%]  median  -1.1%  positive  42%  w/o best  -1.1%  P&L   +3.8u  odds 2.65
+  gap 5%-10%                 n  53  CLV  +0.6% [ -3.8%, +5.3%]  median  +1.4%  positive  55%  w/o best  +0.0%  P&L   -5.6u  odds 2.93
+  gap 10%-20%                n  52  CLV +10.3% [ +5.9%,+15.4%]  median +11.5%  positive  73%  w/o best  +9.2%  P&L  +11.4u  odds 3.10
+  gap 20%+                   n  39  CLV +21.5% [+15.9%,+28.0%]  median +20.4%  positive  90%  w/o best +20.4%  P&L   -1.5u  odds 3.72
+  cumulative > 0%            n 216  CLV  +5.9% [ +3.6%, +8.4%]  median  +4.9%  positive  61%  w/o best  +5.6%  P&L   +3.5u  odds 3.13
+  cumulative > 3%            n 175  CLV  +7.9% [ +5.0%,+11.1%]  median  +7.2%  positive  66%  w/o best  +7.6%  P&L   +8.1u  odds 3.11
+  cumulative > 5%            n 144  CLV  +9.8% [ +6.4%,+13.2%]  median  +9.7%  positive  71%  w/o best  +9.4%  P&L   +4.2u  odds 3.20
+  cumulative > 10%           n  91  CLV +15.1% [+11.8%,+18.6%]  median +14.7%  positive  80%  w/o best +14.5%  P&L   +9.8u  odds 3.36
+  cumulative > 15%           n  58  CLV +19.0% [+14.5%,+24.2%]  median +17.6%  positive  88%  w/o best +18.1%  P&L   +3.9u  odds 3.61
+ NEW minus PRODUCTION, any side: same threshold, then the same number of bets (each model's largest gaps)
+  > 0%                       new  +8.6% (n207) production  +5.9% (n216)  difference  +2.7 pts [+1.3,+4.1]
+  > 3%                       new +11.8% (n161) production  +7.9% (n175)  difference  +3.9 pts [+1.7,+6.3]
+  > 5%                       new +13.8% (n134) production  +9.8% (n144)  difference  +4.0 pts [+1.8,+6.7]
+  > 10%                      new +18.5% (n82) production +15.1% (n91)  difference  +3.4 pts [+1.0,+6.3]
+  > 15%                      new +21.3% (n55) production +19.0% (n58)  difference  +2.4 pts [+0.3,+5.0]
+  top 20                     new +32.0% (n20) production +26.8% (n20)  difference  +5.2 pts [+0.1,+11.2]
+  top 50                     new +21.8% (n50) production +20.1% (n50)  difference  +1.7 pts [-0.3,+3.9]
+  top 100                    new +17.0% (n100) production +14.2% (n100)  difference  +2.8 pts [+0.6,+5.2]
+ NEW, home/away only
+  gap 0%-3%                  n  39  CLV  -1.8% [ -5.2%, +1.5%]  median  -0.4%  positive  44%  w/o best  -2.5%  P&L   -5.7u  odds 2.55
+  gap 3%-5%                  n  25  CLV  +1.8% [ -2.1%, +5.3%]  median  +2.9%  positive  56%  w/o best  +1.1%  P&L   -0.0u  odds 2.76
+  gap 5%-10%                 n  50  CLV  +6.4% [ +3.5%, +9.8%]  median  +6.0%  positive  68%  w/o best  +5.9%  P&L   +4.2u  odds 3.02
+  gap 10%-20%                n  44  CLV +13.0% [ +8.3%,+17.4%]  median +13.9%  positive  80%  w/o best +11.7%  P&L  +14.6u  odds 3.17
+  gap 20%+                   n  37  CLV +25.5% [+18.6%,+33.3%]  median +25.2%  positive  95%  w/o best +24.3%  P&L   +5.2u  odds 3.68
+  cumulative > 0%            n 195  CLV  +9.3% [ +7.3%,+11.4%]  median  +6.5%  positive  69%  w/o best  +9.0%  P&L  +18.4u  odds 3.05
+  cumulative > 3%            n 156  CLV +12.1% [ +9.6%,+14.5%]  median  +9.8%  positive  76%  w/o best +11.7%  P&L  +24.1u  odds 3.18
+  cumulative > 5%            n 131  CLV +14.0% [+11.0%,+17.2%]  median +12.0%  positive  79%  w/o best +13.6%  P&L  +24.1u  odds 3.26
+  cumulative > 10%           n  81  CLV +18.7% [+14.3%,+22.9%]  median +18.2%  positive  86%  w/o best +18.1%  P&L  +19.9u  odds 3.40
+  cumulative > 15%           n  55  CLV +21.3% [+16.2%,+26.5%]  median +20.3%  positive  93%  w/o best +20.5%  P&L  +15.6u  odds 3.45
+ PRODUCTION, home/away only
+  gap 0%-3%                  n  35  CLV  -1.4% [ -4.3%, +1.9%]  median  -1.7%  positive  46%  w/o best  -2.4%  P&L   -6.2u  odds 2.96
+  gap 3%-5%                  n  30  CLV  -0.4% [ -3.2%, +2.6%]  median  -1.1%  positive  43%  w/o best  -0.9%  P&L   +4.9u  odds 2.60
+  gap 5%-10%                 n  46  CLV  +2.5% [ -1.8%, +7.5%]  median  +2.7%  positive  59%  w/o best  +1.9%  P&L   +1.4u  odds 2.66
+  gap 10%-20%                n  53  CLV +10.8% [ +6.0%,+16.2%]  median +10.5%  positive  72%  w/o best  +9.6%  P&L  +18.0u  odds 3.28
+  gap 20%+                   n  38  CLV +21.9% [+16.2%,+28.6%]  median +21.0%  positive  89%  w/o best +20.8%  P&L   -0.5u  odds 3.67
+  cumulative > 0%            n 202  CLV  +7.2% [ +4.9%, +9.7%]  median  +5.0%  positive  63%  w/o best  +6.9%  P&L  +17.5u  odds 3.06
+  cumulative > 3%            n 167  CLV  +9.0% [ +6.1%,+12.2%]  median  +7.9%  positive  67%  w/o best  +8.7%  P&L  +23.7u  odds 3.08
+  cumulative > 5%            n 137  CLV +11.1% [ +7.8%,+14.4%]  median +10.1%  positive  72%  w/o best +10.7%  P&L  +18.8u  odds 3.18
+  cumulative > 10%           n  91  CLV +15.4% [+12.0%,+19.1%]  median +14.7%  positive  79%  w/o best +14.8%  P&L  +17.4u  odds 3.44
+  cumulative > 15%           n  57  CLV +19.2% [+14.7%,+24.5%]  median +18.2%  positive  88%  w/o best +18.3%  P&L   +4.9u  odds 3.58
+ NEW minus PRODUCTION, home/away only: same threshold, then the same number of bets (each model's largest gaps)
+  > 0%                       new  +9.3% (n195) production  +7.2% (n202)  difference  +2.1 pts [+0.8,+3.4]
+  > 3%                       new +12.1% (n156) production  +9.0% (n167)  difference  +3.0 pts [+1.2,+5.2]
+  > 5%                       new +14.0% (n131) production +11.1% (n137)  difference  +2.9 pts [+1.0,+5.1]
+  > 10%                      new +18.7% (n81) production +15.4% (n91)  difference  +3.3 pts [+1.0,+5.8]
+  > 15%                      new +21.3% (n55) production +19.2% (n57)  difference  +2.1 pts [+0.0,+4.7]
+  top 20                     new +32.0% (n20) production +26.8% (n20)  difference  +5.2 pts [+0.1,+11.2]
+  top 50                     new +21.8% (n50) production +20.4% (n50)  difference  +1.4 pts [-0.5,+3.5]
+  top 100                    new +17.0% (n100) production +14.3% (n100)  difference  +2.8 pts [+0.5,+5.1]
+
+2. CLV regressed on the predicted gap, every match's best side
+  new                        n 269  slope +0.85 [+0.67,+1.06]  CLV at gap 0 -1.2%  r +0.59  gap where line crosses 0: +1.4%
+  production                 n 269  slope +0.80 [+0.65,+0.99]  CLV at gap 0 -3.4%  r +0.53  gap where line crosses 0: +4.2%
+  new, gap > 0               n 207  slope +0.86 [+0.67,+1.10]  CLV at gap 0 -1.3%  r +0.58  gap where line crosses 0: +1.5%
+  production, gap > 0        n 216  slope +0.82 [+0.66,+1.02]  CLV at gap 0 -3.7%  r +0.52  gap where line crosses 0: +4.5%
+  new, home/away             n 269  slope +0.81 [+0.64,+0.99]  CLV at gap 0 -0.3%  r +0.56  gap where line crosses 0: +0.4%
+  production, home/away      n 269  slope +0.72 [+0.57,+0.89]  CLV at gap 0 -1.0%  r +0.49  gap where line crosses 0: +1.4%
+
+3. Agreement: same match and side
+  >0% both                   n 170  CLV  +9.8% [ +7.5%,+12.5%]  median  +8.0%  positive  71%  w/o best  +9.5%  P&L  +13.9u  odds 3.07
+  >0% only new               n  37  CLV  +2.8% [ -1.2%, +8.4%]  median  +0.3%  positive  51%  w/o best  +1.0%  P&L   +4.0u  odds 3.30
+  >0% only production        n  46  CLV  -8.5% [-12.6%, -5.2%]  median  -7.5%  positive  24%  w/o best  -9.2%  P&L  -10.4u  odds 3.35
+  >5% both                   n 113  CLV +14.5% [+11.1%,+17.9%]  median +13.3%  positive  81%  w/o best +14.0%  P&L  +14.8u  odds 3.18
+  >5% only new               n  21  CLV +10.1% [ +3.7%,+18.6%]  median  +5.8%  positive  71%  w/o best  +7.2%  P&L  +10.2u  odds 3.84
+  >5% only production        n  31  CLV  -7.3% [-13.5%, -2.2%]  median  -8.2%  positive  35%  w/o best  -8.3%  P&L  -10.6u  odds 3.29
+  >10% both                  n  71  CLV +18.5% [+14.2%,+23.0%]  median +17.5%  positive  87%  w/o best +17.8%  P&L  +19.1u  odds 3.40
+  >10% only new              n  11  CLV +18.7% [ +9.0%,+32.0%]  median +18.6%  positive  82%  w/o best +13.7%  P&L   -0.2u  odds 3.62
+  >10% only production       n  20  CLV  +3.2% [ -2.3%, +9.7%]  median  +4.0%  positive  55%  w/o best  +2.2%  P&L   -9.2u  odds 3.25
+
+4. Splits
+ new, gap > 0%
+  betano                     n 207  CLV  +8.6% [ +6.6%,+10.6%]  median  +5.9%  positive  68%  w/o best  +8.3%  P&L  +17.9u  odds 3.11
+  odds under 2               n  47  CLV  +6.0% [ +2.9%, +9.1%]  median  +5.5%  positive  74%  w/o best  +5.5%  P&L   +4.8u  odds 1.71
+  odds 2-4                   n 122  CLV  +9.9% [ +7.2%,+12.8%]  median  +6.8%  positive  66%  w/o best  +9.5%  P&L  +16.5u  odds 2.82
+  odds over 4                n  38  CLV  +7.4% [ +1.4%,+14.5%]  median  +5.7%  positive  66%  w/o best  +5.8%  P&L   -3.5u  odds 5.78
+  home                       n  94  CLV +10.1% [ +7.0%,+13.2%]  median  +8.0%  positive  76%  w/o best  +9.5%  P&L  +10.1u  odds 2.30
+  draw                       n  13  CLV  -3.2% [ -8.2%, +1.3%]  median  -2.0%  positive  38%  w/o best  -4.1%  P&L   -1.5u  odds 4.19
+  away                       n 100  CLV  +8.6% [ +5.7%,+11.6%]  median  +5.3%  positive  64%  w/o best  +8.0%  P&L   +9.3u  odds 3.73
+  Clausura 2024              n  74  CLV  +8.2% [ +4.9%,+11.7%]  median  +8.2%  positive  66%  w/o best  +7.5%  P&L   +1.3u  odds 3.08
+  Apertura 2024              n  57  CLV +10.0% [ +5.8%,+14.2%]  median  +5.9%  positive  72%  w/o best  +9.0%  P&L   -3.9u  odds 3.09
+  Apertura 2025              n  76  CLV  +7.9% [ +5.2%,+10.7%]  median  +4.6%  positive  66%  w/o best  +7.0%  P&L  +20.4u  odds 3.15
+ new, gap > 5%
+  betano                     n 134  CLV +13.8% [+10.8%,+17.0%]  median +11.2%  positive  79%  w/o best +13.4%  P&L  +25.0u  odds 3.28
+  odds under 2               n  24  CLV +10.9% [ +5.9%,+15.7%]  median  +9.1%  positive  92%  w/o best +10.1%  P&L   +6.6u  odds 1.75
+  odds 2-4                   n  84  CLV +14.0% [+10.4%,+17.6%]  median +12.3%  positive  74%  w/o best +13.4%  P&L  +14.9u  odds 2.82
+  odds over 4                n  26  CLV +15.6% [ +7.9%,+24.5%]  median +10.5%  positive  85%  w/o best +13.4%  P&L   +3.5u  odds 6.21
+  home                       n  64  CLV +14.8% [+11.4%,+18.5%]  median +12.6%  positive  88%  w/o best +14.1%  P&L   +2.9u  odds 2.40
+  draw                       n   3  CLV  +3.4% [ -1.3%, +7.1%]  median  +4.3%  positive  67%  w/o best  +1.5%  P&L   +1.0u  odds 4.50
+  away                       n  67  CLV +13.2% [ +9.1%,+17.3%]  median +10.5%  positive  72%  w/o best +12.4%  P&L  +21.2u  odds 4.07
+  Clausura 2024              n  48  CLV +14.1% [+10.1%,+18.4%]  median +12.6%  positive  83%  w/o best +13.2%  P&L   +1.1u  odds 3.17
+  Apertura 2024              n  36  CLV +17.2% [+11.2%,+23.7%]  median +16.4%  positive  83%  w/o best +15.7%  P&L   +0.4u  odds 3.26
+  Apertura 2025              n  50  CLV +11.0% [ +6.2%,+15.8%]  median  +6.0%  positive  72%  w/o best  +9.9%  P&L  +23.5u  odds 3.41
+ production, gap > 0%
+  betano                     n 216  CLV  +5.9% [ +3.6%, +8.4%]  median  +4.9%  positive  61%  w/o best  +5.6%  P&L   +3.5u  odds 3.13
+  odds under 2               n  43  CLV  +5.3% [ +1.8%, +8.6%]  median  +4.7%  positive  67%  w/o best  +4.8%  P&L   +7.6u  odds 1.77
+  odds 2-4                   n 128  CLV  +7.7% [ +4.6%,+10.7%]  median  +5.1%  positive  61%  w/o best  +7.2%  P&L  +16.5u  odds 2.79
+  odds over 4                n  45  CLV  +1.4% [ -4.1%, +7.9%]  median  +4.3%  positive  56%  w/o best  -0.1%  P&L  -20.5u  odds 5.40
+  home                       n  96  CLV  +8.7% [ +5.4%,+12.0%]  median  +7.5%  positive  72%  w/o best  +8.1%  P&L   +7.1u  odds 2.37
+  draw                       n  19  CLV  -7.2% [-12.7%, -1.8%]  median  -8.1%  positive  32%  w/o best  -8.8%  P&L  -11.3u  odds 4.68
+  away                       n 101  CLV  +5.7% [ +2.4%, +9.1%]  median  +2.0%  positive  56%  w/o best  +5.1%  P&L   +7.8u  odds 3.56
+  Clausura 2024              n  83  CLV  +5.9% [ +2.7%, +9.2%]  median  +7.2%  positive  63%  w/o best  +5.3%  P&L   -1.9u  odds 3.09
+  Apertura 2024              n  56  CLV  +8.7% [ +2.4%,+15.0%]  median  +5.2%  positive  68%  w/o best  +7.7%  P&L   -3.7u  odds 3.17
+  Apertura 2025              n  77  CLV  +3.9% [ +0.5%, +7.1%]  median  +1.4%  positive  55%  w/o best  +3.1%  P&L   +9.1u  odds 3.15
+ production, gap > 5%
+  betano                     n 144  CLV  +9.8% [ +6.4%,+13.2%]  median  +9.7%  positive  71%  w/o best  +9.4%  P&L   +4.2u  odds 3.20
+  odds under 2               n  21  CLV  +9.5% [ +2.9%,+15.1%]  median  +9.3%  positive  86%  w/o best  +8.4%  P&L   +1.8u  odds 1.78
+  odds 2-4                   n  92  CLV +10.5% [ +6.4%,+14.4%]  median +10.2%  positive  67%  w/o best  +9.9%  P&L   +8.9u  odds 2.77
+  odds over 4                n  31  CLV  +7.9% [ +1.0%,+16.1%]  median  +9.0%  positive  71%  w/o best  +5.9%  P&L   -6.5u  odds 5.47
+  home                       n  69  CLV +11.5% [ +6.8%,+16.0%]  median +10.1%  positive  78%  w/o best +10.7%  P&L   +3.1u  odds 2.46
+  draw                       n   9  CLV  -6.5% [-15.7%, +3.1%]  median  -8.2%  positive  44%  w/o best -10.0%  P&L   -9.0u  odds 4.88
+  away                       n  66  CLV +10.2% [ +5.5%,+14.6%]  median +10.2%  positive  67%  w/o best  +9.3%  P&L  +10.1u  odds 3.75
+  Clausura 2024              n  53  CLV  +9.0% [ +4.0%,+13.6%]  median +10.3%  positive  70%  w/o best  +8.0%  P&L   +4.2u  odds 3.15
+  Apertura 2024              n  39  CLV +13.4% [ +5.4%,+21.1%]  median +14.5%  positive  74%  w/o best +12.0%  P&L   -9.1u  odds 3.22
+  Apertura 2025              n  52  CLV  +7.9% [ +2.5%,+13.0%]  median  +6.3%  positive  69%  w/o best  +6.8%  P&L   +9.1u  odds 3.25
+
+######## 2026: 142 matches with an opener and a usable close (of 317 priced); tournaments {'Clausura 2026': 23, 'Apertura 2026': 119}
+  betano archive: 29 openers, mean margin 5.3%
+  betano captured live: 7 openers, mean margin 8.5%
+  duel captured live: 113 openers, mean margin 4.3%
+  no-skill yardstick, every side of every match at the best price: CLV -5.0%
+
+1. CLV by size of gap
+ NEW, any side
+  gap 0%-3%                  n  41  CLV  -4.2% [ -8.8%, +1.4%]  median  -3.4%  positive  27%  w/o best  -5.5%  P&L  -14.4u  odds 3.23
+  gap 3%-5%                  n   9  CLV  -2.6% [-11.0%, +8.8%]  median  -3.8%  positive  44%  w/o best  -6.5%  P&L   +2.8u  odds 4.23
+  gap 5%-10%                 n  25  CLV  -7.2% [-16.0%, +1.3%]  median  -7.0%  positive  36%  w/o best  -8.9%  P&L   -6.2u  odds 2.94
+  gap 10%-20%                n  14  CLV  +0.6% [ -6.4%, +6.5%]  median  +2.0%  positive  64%  w/o best  -0.7%  P&L   +4.6u  odds 3.17
+  gap 20%+                   n   5  CLV +31.0% [ +2.9%,+70.5%]  median +21.4%  positive  80%  w/o best +12.0%  P&L   -5.0u  odds 3.89
+  cumulative > 0%            n  94  CLV  -2.3% [ -6.9%, +3.3%]  median  -3.4%  positive  39%  w/o best  -3.4%  P&L  -18.3u  odds 3.28
+  cumulative > 3%            n  53  CLV  -0.8% [ -7.1%, +6.7%]  median  -1.9%  positive  49%  w/o best  -2.8%  P&L   -3.9u  odds 3.31
+  cumulative > 5%            n  44  CLV  -0.4% [ -7.8%, +8.2%]  median  -0.8%  positive  50%  w/o best  -2.9%  P&L   -6.6u  odds 3.12
+  cumulative > 10%           n  19  CLV  +8.6% [ -1.6%,+20.5%]  median  +2.3%  positive  68%  w/o best  +3.1%  P&L   -0.4u  odds 3.36
+  cumulative > 15%           n  12  CLV +13.9% [ -0.4%,+29.0%]  median  +6.5%  positive  75%  w/o best  +5.5%  P&L   -3.6u  odds 3.39
+ PRODUCTION, any side
+  gap 0%-3%                  n  26  CLV  -4.3% [ -9.2%, +1.7%]  median  -3.1%  positive  31%  w/o best  -6.5%  P&L  -10.1u  odds 2.94
+  gap 3%-5%                  n  20  CLV  -8.8% [-15.1%, -2.6%]  median  -8.8%  positive  30%  w/o best -10.4%  P&L   -9.3u  odds 3.00
+  gap 5%-10%                 n  32  CLV  -5.6% [-11.2%, +0.4%]  median  -8.7%  positive  38%  w/o best  -6.6%  P&L   +4.0u  odds 3.04
+  gap 10%-20%                n  19  CLV  +2.8% [ -5.2%,+10.4%]  median  +2.3%  positive  63%  w/o best  +1.3%  P&L  -10.2u  odds 3.08
+  gap 20%+                   n   6  CLV +20.1% [ -5.6%,+56.7%]  median  +1.2%  positive  67%  w/o best  +2.8%  P&L   -6.0u  odds 4.64
+  cumulative > 0%            n 103  CLV  -2.8% [ -6.5%, +1.6%]  median  -3.8%  positive  41%  w/o best  -3.9%  P&L  -31.6u  odds 3.11
+  cumulative > 3%            n  77  CLV  -2.4% [ -6.9%, +3.0%]  median  -5.1%  positive  44%  w/o best  -3.8%  P&L  -21.5u  odds 3.17
+  cumulative > 5%            n  57  CLV  -0.1% [ -6.0%, +7.5%]  median  -3.2%  positive  49%  w/o best  -2.0%  P&L  -12.2u  odds 3.22
+  cumulative > 10%           n  25  CLV  +6.9% [ -2.5%,+18.2%]  median  +1.7%  positive  64%  w/o best  +2.8%  P&L  -16.2u  odds 3.46
+  cumulative > 15%           n  14  CLV  +7.7% [ -7.3%,+28.3%]  median  +2.0%  positive  64%  w/o best  +0.0%  P&L  -11.5u  odds 3.66
+ NEW minus PRODUCTION, any side: same threshold, then the same number of bets (each model's largest gaps)
+  > 0%                       new  -2.3% (n94) production  -2.8% (n103)  difference  +0.6 pts [-1.9,+3.5]
+  > 3%                       new  -0.8% (n53) production  -2.4% (n77)  difference  +1.6 pts [-2.6,+5.8]
+  > 5%                       new  -0.4% (n44) production  -0.1% (n57)  difference  -0.3 pts [-4.6,+3.7]
+  > 10%                      new  +8.6% (n19) production  +6.9% (n25)  difference  +1.6 pts [-3.4,+6.6]
+  > 15%                      new +13.9% (n12) production  +7.7% (n14)  difference  +6.3 pts [-4.5,+16.4]
+  top 20                     new  +8.3% (n20) production  +7.0% (n20)  difference  +1.2 pts [-4.3,+6.2]
+  top 50                     new  -1.0% (n50) production  +0.9% (n50)  difference  -1.9 pts [-6.2,+2.0]
+  top 100                    new  -2.7% (n100) production  -2.6% (n100)  difference  -0.1 pts [-2.5,+2.4]
+ NEW, home/away only
+  gap 0%-3%                  n  30  CLV  -3.8% [-10.6%, +3.8%]  median  -3.2%  positive  37%  w/o best  -5.6%  P&L  -13.9u  odds 2.89
+  gap 3%-5%                  n   6  CLV  +1.3% [-10.2%,+18.1%]  median  +2.3%  positive  67%  w/o best  -4.2%  P&L   +5.8u  odds 3.98
+  gap 5%-10%                 n  22  CLV  -7.6% [-17.1%, +2.2%]  median  -7.3%  positive  41%  w/o best  -9.5%  P&L   -7.9u  odds 2.85
+  gap 10%-20%                n  13  CLV  +1.4% [ -5.7%, +7.1%]  median  +1.7%  positive  69%  w/o best  +0.1%  P&L   -4.8u  odds 3.09
+  gap 20%+                   n   5  CLV +31.0% [ +2.9%,+70.5%]  median +21.4%  positive  80%  w/o best +12.0%  P&L   -5.0u  odds 3.89
+  cumulative > 0%            n  76  CLV  -1.3% [ -6.5%, +5.4%]  median  -0.7%  positive  49%  w/o best  -2.8%  P&L  -25.9u  odds 3.06
+  cumulative > 3%            n  46  CLV  +0.3% [ -7.0%, +8.3%]  median  +0.9%  positive  57%  w/o best  -2.1%  P&L  -12.0u  odds 3.18
+  cumulative > 5%            n  40  CLV  +0.1% [ -8.1%, +9.2%]  median  +0.9%  positive  55%  w/o best  -2.6%  P&L  -17.7u  odds 3.06
+  cumulative > 10%           n  18  CLV  +9.6% [ -0.9%,+22.0%]  median  +2.0%  positive  72%  w/o best  +3.9%  P&L   -9.8u  odds 3.31
+  cumulative > 15%           n  11  CLV +14.6% [ -1.4%,+30.3%]  median  +6.0%  positive  73%  w/o best  +5.3%  P&L   -7.4u  odds 3.26
+ PRODUCTION, home/away only
+  gap 0%-3%                  n  24  CLV  -4.4% [ -9.9%, +1.8%]  median  -2.5%  positive  33%  w/o best  -6.8%  P&L   -8.1u  odds 2.91
+  gap 3%-5%                  n  17  CLV  -8.8% [-16.5%, -1.8%]  median  -8.7%  positive  29%  w/o best -10.7%  P&L  -11.9u  odds 2.69
+  gap 5%-10%                 n  31  CLV  -5.4% [-11.1%, +0.4%]  median  -8.3%  positive  39%  w/o best  -6.4%  P&L   +4.9u  odds 2.97
+  gap 10%-20%                n  19  CLV  +2.8% [ -5.2%,+10.4%]  median  +2.3%  positive  63%  w/o best  +1.3%  P&L  -10.2u  odds 3.08
+  gap 20%+                   n   6  CLV +20.1% [ -5.6%,+56.7%]  median  +1.2%  positive  67%  w/o best  +2.8%  P&L   -6.0u  odds 4.64
+  cumulative > 0%            n  97  CLV  -2.6% [ -6.3%, +2.0%]  median  -3.8%  positive  42%  w/o best  -3.7%  P&L  -31.2u  odds 3.03
+  cumulative > 3%            n  73  CLV  -2.0% [ -6.6%, +3.5%]  median  -3.8%  positive  45%  w/o best  -3.5%  P&L  -23.1u  odds 3.07
+  cumulative > 5%            n  56  CLV  +0.1% [ -5.7%, +7.7%]  median  -1.3%  positive  50%  w/o best  -1.8%  P&L  -11.2u  odds 3.19
+  cumulative > 10%           n  25  CLV  +6.9% [ -2.5%,+18.2%]  median  +1.7%  positive  64%  w/o best  +2.8%  P&L  -16.2u  odds 3.46
+  cumulative > 15%           n  14  CLV  +7.7% [ -7.3%,+28.3%]  median  +2.0%  positive  64%  w/o best  +0.0%  P&L  -11.5u  odds 3.66
+ NEW minus PRODUCTION, home/away only: same threshold, then the same number of bets (each model's largest gaps)
+  > 0%                       new  -1.3% (n76) production  -2.6% (n97)  difference  +1.2 pts [-1.7,+4.6]
+  > 3%                       new  +0.3% (n46) production  -2.0% (n73)  difference  +2.2 pts [-2.7,+7.0]
+  > 5%                       new  +0.1% (n40) production  +0.1% (n56)  difference  -0.0 pts [-4.8,+4.7]
+  > 10%                      new  +9.6% (n18) production  +6.9% (n25)  difference  +2.7 pts [-3.3,+10.0]
+  > 15%                      new +14.6% (n11) production  +7.7% (n14)  difference  +6.9 pts [-4.0,+17.5]
+  top 20                     new  +7.4% (n20) production  +7.0% (n20)  difference  +0.4 pts [-7.1,+7.9]
+  top 50                     new  -0.5% (n50) production  +0.6% (n50)  difference  -1.2 pts [-5.1,+2.3]
+  top 100                    new  -3.1% (n100) production  -2.7% (n100)  difference  -0.4 pts [-2.4,+1.5]
+
+2. CLV regressed on the predicted gap, every match's best side
+  new                        n 142  slope +0.95 [+0.05,+1.24]  CLV at gap 0 -7.6%  r +0.48  gap where line crosses 0: +7.9%
+  production                 n 142  slope +0.86 [+0.15,+1.30]  CLV at gap 0 -9.8%  r +0.43  gap where line crosses 0: +11.3%
+  new, gap > 0               n  94  slope +1.10 [+0.05,+1.33]  CLV at gap 0 -10.0%  r +0.52  gap where line crosses 0: +9.0%
+  production, gap > 0        n 103  slope +0.88 [-0.05,+1.38]  CLV at gap 0 -10.2%  r +0.47  gap where line crosses 0: +11.5%
+  new, home/away             n 142  slope +0.86 [+0.00,+1.16]  CLV at gap 0 -5.8%  r +0.43  gap where line crosses 0: +6.8%
+  production, home/away      n 142  slope +0.91 [+0.25,+1.33]  CLV at gap 0 -10.5%  r +0.45  gap where line crosses 0: +11.5%
+
+3. Agreement: same match and side
+  >0% both                   n  65  CLV  -0.3% [ -5.8%, +6.5%]  median  -3.2%  positive  45%  w/o best  -2.0%  P&L  -23.7u  odds 2.98
+  >0% only new               n  29  CLV  -6.6% [-12.6%, +0.5%]  median  -3.4%  positive  28%  w/o best  -8.0%  P&L   +5.5u  odds 3.94
+  >0% only production        n  38  CLV  -7.2% [-11.0%, -3.2%]  median  -9.0%  positive  34%  w/o best  -8.0%  P&L   -7.9u  odds 3.33
+  >5% both                   n  32  CLV  +1.3% [ -7.3%,+11.4%]  median  -2.0%  positive  50%  w/o best  -2.1%  P&L  -15.1u  odds 3.06
+  >5% only new               n  12  CLV  -4.9% [-19.6%, +6.2%]  median  -0.8%  positive  50%  w/o best  -8.2%  P&L   +8.5u  odds 3.29
+  >5% only production        n  25  CLV  -1.9% [ -7.4%, +5.0%]  median  -3.2%  positive  48%  w/o best  -3.1%  P&L   +2.9u  odds 3.44
+  >10% both                  n  15  CLV +11.8% [ -1.0%,+25.9%]  median  +6.0%  positive  73%  w/o best  +5.1%  P&L  -12.5u  odds 3.18
+  >10% only new              n   4  CLV  -3.7% [-11.7%, +4.1%]  median  -2.9%  positive  50%  w/o best  -7.3%  P&L  +12.1u  odds 4.03
+  >10% only production       n  10  CLV  -0.5% [-13.4%,+11.4%]  median  -1.3%  positive  50%  w/o best  -3.7%  P&L   -3.7u  odds 3.86
+
+4. Splits
+ new, gap > 0%
+  betano                     n  17  CLV  -0.5% [-13.9%,+11.2%]  median  +1.1%  positive  59%  w/o best  -2.5%  P&L   +7.1u  odds 2.77
+  duel                       n  77  CLV  -2.7% [ -7.5%, +3.8%]  median  -3.8%  positive  35%  w/o best  -4.1%  P&L  -25.4u  odds 3.39
+  odds under 2               n  17  CLV  -1.8% [ -7.1%, +2.7%]  median  -0.6%  positive  47%  w/o best  -2.8%  P&L   -7.4u  odds 1.76
+  odds 2-4                   n  55  CLV  -2.1% [ -7.8%, +3.3%]  median  -2.7%  positive  44%  w/o best  -2.7%  P&L  -15.4u  odds 2.99
+  odds over 4                n  22  CLV  -3.1% [-14.7%,+14.1%]  median  -8.8%  positive  23%  w/o best  -8.3%  P&L   +4.6u  odds 5.17
+  home                       n  35  CLV  -1.7% [ -7.3%, +3.3%]  median  -0.6%  positive  49%  w/o best  -2.7%  P&L   -7.5u  odds 2.48
+  draw                       n  25  CLV  -8.0% [-12.2%, -2.6%]  median  -4.8%  positive  12%  w/o best  -9.0%  P&L   +2.6u  odds 4.35
+  away                       n  34  CLV  +1.4% [ -7.5%,+12.3%]  median  -1.4%  positive  50%  w/o best  -1.8%  P&L  -13.4u  odds 3.31
+  betano archive             n  17  CLV  -0.5% [-13.9%,+11.2%]  median  +1.1%  positive  59%  w/o best  -2.5%  P&L   +7.1u  odds 2.77
+  duel captured live         n  77  CLV  -2.7% [ -7.5%, +3.8%]  median  -3.8%  positive  35%  w/o best  -4.1%  P&L  -25.4u  odds 3.39
+  Clausura 2026              n  13  CLV  +5.9% [ +0.1%,+16.9%]  median  +6.2%  positive  62%  w/o best  +3.8%  P&L   +9.7u  odds 3.02
+  Apertura 2026              n  81  CLV  -3.6% [ -8.7%, +2.8%]  median  -3.8%  positive  36%  w/o best  -5.0%  P&L  -27.9u  odds 3.32
+ new, gap > 5%
+  betano                     n  10  CLV  -5.4% [-22.9%,+16.5%]  median  +0.8%  positive  60%  w/o best  -9.6%  P&L   -1.1u  odds 2.63
+  duel                       n  34  CLV  +1.1% [ -6.1%,+10.9%]  median  -3.5%  positive  47%  w/o best  -2.1%  P&L   -5.5u  odds 3.26
+  odds under 2               n   9  CLV  -2.9% [-12.0%, +4.7%]  median  +2.3%  positive  67%  w/o best  -4.8%  P&L   -4.7u  odds 1.73
+  odds 2-4                   n  24  CLV  -0.7% [-10.5%, +8.3%]  median  +1.4%  positive  58%  w/o best  -2.1%  P&L   -6.1u  odds 2.74
+  odds over 4                n  11  CLV  +2.3% [-12.1%,+27.7%]  median  -7.0%  positive  18%  w/o best  -8.1%  P&L   +4.1u  odds 5.07
+  home                       n  23  CLV  -1.3% [ -9.7%, +6.3%]  median  +1.1%  positive  61%  w/o best  -2.8%  P&L   -7.0u  odds 2.63
+  draw                       n   6  CLV  -7.6% [-15.6%, -2.1%]  median  -9.7%  positive  17%  w/o best -10.5%  P&L   +9.1u  odds 4.82
+  away                       n  15  CLV  +3.8% [-12.2%,+20.2%]  median  -5.1%  positive  47%  w/o best  -3.6%  P&L   -8.8u  odds 3.19
+  betano archive             n  10  CLV  -5.4% [-22.9%,+16.5%]  median  +0.8%  positive  60%  w/o best  -9.6%  P&L   -1.1u  odds 2.63
+  duel captured live         n  34  CLV  +1.1% [ -6.1%,+10.9%]  median  -3.5%  positive  47%  w/o best  -2.1%  P&L   -5.5u  odds 3.26
+  Clausura 2026              n   6  CLV  +5.2% [ -8.6%,+27.3%]  median  +7.3%  positive  67%  w/o best  -0.2%  P&L   +1.5u  odds 3.08
+  Apertura 2026              n  38  CLV  -1.3% [ -9.6%, +8.1%]  median  -3.5%  positive  47%  w/o best  -4.2%  P&L   -8.1u  odds 3.13
+ production, gap > 0%
+  betano                     n  21  CLV  +0.8% [ -5.0%, +7.9%]  median  +1.1%  positive  62%  w/o best  -0.6%  P&L   +3.2u  odds 2.86
+  duel                       n  82  CLV  -3.8% [ -7.8%, +1.5%]  median  -6.1%  positive  35%  w/o best  -5.1%  P&L  -34.8u  odds 3.17
+  odds under 2               n  20  CLV  -3.4% [ -7.8%, +0.8%]  median  -1.0%  positive  40%  w/o best  -4.2%  P&L   -7.7u  odds 1.73
+  odds 2-4                   n  63  CLV  -2.5% [ -7.3%, +1.7%]  median  -2.6%  positive  46%  w/o best  -3.0%  P&L  -18.5u  odds 2.80
+  odds over 4                n  20  CLV  -3.3% [-14.7%,+15.0%]  median -12.0%  positive  25%  w/o best  -9.1%  P&L   -5.5u  odds 5.47
+  home                       n  48  CLV  -1.7% [ -4.3%, +1.2%]  median  -1.0%  positive  44%  w/o best  -2.4%  P&L  -11.0u  odds 2.41
+  draw                       n   7  CLV  -9.7% [-15.7%, -3.5%]  median -10.0%  positive  14%  w/o best -11.3%  P&L   -1.4u  odds 4.85
+  away                       n  48  CLV  -3.0% [ -9.5%, +5.2%]  median  -6.0%  positive  42%  w/o best  -5.3%  P&L  -19.3u  odds 3.56
+  betano archive             n  21  CLV  +0.8% [ -5.0%, +7.9%]  median  +1.1%  positive  62%  w/o best  -0.6%  P&L   +3.2u  odds 2.86
+  duel captured live         n  82  CLV  -3.8% [ -7.8%, +1.5%]  median  -6.1%  positive  35%  w/o best  -5.1%  P&L  -34.8u  odds 3.17
+  Clausura 2026              n  17  CLV  +1.8% [ -3.5%,+10.9%]  median  +1.1%  positive  59%  w/o best  +0.1%  P&L   +4.2u  odds 3.13
+  Apertura 2026              n  86  CLV  -3.8% [ -7.8%, +1.4%]  median  -5.5%  positive  37%  w/o best  -5.1%  P&L  -35.8u  odds 3.11
+ production, gap > 5%
+  betano                     n  12  CLV  +4.6% [ -3.9%,+14.4%]  median  +7.1%  positive  75%  w/o best  +2.5%  P&L   +6.8u  odds 2.65
+  duel                       n  45  CLV  -1.4% [ -8.4%, +7.7%]  median  -5.8%  positive  42%  w/o best  -3.8%  P&L  -19.0u  odds 3.38
+  odds under 2               n   8  CLV  -5.2% [-15.3%, +2.4%]  median  -1.8%  positive  50%  w/o best  -7.1%  P&L   -3.5u  odds 1.73
+  odds 2-4                   n  37  CLV  +1.1% [ -5.3%, +7.1%]  median  +1.7%  positive  57%  w/o best  +0.3%  P&L   -5.6u  odds 2.87
+  odds over 4                n  12  CLV  -0.5% [-14.0%,+27.1%]  median -10.5%  positive  25%  w/o best -10.3%  P&L   -3.1u  odds 5.33
+  home                       n  25  CLV  +1.8% [ -2.0%, +7.1%]  median  +2.4%  positive  60%  w/o best  +0.7%  P&L   -2.1u  odds 2.74
+  draw                       n   1  CLV -12.4%
+  away                       n  31  CLV  -1.3% [-10.7%, +9.6%]  median  -7.0%  positive  42%  w/o best  -4.9%  P&L   -9.1u  odds 3.55
+  betano archive             n  12  CLV  +4.6% [ -3.9%,+14.4%]  median  +7.1%  positive  75%  w/o best  +2.5%  P&L   +6.8u  odds 2.65
+  duel captured live         n  45  CLV  -1.4% [ -8.4%, +7.7%]  median  -5.8%  positive  42%  w/o best  -3.8%  P&L  -19.0u  odds 3.38
+  Clausura 2026              n   9  CLV  +7.7% [ +0.3%,+23.4%]  median +10.4%  positive  78%  w/o best  +5.1%  P&L   +6.8u  odds 2.97
+  Apertura 2026              n  48  CLV  -1.6% [ -8.6%, +6.8%]  median  -5.5%  positive  44%  w/o best  -3.9%  P&L  -19.0u  odds 3.27
+
+######## 5. 2024-25 with archived Betano prices cut to an 8.4% margin
+ NEW, any side
+  cumulative > 0%            n 158  CLV  +8.6% [ +6.2%,+11.0%]  median  +6.0%  positive  69%  w/o best  +8.2%  P&L  +21.7u  odds 3.12
+  cumulative > 3%            n 117  CLV +11.9% [ +8.8%,+15.0%]  median  +9.5%  positive  75%  w/o best +11.4%  P&L  +15.4u  odds 3.26
+  cumulative > 5%            n  99  CLV +13.4% [ +9.9%,+17.2%]  median +12.9%  positive  79%  w/o best +12.9%  P&L  +18.9u  odds 3.36
+  cumulative > 10%           n  62  CLV +16.3% [+12.0%,+21.1%]  median +15.5%  positive  87%  w/o best +15.6%  P&L  +14.2u  odds 3.32
+  cumulative > 15%           n  41  CLV +20.1% [+14.2%,+26.6%]  median +16.5%  positive  93%  w/o best +19.0%  P&L   +3.2u  odds 3.59
+ PRODUCTION, any side
+  cumulative > 0%            n 173  CLV  +4.8% [ +1.9%, +7.9%]  median  +3.6%  positive  60%  w/o best  +4.4%  P&L   +2.0u  odds 3.00
+  cumulative > 3%            n 126  CLV  +7.6% [ +4.2%,+11.0%]  median  +6.5%  positive  67%  w/o best  +7.2%  P&L  +10.3u  odds 3.13
+  cumulative > 5%            n 108  CLV  +9.3% [ +6.0%,+12.7%]  median  +7.2%  positive  69%  w/o best  +8.8%  P&L   +7.2u  odds 3.17
+  cumulative > 10%           n  71  CLV +14.4% [+10.7%,+18.3%]  median +13.3%  positive  82%  w/o best +13.7%  P&L   +0.6u  odds 3.46
+  cumulative > 15%           n  45  CLV +16.2% [+11.4%,+21.6%]  median +13.3%  positive  84%  w/o best +15.2%  P&L   -4.6u  odds 3.56
+ NEW minus PRODUCTION, any side: same threshold, then the same number of bets (each model's largest gaps)
+  > 0%                       new  +8.6% (n158) production  +4.8% (n173)  difference  +3.8 pts [+1.6,+6.3]
+  > 3%                       new +11.9% (n117) production  +7.6% (n126)  difference  +4.3 pts [+2.0,+7.0]
+  > 5%                       new +13.4% (n99) production  +9.3% (n108)  difference  +4.2 pts [+2.0,+6.8]
+  > 10%                      new +16.3% (n62) production +14.4% (n71)  difference  +1.9 pts [-0.5,+4.7]
+  > 15%                      new +20.1% (n41) production +16.2% (n45)  difference  +3.9 pts [+1.1,+7.5]
+  top 20                     new +27.9% (n20) production +23.3% (n20)  difference  +4.6 pts [-0.9,+10.7]
+  top 50                     new +18.5% (n50) production +16.4% (n50)  difference  +2.1 pts [+0.0,+4.5]
+  top 100                    new +13.3% (n100) production +10.6% (n100)  difference  +2.7 pts [+0.8,+5.0]
+ NEW, home/away only
+  cumulative > 0%            n 153  CLV  +8.8% [ +6.4%,+11.3%]  median  +6.4%  positive  69%  w/o best  +8.4%  P&L  +19.2u  odds 3.08
+  cumulative > 3%            n 115  CLV +12.0% [ +8.9%,+15.2%]  median +10.5%  positive  75%  w/o best +11.6%  P&L  +17.4u  odds 3.24
+  cumulative > 5%            n  98  CLV +13.6% [+10.0%,+17.3%]  median +13.1%  positive  79%  w/o best +13.1%  P&L  +19.9u  odds 3.34
+  cumulative > 10%           n  61  CLV +16.6% [+12.2%,+21.1%]  median +15.9%  positive  87%  w/o best +15.8%  P&L  +15.2u  odds 3.28
+  cumulative > 15%           n  41  CLV +20.1% [+14.2%,+26.6%]  median +16.5%  positive  93%  w/o best +19.0%  P&L   +3.2u  odds 3.59
+ PRODUCTION, home/away only
+  cumulative > 0%            n 165  CLV  +5.8% [ +3.0%, +8.9%]  median  +4.6%  positive  61%  w/o best  +5.5%  P&L  +17.4u  odds 2.97
+  cumulative > 3%            n 121  CLV  +8.5% [ +5.4%,+11.9%]  median  +7.1%  positive  67%  w/o best  +8.1%  P&L  +22.7u  odds 3.13
+  cumulative > 5%            n 105  CLV +10.0% [ +6.6%,+13.6%]  median  +8.6%  positive  70%  w/o best  +9.5%  P&L  +17.7u  odds 3.19
+  cumulative > 10%           n  69  CLV +14.5% [+10.6%,+18.5%]  median +13.3%  positive  81%  w/o best +13.8%  P&L   +2.6u  odds 3.40
+  cumulative > 15%           n  44  CLV +16.5% [+11.6%,+22.0%]  median +14.9%  positive  84%  w/o best +15.5%  P&L   -3.6u  odds 3.52
+ NEW minus PRODUCTION, home/away only: same threshold, then the same number of bets (each model's largest gaps)
+  > 0%                       new  +8.8% (n153) production  +5.8% (n165)  difference  +3.0 pts [+1.1,+5.1]
+  > 3%                       new +12.0% (n115) production  +8.5% (n121)  difference  +3.5 pts [+1.7,+5.6]
+  > 5%                       new +13.6% (n98) production +10.0% (n105)  difference  +3.5 pts [+1.4,+5.9]
+  > 10%                      new +16.6% (n61) production +14.5% (n69)  difference  +2.0 pts [-0.5,+4.8]
+  > 15%                      new +20.1% (n41) production +16.5% (n44)  difference  +3.6 pts [+0.8,+7.1]
+  top 20                     new +27.9% (n20) production +23.3% (n20)  difference  +4.6 pts [-0.9,+10.7]
+  top 50                     new +18.5% (n50) production +16.7% (n50)  difference  +1.8 pts [-0.2,+4.2]
+  top 100                    new +13.4% (n100) production +10.7% (n100)  difference  +2.7 pts [+0.7,+5.0]
+  new                        n 269  slope +0.84 [+0.67,+1.05]  CLV at gap 0 -1.6%  r +0.58  gap where line crosses 0: +1.9%
+  prod                       n 269  slope +0.80 [+0.65,+0.99]  CLV at gap 0 -3.8%  r +0.53  gap where line crosses 0: +4.8%
+
+######## 6. Walk-forward threshold: best total CLV over all earlier tournaments, scored on the next
+
+ prices as stored
+ new
+  Apertura 2024: >3%         n  41  CLV +14.4% [ +9.3%,+19.3%]  median +14.1%  positive  78%  w/o best +13.1%  P&L   -0.8u  odds 3.22  (earlier total +6.98u)
+  Apertura 2025: >5%         n  50  CLV +11.0% [ +6.2%,+15.8%]  median  +6.0%  positive  72%  w/o best  +9.9%  P&L  +23.5u  odds 3.41  (earlier total +12.94u)
+  Clausura 2026: >3%         n   7  CLV  +8.5% [ -0.0%,+27.3%]  median +13.5%  positive  71%  w/o best  +4.6%  P&L   +3.6u  odds 3.08  (earlier total +18.98u)
+  Apertura 2026: >3%         n  46  CLV  -2.2% [ -9.6%, +6.0%]  median  -4.5%  positive  46%  w/o best  -4.6%  P&L   -7.4u  odds 3.34  (earlier total +19.58u)
+  all tournaments scored     n 144  CLV  +7.7% [ +3.6%,+11.6%]  median  +4.5%  positive  65%  w/o best  +7.0%  P&L  +18.9u  odds 3.32
+ prod
+  Apertura 2024: >10%        n  28  CLV +16.9% [+10.2%,+25.7%]  median +14.9%  positive  82%  w/o best +15.0%  P&L   -6.3u  odds 3.28  (earlier total +5.32u)
+  Apertura 2025: >10%        n  26  CLV +14.3% [ +8.9%,+19.2%]  median +16.6%  positive  73%  w/o best +12.4%  P&L  +13.1u  odds 3.69  (earlier total +10.03u)
+  Clausura 2026: >5%         n   9  CLV  +7.7% [ +0.3%,+23.4%]  median +10.4%  positive  78%  w/o best  +5.1%  P&L   +6.8u  odds 2.97  (earlier total +14.07u)
+  Apertura 2026: >5%         n  48  CLV  -1.6% [ -8.6%, +6.8%]  median  -5.5%  positive  44%  w/o best  -3.9%  P&L  -19.0u  odds 3.27  (earlier total +14.77u)
+  all tournaments scored     n 111  CLV  +7.6% [ +2.5%,+12.9%]  median  +4.4%  positive  63%  w/o best  +6.7%  P&L   -5.4u  odds 3.35
+  walk-forward               new  +7.7% (n144) production  +7.6% (n111)  difference  +0.1 pts [-2.6,+2.4]
+
+ prices cut to 8.4% (archived Betano, both periods)
+ new
+  Apertura 2024: >0%         n  40  CLV +10.8% [ +5.9%,+15.7%]  median  +9.6%  positive  70%  w/o best  +9.5%  P&L   -1.1u  odds 3.12  (earlier total +4.98u)
+  Apertura 2025: >3%         n  40  CLV +10.5% [ +5.8%,+15.4%]  median  +5.1%  positive  65%  w/o best  +9.2%  P&L  +13.4u  odds 3.58  (earlier total +9.69u)
+  Clausura 2026: >3%         n   6  CLV  +2.3% [-11.1%,+24.4%]  median  +4.1%  positive  50%  w/o best  -3.1%  P&L   +1.3u  odds 2.99  (earlier total +13.90u)
+  Apertura 2026: >3%         n  45  CLV  -2.4% [-10.1%, +6.3%]  median  -5.1%  positive  44%  w/o best  -4.9%  P&L   -6.5u  odds 3.37  (earlier total +14.04u)
+  all tournaments scored     n 131  CLV  +5.8% [ +1.7%,+10.0%]  median  +2.4%  positive  59%  w/o best  +5.0%  P&L   +7.2u  odds 3.34
+ prod
+  Apertura 2024: >10%        n  23  CLV +14.8% [ +6.7%,+23.7%]  median +11.6%  positive  74%  w/o best +12.6%  P&L   -5.8u  odds 3.43  (earlier total +4.16u)
+  Apertura 2025: >10%        n  18  CLV +14.7% [+10.2%,+19.1%]  median +13.9%  positive  72%  w/o best +12.1%  P&L   +4.3u  odds 4.00  (earlier total +7.57u)
+  Clausura 2026: >10%        n   2  CLV  +0.9%  (earlier total +10.21u)
+  Apertura 2026: >5%         n  45  CLV  -1.4% [ -8.4%, +7.7%]  median  -5.8%  positive  42%  w/o best  -3.8%  P&L  -19.0u  odds 3.38  (earlier total +10.36u)
+  all tournaments scored     n  88  CLV  +6.2% [ +0.5%,+12.1%]  median  +1.7%  positive  57%  w/o best  +5.0%  P&L  -22.5u  odds 3.53
+  walk-forward               new  +5.8% (n131) production  +6.2% (n88)  difference  -0.4 pts [-4.3,+2.8]

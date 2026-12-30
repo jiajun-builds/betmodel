@@ -134,3 +134,6 @@ than 20. Why the first test failed is D57.
 **Corrected 2026-12-23.** Three of the 79 openers were later than the true one (D59 in
 `docs/DECISIONS.md`). Without them, 76 candidates: **T1 fails**, slope +1.483 [-0.222,
 +2.079]; T2 is 5 bets, +0.264 [+0.014, +0.650]; T3 still has no bar. The decision is the same.
+
+**Note, 2026-12-30, before any match of the sample.** Production's 1X2 is now the ensemble (D63).
+Nothing above changes: this test is scored on the recipe it names, with `model.ensemble` off.

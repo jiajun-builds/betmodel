@@ -5,7 +5,7 @@ rewritten later, so an old entry can describe a rule that has since been replace
 that happened, an italic line under its heading names the entry that replaced it. The
 early entries were written during the merge, against its frozen pre-merge output.
 
-## In force today (2026-12-23)
+## In force today (2026-12-30)
 
 Check `leagues/*.yml` before relying on a number here: the YAML is what runs.
 
@@ -21,6 +21,7 @@ Check `leagues/*.yml` before relying on a number here: the YAML is what runs.
 | model decay `xi` | 0.004 | 0.0015 | D34, D40 |
 | target blend, xG / goals | 0.7 / 0.3 | 0.5 / 0.5 | D41 |
 | auxiliary evidence | China League One at 0.5 | none | D42 |
+| published 1X2 | the fit with its team offset | the ensemble: a state-space rating and a learned correction, averaged | D63 |
 | bet books polled | 1xBet and Duel, 10 min, 21 days out | Duel, 10 min (nine soonest every 5), 21 days out | D55, D60 |
 | Pinnacle openers from | The Odds API, hourly, 8 days out | PinnAPI, 20 min, 21 days out; The Odds API as fallback, prices only | D49, D61 |
 | Pinnacle closes from | The Odds API | The Odds API | D49 |
@@ -2678,3 +2679,57 @@ proven Pinnacle opener. The one exception is the draw, which has a number even w
 `allow_draw` is off, at the owner's request: it is there to compare a price with, and it
 still cannot fire. Draws have no evidence of their own (D34). It needs no bet-book price, so it is there
 as soon as Pinnacle opens. `schema` stays 1: the field is an addition.
+
+## D63 — Liga MX's 1X2 is an average of two models. It is closer to the close; it has not been shown to bet better.
+
+**Decided 2026-12-30.** The owner asked for a model whose own fair odds, set before seeing any
+price for the match, are more accurate. `model.ensemble` replaces the published 1X2 for Liga MX
+with the equal logarithmic pool of two views (`models/ensemble.py`):
+
+- **a state-space rating**: one strength per club that drifts daily and loosens when a tournament
+  starts, read from past closes, xG and goals, each with its own noise;
+- **a learned correction**: the old model's home share, moved by a ridge regression fitted each
+  month on what separated it from past closes a week ahead.
+
+Neither reads a price of the match being priced. The old fit and its team offset still run and are
+an input. Every setting is in `leagues/ligamx.yml`. CSL is unchanged, byte for byte.
+
+**Evidence.** Distance to Pinnacle's no-vig close (KL x1000, lower is better), frozen at least a
+week before kickoff, difference with a 95% interval by match week:
+
+| sample | matches | new | old | difference |
+|---|---|---|---|---|
+| Liga MX 2024-25, where it was chosen | 623 | 8.05 | 10.29 | -2.24 [-2.61, -1.87] |
+| Liga MX 2026, opened once | 152 | 13.64 | 14.66 | -1.02 [-2.19, +0.56] |
+| CSL 2024-26, settings unchanged, never tuned on | 681 | 21.34 | 23.88 | -2.54 [-3.67, -1.49] |
+
+- It was picked from 233 configurations and 7 pools. Repeating the pick with each tournament held
+  out gives -2.39 against -2.42, so little of the gain is the picking. About 29% of it is
+  recalibration that needs no new information.
+- **Results show no gain**: log loss -0.0003 [-0.0039, +0.0034] on 987 matches. One this small
+  would take thousands of matches to see.
+- **2026 alone does not confirm it**, and is weaker than the seasons before (p 0.06).
+
+**It does not bet better in 2026.** Best stored opener above the model's fair odds, one bet a match,
+CLV against the close:
+
+| gap | 2024-25 new / old | 2026 new / old |
+|---|---|---|
+| above 0 | +8.6% (207) / +5.9% | **-2.3%** [-6.9, +3.3] (94) / -2.8% |
+| above 5% | +13.8% (134) / +9.8% | **-0.4%** [-7.8, +8.2] (44) / -0.1% |
+| above 10% | +18.5% (82) / +15.1% | +8.6% [-1.6, +20.5] (19) / +6.9% |
+
+2024-25 is the data it was chosen on and is all archived Betano; 2026 is mostly Duel. "Any price above
+fair" lost. So **the league stays paused with Telegram off**, and `ev_min` and the calibration do
+not move. The 0.38 pool weight was set for the old model and has not been re-tested for this one;
+in CSL, once pooled with the opener, the two models are level (-0.18 [-0.50, +0.14]).
+
+**The forward test is unaffected.** `research/ligamx_threshold/PLAN.md` fixes the old recipe by name
+and is scored on it. This model has no registered test of its own.
+
+**Known limits.** A knockout tie found between refreshes is priced as a regular round until the next
+one (2% at most). A blank round is a regular round. A club missing from `ensemble.locations` is priced
+with no travel or altitude and logs a warning; its odds can be out by up to 15%. Where a view cannot
+price, the old model stands in and the stage says so. To go back: `model.ensemble.enabled: false`.
+
+Code and outputs: `research/ligamx_model_upgrade/` (`BRIEF.md`, `proof/`, `parity.py`).
