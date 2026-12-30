@@ -1,0 +1,101 @@
+openers {'csl': 713, 'ligamx': 146} | model cannot price {'csl': 11, 'ligamx': 1}
+  csl: 702 scored, 2024-03-01 to 2026-11-08, proof {'archive': 605, 'window': 53, 'observed': 27, 'none': 17}, median lead 7d
+  ligamx: 145 scored, 2026-07-16 to 2026-12-13, proof {'observed': 87, 'window': 32, 'archive': 26}, median lead 6d
+
+=== Liga MX ===
+1. RESULTS, log loss
+  PRIMARY                              n 145  model 1.0858  opener 1.0748  diff +0.0111 [-0.0080, +0.0329]  closer on 41%  not separated
+     smallest true gap this sample would catch 8 times in 10: 0.0296
+  Brier                                n 145  model 0.6578  opener 0.6489  diff +0.0089 [-0.0050, +0.0253]  closer on 41%  not separated
+  opener no-vig multiplicative         n 145  model 1.0858  opener 1.0712  diff +0.0147 [-0.0038, +0.0356]  closer on 43%  not separated
+  model priced on match day            n 145  model 1.0859  opener 1.0748  diff +0.0111 [-0.0075, +0.0327]  closer on 42%  not separated
+  old model                            n 145  model 1.0847  opener 1.0748  diff +0.0100 [-0.0086, +0.0292]  closer on 39%  not separated
+     yardsticks: plain league rates 1.0922 | on the 129 with a close: close 1.0618, opener 1.0667, model 1.0814
+    Apertura 2026                      n 145  model 1.0858  opener 1.0748  diff +0.0111 [-0.0080, +0.0329]  closer on 41%  not separated
+    observed openers only              n  87  model 1.0874  opener 1.0760  diff +0.0114 [-0.0047, +0.0351]  closer on 40%  not separated
+2. BEST MIX on results: -0.35 model, 1.35 opener; model weight 95% [-1.67, 1.38]
+3. DISTANCE TO THE CLOSE, KL x1000
+  model v opener                       n 129  model 12.14  opener 7.98  diff +4.16 [+0.56, +9.15]  closer on 41%  PINNACLE better
+  match day v opener                   n 129  model 11.73  opener 7.98  diff +3.75 [+0.24, +8.77]  closer on 42%  PINNACLE better
+  0.38 model, 0.62 opener v opener     n 129  model 7.93  opener 7.98  diff -0.05 [-1.08, +0.87]  closer on 52%  not separated
+4. WHERE THEY DISAGREE: the side the model lifts most above the opener
+     model 0%-5% higher  n  37  opener said 0.317  model said 0.327  happened 0.270  happened minus opener -0.047 [-0.195, +0.124]  close moved toward the model by +2.2%
+     model 5%-10% higher  n  46  opener said 0.297  model said 0.319  happened 0.109  happened minus opener -0.188 [-0.262, -0.084]  close moved toward the model by +3.0%
+     model 10%-20% higher  n  46  opener said 0.254  model said 0.292  happened 0.261  happened minus opener +0.007 [-0.112, +0.108]  close moved toward the model by +3.4%
+     model 20%-up higher  n  16  opener said 0.196  model said 0.275  happened 0.312  happened minus opener +0.117 [-0.143, +0.428]  close moved toward the model by +11.2%
+     model 10%-up higher  n  62  opener said 0.239  model said 0.287  happened 0.274  happened minus opener +0.035 [-0.096, +0.155]  close moved toward the model by +5.4%
+
+=== CSL ===
+1. RESULTS, log loss
+  PRIMARY                              n 702  model 0.9584  opener 0.9575  diff +0.0010 [-0.0061, +0.0077]  closer on 51%  not separated
+     smallest true gap this sample would catch 8 times in 10: 0.0099
+  Brier                                n 702  model 0.5689  opener 0.5681  diff +0.0008 [-0.0036, +0.0053]  closer on 49%  not separated
+  opener no-vig multiplicative         n 702  model 0.9584  opener 0.9593  diff -0.0009 [-0.0084, +0.0067]  closer on 55%  not separated
+  model priced on match day            n 702  model 0.9554  opener 0.9575  diff -0.0020 [-0.0093, +0.0051]  closer on 51%  not separated
+  old model                            n 702  model 0.9638  opener 0.9575  diff +0.0064 [-0.0038, +0.0158]  closer on 48%  not separated
+     yardsticks: plain league rates 1.0619 | on the 676 with a close: close 0.9236, opener 0.9534, model 0.9546
+    2024                               n 236  model 0.9134  opener 0.9092  diff +0.0041 [-0.0060, +0.0146]  closer on 57%  not separated
+    2025                               n 234  model 0.9314  opener 0.9381  diff -0.0066 [-0.0192, +0.0061]  closer on 49%  not separated
+    2026                               n 232  model 1.0314  opener 1.0261  diff +0.0054 [-0.0080, +0.0179]  closer on 47%  not separated
+2. BEST MIX on results: 0.42 model, 0.58 opener; model weight 95% [-0.12, 1.07]
+3. DISTANCE TO THE CLOSE, KL x1000
+  model v opener                       n 676  model 21.07  opener 20.58  diff +0.49 [-1.40, +2.32]  closer on 47%  not separated
+  match day v opener                   n 676  model 18.47  opener 20.58  diff -2.10 [-4.08, -0.19]  closer on 50%  MODEL better
+  0.38 model, 0.62 opener v opener     n 676  model 19.42  opener 20.58  diff -1.16 [-1.90, -0.49]  closer on 54%  MODEL better
+4. WHERE THEY DISAGREE: the side the model lifts most above the opener
+     model 0%-5% higher  n 184  opener said 0.407  model said 0.420  happened 0.424  happened minus opener +0.017 [-0.040, +0.068]  close moved toward the model by +2.1%
+     model 5%-10% higher  n 231  opener said 0.353  model said 0.379  happened 0.359  happened minus opener +0.006 [-0.050, +0.063]  close moved toward the model by +1.3%
+     model 10%-20% higher  n 187  opener said 0.297  model said 0.339  happened 0.321  happened minus opener +0.024 [-0.037, +0.093]  close moved toward the model by +8.7%
+     model 20%-up higher  n 100  opener said 0.205  model said 0.268  happened 0.230  happened minus opener +0.025 [-0.047, +0.105]  close moved toward the model by +22.4%
+     model 10%-up higher  n 287  opener said 0.265  model said 0.314  happened 0.289  happened minus opener +0.024 [-0.025, +0.080]  close moved toward the model by +13.6%
+
+=== both ===
+1. RESULTS, log loss
+  PRIMARY                              n 847  model 0.9802  opener 0.9775  diff +0.0027 [-0.0040, +0.0092]  closer on 49%  not separated
+     smallest true gap this sample would catch 8 times in 10: 0.0096
+  Brier                                n 847  model 0.5841  opener 0.5819  diff +0.0022 [-0.0023, +0.0067]  closer on 48%  not separated
+  opener no-vig multiplicative         n 847  model 0.9802  opener 0.9784  diff +0.0018 [-0.0052, +0.0091]  closer on 53%  not separated
+  model priced on match day            n 847  model 0.9778  opener 0.9775  diff +0.0002 [-0.0067, +0.0069]  closer on 49%  not separated
+  old model                            n 847  model 0.9845  opener 0.9775  diff +0.0070 [-0.0020, +0.0153]  closer on 47%  not separated
+     yardsticks: plain league rates 1.0693 | on the 805 with a close: close 0.9457, opener 0.9716, model 0.9749
+    observed openers only              n 114  model 1.0776  opener 1.0565  diff +0.0211 [+0.0029, +0.0421]  closer on 40%  PINNACLE better
+2. BEST MIX on results: 0.27 model, 0.73 opener; model weight 95% [-0.23, 0.86]
+3. DISTANCE TO THE CLOSE, KL x1000
+  model v opener                       n 805  model 19.64  opener 18.56  diff +1.08 [-0.62, +2.87]  closer on 46%  not separated
+  match day v opener                   n 805  model 17.39  opener 18.56  diff -1.17 [-2.97, +0.68]  closer on 49%  not separated
+  0.38 model, 0.62 opener v opener     n 805  model 17.58  opener 18.56  diff -0.99 [-1.62, -0.40]  closer on 53%  MODEL better
+4. WHERE THEY DISAGREE: the side the model lifts most above the opener
+     model 0%-5% higher  n 221  opener said 0.392  model said 0.404  happened 0.398  happened minus opener +0.006 [-0.048, +0.059]  close moved toward the model by +2.2%
+     model 5%-10% higher  n 277  opener said 0.344  model said 0.369  happened 0.318  happened minus opener -0.026 [-0.077, +0.025]  close moved toward the model by +1.6%
+     model 10%-20% higher  n 233  opener said 0.289  model said 0.329  happened 0.309  happened minus opener +0.020 [-0.034, +0.081]  close moved toward the model by +7.8%
+     model 20%-up higher  n 116  opener said 0.204  model said 0.269  happened 0.241  happened minus opener +0.038 [-0.035, +0.116]  close moved toward the model by +21.0%
+     model 10%-up higher  n 349  opener said 0.260  model said 0.309  happened 0.287  happened minus opener +0.026 [-0.020, +0.077]  close moved toward the model by +12.3%
+
+=== CHECKS ===
+A. scorer rebuilt by hand, straight from the csv
+  ligamx: rows 145 (expect 145), result agrees 100.0%, opener agrees with the table 100.0%, model-opener +0.0147 on 145
+  csl: rows 702 (expect 702), result agrees 100.0%, opener agrees with the table 100.0%, model-opener -0.0009 on 702
+B. odd openers: overround and distance to the close
+  ligamx: margin 0.035 to 0.073, median 0.060; opener and close differ by over 1.65x on 2 matches
+  csl: margin 0.032 to 0.117, median 0.074; opener and close differ by over 1.65x on 76 matches
+C. are a few matches driving it
+  Liga MX: mean +0.0111, without the 5 worst for the model +0.0003, without its 5 best +0.0206, sd a match 0.109
+    without matches that moved a lot   n 143  model 1.0809  opener 1.0671  diff +0.0138 [-0.0058, +0.0359]  closer on 41%  not separated
+  CSL: mean +0.0010, without the 5 worst for the model -0.0025, without its 5 best +0.0038, sd a match 0.107
+    without matches that moved a lot   n 626  model 0.9576  opener 0.9535  diff +0.0041 [-0.0036, +0.0114]  closer on 50%  not separated
+  both: mean +0.0027, without the 5 worst for the model -0.0004, without its 5 best +0.0051, sd a match 0.108
+    without matches that moved a lot   n 769  model 0.9805  opener 0.9746  diff +0.0059 [-0.0013, +0.0129]  closer on 48%  not separated
+D. does the close drift from the opener toward the model? slope of the move on the gap, home/away log odds
+  Liga MX              n 129  slope +0.16 [+0.00, +0.44]   without the biggest moves +0.03
+  CSL                  n 676  slope +0.44 [+0.27, +0.62]   without the biggest moves +0.13
+  CSL 2024             n 236  slope +0.33 [+0.09, +0.59]   without the biggest moves +0.12
+  CSL 2025             n 234  slope +0.69 [+0.41, +1.05]   without the biggest moves +0.24
+  CSL 2026             n 206  slope +0.32 [-0.02, +0.64]   without the biggest moves +0.02
+  CSL 2026 from July   n  81  slope -0.37 [-0.72, +0.00]   without the biggest moves -0.21
+E. controls: a scorer that works must see these
+  Liga MX: model of another match      n 145  model 1.1429  opener 1.0748  diff +0.0681 [+0.0078, +0.1330]  closer on 45%  PINNACLE better
+  Liga MX: the close as the model      n 129  model 1.0618  opener 1.0667  diff -0.0049 [-0.0298, +0.0164]  closer on 46%  not separated
+  CSL: model of another match          n 702  model 1.1753  opener 0.9575  diff +0.2178 [+0.1670, +0.2657]  closer on 40%  PINNACLE better
+  CSL: the close as the model          n 676  model 0.9236  opener 0.9534  diff -0.0298 [-0.0444, -0.0151]  closer on 58%  MODEL better
+  CSL from July 2026                   n 107  model 0.9983  opener 0.9833  diff +0.0150 [-0.0044, +0.0335]  closer on 47%  not separated
+  CSL, model 14 days ahead             n 700  model 0.9586  opener 0.9566  diff +0.0020 [-0.0054, +0.0089]  closer on 50%  not separated

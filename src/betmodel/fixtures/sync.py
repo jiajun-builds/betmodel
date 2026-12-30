@@ -326,6 +326,7 @@ def sync(
         history[KICKOFF_COLUMN] = pd.NA
     stats["stamped"] = 0
     stats["not_final"] = 0
+    stats["disagrees"] = 0
 
     by_pairing: dict[tuple[str, str], list[int]] = {}
     for position, row in history.iterrows():
@@ -358,6 +359,16 @@ def sync(
             history.at[position, "AG"] = match.away_goals
             history.at[position, "Res"] = match.result
             stats["updated"] += 1
+        elif (history.at[position, "HG"], history.at[position, "AG"], history.at[position, "Res"]) != (
+                match.home_goals, match.away_goals, match.result):
+            # Reported, not corrected: an awarded score or a provider's slip would
+            # overwrite a good result. Eight live scores sat here unseen for months (D65).
+            stats["disagrees"] += 1
+            log.warning("%s: %s v %s on %s is stored as %s-%s (%s) and the provider says %s-%s; "
+                        "check it by hand", league, match.home, match.away,
+                        history.at[position, "Date"], history.at[position, "HG"],
+                        history.at[position, "AG"], history.at[position, "Res"],
+                        match.home_goals, match.away_goals)
 
     upcoming = sorted(
         (m for m in matches if not m.played and m.kickoff > now),

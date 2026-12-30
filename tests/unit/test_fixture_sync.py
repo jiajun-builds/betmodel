@@ -13,7 +13,7 @@ import pandas as pd
 import pytest
 
 from betmodel import paths
-from betmodel.config import load_league
+from betmodel.config import available_leagues, load_league
 from betmodel.fixtures import sync
 
 
@@ -142,6 +142,26 @@ def test_a_result_already_recorded_is_never_overwritten(tmp_path, monkeypatch):
     _, path = _run(tmp_path, [_match(home_goals=9, away_goals=9), upcoming], monkeypatch)
     row = pd.read_csv(path).iloc[0]
     assert (row["HG"], row["AG"], row["Res"]) == (2.0, 1.0, "H")
+
+
+def test_a_stored_result_the_provider_contradicts_is_reported(tmp_path, monkeypatch, caplog):
+    """Never overwritten, so it must be said: live scores sat in the table for months."""
+    for row, count in ((_base_row(), 0), (_base_row(AG=2.0, Res="D"), 1), (_base_row(Res="D"), 1)):
+        caplog.clear()
+        stats, _ = _run(tmp_path, [_match()], monkeypatch, rows=[row], allow_empty_upcoming=True)
+        assert stats["disagrees"] == count
+        assert ("check it by hand" in caplog.text) == bool(count)
+
+
+@pytest.mark.parametrize("league", available_leagues())
+def test_every_stored_result_agrees_with_its_score(league):
+    """The result letter is a second copy of the score, and four had gone their own way."""
+    frame = pd.read_csv(paths.for_league(league).matches_csv, low_memory=False)
+    frame = frame[frame["HG"].notna() | frame["Res"].isin(["H", "D", "A"])]
+    lead = frame["HG"] - frame["AG"]
+    implied = lead.map(lambda x: "H" if x > 0 else "A" if x < 0 else "D" if x == 0 else "no score")
+    wrong = frame[implied != frame["Res"]]
+    assert wrong.empty, wrong[["Date", "Home", "Away", "HG", "AG", "Res"]].to_string()
 
 
 def test_no_row_is_ever_removed(tmp_path, monkeypatch):
