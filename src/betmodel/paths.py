@@ -187,6 +187,15 @@ class LeaguePaths:
         return os.path.join(self.root, "bet_requote.csv")
 
     @property
+    def bet_recheck_csv(self) -> str:
+        """Whether a bet book's opener was still there when the anchor landed (D66).
+
+        Append-only. Research reads it; the engine, the board and the alerts never do,
+        which is why it is not the file above.
+        """
+        return os.path.join(self.root, "bet_recheck.csv")
+
+    @property
     def close_report_csv(self) -> str:
         """Which kicked-off fixtures have already been reported on, and how.
 

@@ -2805,3 +2805,19 @@ too. The two agree on every row below that both cover.
 Corrected by hand, with the xG blend that depends on the goals. The sync still never overwrites a stored
 result; it now warns when the provider disagrees (`disagrees` in its log line), and a test fails if a
 result letter contradicts its score. `tests/golden/` keeps the old rows on purpose: it is frozen.
+
+## D66 — Pinnacle's opener is a check on the model's bets, not an ingredient. The live rule does not move.
+
+**Studied 2026-12-30** for Liga MX, in `research/opener_use/`; exploratory, on Apertura 2026.
+
+- **Once Pinnacle has opened, no mix with the model beats its price** as a forecast of the close: fitted weight
+  +0.61 [-0.77, +2.83] KL x1000 on 129 matches.
+- **Openers of other matches add almost nothing** to a match not yet opened: 0.12 of 6.8.
+- **The model's bets that the opener agrees with did better than those it rejects**: +18.2% (10) against -8.2% (11) at
+  a 5% gap. CSL does not show it. To be judged on Clausura 2027, in shadow.
+
+**A record-only re-check is on for Liga MX** (`odds.open.record_after_anchor`). When Pinnacle opens a match Duel had
+priced more than 5 minutes earlier, it asks Duel once more and writes the answer to `bet_recheck.csv`, with the sides still
+on offer. A price that has vanished is written as a blank, or the survival rate would flatter itself. Nothing that prices,
+publishes or alerts reads the file, and an error in it cannot fail a capture. It is the D51 request without D56's
+consequence. **Cost, replayed over the Apertura: 40 requests, 3 on the worst day**, of 500 a day; a blank is asked again for up to 30 minutes.

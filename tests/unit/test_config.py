@@ -83,6 +83,7 @@ def test_ligamx_bets_the_models_own_odds_live_on_trial():
     assert (c.signals.debias.enabled, c.signals.debias.anchor_book) == (False, "pinnacle")
     assert c.signals.max_price_age_hours == 3.0
     assert c.odds.open.requote_after_anchor is False
+    assert c.odds.open.record_after_anchor is True      # written down only (D66)
     assert c.signals.sides == ("home", "away")
     assert c.publish.validated is False and c.publish.caveat
     assert load_league("csl").signals.paused is False

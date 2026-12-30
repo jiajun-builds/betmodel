@@ -348,6 +348,9 @@ odds:
     # price Duel opened with, minutes after it opened. On, it would swap that price
     # for a later one when Pinnacle opens and could withdraw a bet already placed.
     requote_after_anchor: false
+    # The same question, only written down: is Duel's opener still there when Pinnacle
+    # opens? Goes to bet_recheck.csv, which no bet, alert or board reads. See D66.
+    record_after_anchor: true
 
 # The model's own fair odds against the price a book opens at, with no Pinnacle price in
 # between (D64, the owner's rule). A bet is a home or away price more than 10% above fair.

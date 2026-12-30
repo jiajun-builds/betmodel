@@ -652,8 +652,14 @@ class OpenConfig:
     #: Ask the bet books again when the anchor lands, and judge the edge on the
     #: answer instead of an opener that may be days old (D51, D56).
     requote_after_anchor: bool = False
+    #: The same question, only written down: nothing that prices, publishes or
+    #: alerts reads the answer (D66).
+    record_after_anchor: bool = False
 
     def __post_init__(self) -> None:
+        if self.requote_after_anchor and self.record_after_anchor:
+            raise ConfigError("odds.open: requote_after_anchor and record_after_anchor "
+                              "ask the same question; set one")
         if self.lookahead_days <= 0:
             raise ConfigError("odds.open.lookahead_days must be > 0")
         if self.max_requests <= 0:
@@ -665,6 +671,7 @@ class OpenConfig:
             lookahead_days=int(raw.get("lookahead_days", 21)),
             max_requests=int(raw.get("max_requests", 4)),
             requote_after_anchor=bool(raw.get("requote_after_anchor", False)),
+            record_after_anchor=bool(raw.get("record_after_anchor", False)),
         )
 
 

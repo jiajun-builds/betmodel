@@ -113,7 +113,14 @@ def _capture_opens(league: str, args) -> int:
     from betmodel.odds.requote import requote
 
     # After the capture has been written, so nothing it does can cost an opener.
-    log.info("%s: requote %s", league, requote(league, load_league(league), dry_run=args.dry_run))
+    config = load_league(league)
+    try:
+        log.info("%s: requote %s", league, requote(league, config, dry_run=args.dry_run))
+    except Exception:
+        # A record nobody bets on must never redden the tick that captures openers.
+        if not config.odds.open.record_after_anchor:
+            raise
+        log.exception("%s: the record-only re-check failed; the capture is unaffected", league)
     return 0
 
 
