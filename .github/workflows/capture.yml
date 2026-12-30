@@ -289,7 +289,17 @@ jobs:
           # could collide with: the next tick writes the same rows again.
           yield_on_conflict: "true"
 
-      # Only when a price actually landed. Republishing on an idle tick would
+      # A price is stored once, so a publish that failed after its commit was never
+      # tried again until the next new price. By then the bet is too old to
+      # announce (signals.max_price_age_hours), and nobody hears of it (D64).
+      - name: Is a republish owed from an earlier tick
+        id: owed
+        if: always() && !inputs.dry_run
+        continue-on-error: true
+        run: python scripts/republish_due.py ${{ steps.plan.outputs.league }}
+
+      # Only when a price actually landed, or one landed and was never published,
+      # or an alert was refused in the last few hours. Republishing on an idle tick would
       # rewrite the published tree several times an hour with an identical
       # payload and a fresh timestamp -- which gating on `appended` did, because a
       # refreshed unpriced sighting counts as appended and changes no signal.
@@ -305,14 +315,20 @@ jobs:
           && (steps.opens.outputs.priced == 'true'
               || steps.anchor.outputs.priced == 'true'
               || steps.closes.outputs.priced == 'true'
+              || steps.owed.outputs.due == 'true'
               || steps.plan.outputs.force != '')
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        # Every command runs whatever the one before did: one league's publish
+        # error must not swallow another's alert, because the commit below would
+        # still record that bet as announced.
         run: |
-          betmodel ${{ steps.plan.outputs.league }} publish
-          betmodel index
-          betmodel ${{ steps.plan.outputs.league }} notify
+          failed=0
+          betmodel ${{ steps.plan.outputs.league }} publish || failed=1
+          betmodel index || failed=1
+          betmodel ${{ steps.plan.outputs.league }} notify || failed=1
+          exit $failed
 
       - name: Commit the published tree
         if: >-
@@ -320,6 +336,7 @@ jobs:
           && (steps.opens.outputs.priced == 'true'
               || steps.anchor.outputs.priced == 'true'
               || steps.closes.outputs.priced == 'true'
+              || steps.owed.outputs.due == 'true'
               || steps.plan.outputs.force != '')
         uses: ./.github/actions/commit-data
         with:

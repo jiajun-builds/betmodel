@@ -19,13 +19,14 @@ Three artefacts, and the split matters:
     up any matchup without refitting. Carries 1X2 and, where configured,
     Asian-handicap cover probabilities. The handicap columns are research input;
     nothing in the production path reads them, and they come from the fitted
-    grid alone: where the league corrects clubs by their market offset (D38) the
-    1X2 carries the correction and the handicap columns do not.
+    grid alone: where the league corrects clubs by their market offset (D38) or
+    runs the ensemble (D63) the 1X2 carries it and the handicap columns do not.
 
 ``team_offsets.csv``
     Only where ``model.team_offset`` is enabled: each club's fitted offset, so
     the correction behind a published probability can be read rather than
-    re-derived.
+    re-derived. Where the ensemble runs (D63) it is one input among several and
+    does not explain the price by itself.
 
 ``meta.json``
     When the model was last fitted. Deliberately not touched by odds-only
@@ -46,8 +47,9 @@ import pandas as pd
 from betmodel import paths
 from betmodel.config import load_league
 from betmodel.config.schema import LeagueConfig
-from betmodel.models import auxiliary, team_offset
+from betmodel.models import auxiliary, ensemble, team_offset
 from betmodel.models.dc import ProductionFit, fit_from_csv
+from betmodel.models.poisson import Outcome
 
 log = logging.getLogger(__name__)
 
@@ -78,17 +80,23 @@ def team_stats_frame(fit: ProductionFit, as_of: str) -> pd.DataFrame:
 
 
 def simulations_frame(fit: ProductionFit, config: LeagueConfig, as_of: str,
-                      offsets: team_offset.Offsets | None = None) -> pd.DataFrame:
-    """Every ordered pairing, so an exporter never has to refit to price one."""
+                      offsets: team_offset.Offsets | None = None,
+                      priced: dict[tuple[str, str], Outcome] | None = None) -> pd.DataFrame:
+    """Every ordered pairing, so an exporter never has to refit to price one.
+
+    ``priced`` replaces the 1X2 where the league runs the ensemble (D63); a pairing
+    it does not hold keeps the corrected fit's.
+    """
     offsets = offsets or team_offset.Offsets()
+    priced = priced or {}
     rows = []
     for home in fit.teams:
         for away in fit.teams:
             if home == away:
                 continue
             probs = fit.model.predict(home, away)
-            outcome = offsets.adjust(fit.model.outcome_probabilities(home, away),
-                                     home, away)
+            outcome = priced.get((str(home), str(away))) or offsets.adjust(
+                fit.model.outcome_probabilities(home, away), home, away)
             row = {
                 "Date": as_of,
                 "Home Team": home,
@@ -141,13 +149,24 @@ def run_model(league: str, *, write: bool = True,
 
     as_of = train["Date"].max().strftime("%Y-%m-%d")
     offsets = team_offset.Offsets()
+    if today is None:
+        today = pd.Timestamp(datetime.now(ZoneInfo(config.timezone)).date())
     if config.model.team_offset.enabled:
-        if today is None:
-            today = pd.Timestamp(datetime.now(ZoneInfo(config.timezone)).date())
         offsets = team_offset.from_history(pd.read_csv(lp.matches_csv), config, today,
                                            auxiliary=loaded)
+    priced = None
+    if config.model.ensemble.enabled:
+        upcoming = None
+        try:
+            upcoming = pd.read_csv(lp.upcoming_fixtures_csv, dtype={"Round": str})
+        except (FileNotFoundError, pd.errors.EmptyDataError):
+            log.warning("%s: no fixture list; every pairing is priced as a regular round", league)
+        priced = ensemble.price_pairings(pd.read_csv(lp.matches_csv), config, fit.teams,
+                                         today, upcoming, loaded)
+        log.info("%s: %d pairings priced by the ensemble as of %s",
+                 league, len(priced), today.date())
     stats = team_stats_frame(fit, as_of)
-    sims = simulations_frame(fit, config, as_of, offsets)
+    sims = simulations_frame(fit, config, as_of, offsets, priced)
 
     if write:
         lp.ensure_dirs()
@@ -158,7 +177,7 @@ def run_model(league: str, *, write: bool = True,
                 lp.team_offsets_csv, index=False)
         stamped = datetime.now(ZoneInfo(config.timezone)).isoformat(timespec="seconds")
         with open(lp.model_meta_json, "w", encoding="utf-8") as fh:
-            json.dump({"model_updated_at": stamped}, fh)
+            json.dump({"model_updated_at": stamped, "model_version": config.model_version}, fh)
         log.info(
             "%s: wrote %d teams and %d pairings, fitted on %d matches to %s",
             league, len(stats), len(sims), fit.n_matches, as_of,

@@ -1,0 +1,8 @@
+rebuilt prices: 1014 matches from 2024-01-01
+  2024-25: KL x1000 = 9.0292 over 633 matches
+  2026: KL x1000 = 15.0184 over 154 matches
+shipped StateSpaceRating: both price 1013; largest probability difference 3.331e-16; over 1e-6: 0
+  only the rebuild prices: ['2026/07/16 Necaxa v Atlante']
+  2024-25: KL x1000 = 9.0292 over 633 matches
+  2026: KL x1000 = 15.0184 over 154 matches
+  covariance: largest asymmetry 0.0e+00, smallest eigenvalue 0.0008

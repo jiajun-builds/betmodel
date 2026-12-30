@@ -25,13 +25,14 @@ contributes no quote at all rather than a null one.
 
 from __future__ import annotations
 
+import json
 import logging
 import math
 import os
 import re
 import unicodedata
-from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from dataclasses import dataclass, field, replace
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 import pandas as pd
@@ -44,6 +45,7 @@ from betmodel.odds import capture_watch
 from betmodel.odds import reduce as reduce_module
 from betmodel.odds import requote as requote_module
 from betmodel.signals import debias as debias_module
+from betmodel.signals import held
 from betmodel.signals.ev import expected_value, min_odds
 
 log = logging.getLogger(__name__)
@@ -75,7 +77,12 @@ STATE_THIN_EVIDENCE = "thin_evidence"
 #: Every gate passed, but the league is paused: its bettable prices no longer
 #: match the evidence behind its threshold. Published as a record of what would
 #: have fired, never bet -- and never alerted, since `bet` stays null.
+#: Also what a league publishes while the model on file is not the one its config
+#: names, which is the case from a merge until the next refit.
 STATE_PAUSED = "paused"
+#: The edge cleared, but on a price captured too long ago to call it on offer. Only
+#: ever a first appearance: a bet already published stands however old its price.
+STATE_STALE_PRICE = "stale_price"
 STATE_NONE = ""
 
 
@@ -226,6 +233,27 @@ def _model_probabilities(
         )
         for _, row in frame.iterrows()
     }
+
+
+def _model_is_current(league: str, config: LeagueConfig, path: str | None = None) -> bool:
+    """Whether the probabilities on file came from the model the config names.
+
+    Merging a new model changes the config at once and the fitted file only at the
+    next refit. In between, a league that bets the model's own odds would be betting
+    the old model's. Asked only of an ensemble league, the one kind that does.
+    """
+    if not config.model.ensemble.enabled:
+        return True
+    try:
+        with open(path or paths.for_league(league).model_meta_json, encoding="utf-8") as handle:
+            fitted = json.load(handle).get("model_version")
+    except (OSError, ValueError, AttributeError):
+        fitted = None
+    if fitted == config.model_version:
+        return True
+    log.error("%s: the model on file is %s and the config names %s; nothing fires until "
+              "the next refit", league, fitted or "unversioned", config.model_version)
+    return False
 
 
 def _side_index(side: str) -> int:
@@ -409,6 +437,8 @@ def build_signals(
     watch_path: str | None = None,
     team_stats_path: str | None = None,
     requote_path: str | None = None,
+    alerts_path: str | None = None,
+    model_meta_path: str | None = None,
 ) -> list[Signal]:
     """Every upcoming fixture that some book has priced.
 
@@ -418,6 +448,13 @@ def build_signals(
     """
     now = now or datetime.now(timezone.utc)
     model = _model_probabilities(league, simulations_path)
+    if (model_meta_path or not simulations_path) and not _model_is_current(
+            league, config, model_meta_path):
+        config = replace(config, signals=replace(config.signals, paused=True))
+    standing = (
+        held.load(alerts_path or paths.for_league(league).alert_outbox_json)
+        if config.signals.max_price_age_hours else []
+    )
     evidence = (
         team_evidence(league, team_stats_path)
         if config.signals.min_team_evidence else {}
@@ -540,7 +577,12 @@ def build_signals(
             if config.signals.min_team_evidence
             and evidence.get(t, float("inf")) < config.signals.min_team_evidence
         )
-        pick, state, pick_ev, books = _decide(config, quotes, best, method, thin)
+        pick, state, pick_ev, books = _decide(
+            config, quotes, best, method, thin, now=now,
+            standing=frozenset(
+                (e["side"], e["book"]) for e in standing
+                if held.same_match(e, fixture.home, fixture.away, fixture.kickoff)),
+        )
         signals.append(Signal(
             fixture_id=fixture_id(config, fixture),
             home_team=fixture.home, away_team=fixture.away,
@@ -583,11 +625,30 @@ def _min_odds(
     return out
 
 
+def _on_offer(quote: Quote, limit_hours: float | None, now: datetime | None) -> bool:
+    """Whether a price is recent enough to be the one the book is showing.
+
+    The model is refitted daily and its odds move, so an edge can appear on a price
+    captured days ago. That price is most likely gone. An unknown age is too old.
+    """
+    if not limit_hours:
+        return True
+    try:
+        captured = datetime.fromisoformat(quote.captured_at.replace("Z", "+00:00"))
+        return (now or datetime.now(timezone.utc)) - captured <= timedelta(hours=limit_hours)
+    except (TypeError, ValueError):
+        return False
+
+
 def _decide(
     config: LeagueConfig, quotes: list[Quote], best: dict[str, Best], method: str,
-    thin: tuple[str, ...] = (),
+    thin: tuple[str, ...] = (), *, now: datetime | None = None,
+    standing: frozenset[tuple[str, str]] = frozenset(),
 ) -> tuple[str, str, float | None, tuple[str, ...]]:
-    """Pick the side, then decide whether it is bettable."""
+    """Pick the side, then decide whether it is bettable.
+
+    ``standing`` holds the ``(side, book)`` bets on this fixture the reader has been sent.
+    """
     signals_config = config.signals
     candidates = {s: b for s, b in best.items() if s in signals_config.sides}
     if not candidates:
@@ -636,9 +697,20 @@ def _decide(
         # holds: a displayed book is always a bet you should actually place.
         return pick, STATE_ODDS_CAP, chosen.ev, ()
 
+    # A bet is announced only at a price that can still be taken. One already
+    # announced stands: its price ageing is not a reason to withdraw it.
+    def available(quote: Quote) -> bool:
+        return ((quote.side, quote.book) in standing
+                or _on_offer(quote, signals_config.max_price_age_hours, now))
+
+    taken = next((q for q in quotes if q.side == pick and q.book == chosen.book), None)
+    if taken is not None and not available(taken):
+        return pick, STATE_STALE_PRICE, chosen.ev, ()
+
     clearing = tuple(
         q.book for q in quotes
         if q.side == pick
+        and available(q)
         and q.ev > signals_config.ev_min
         and (signals_config.odds_cap is None or q.odds <= signals_config.odds_cap)
     )

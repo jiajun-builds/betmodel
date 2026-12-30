@@ -1,0 +1,56 @@
+CSL 2024-03-01 to 2026-11-08: 718 played, 692 with a close, 692 margin<=10%, 438 <=5%, median margin 0.046; production prices 707
+no xG: 3; rows where the stored xG blend differs from the config's: 0; training rows 809, first 2023-07-07
+
+PRIMARY: KL to the close x1000, margin <= 10%, new minus production
+  all                                n 681  new  21.34  rival  23.88  diff  -2.54 [-3.67, -1.49]  closer on 59.2%
+  => PASS (interval wholly below 0 required)
+  season 2024                        n 236  new  22.43  rival  27.04  diff  -4.61 [-7.09, -2.38]  closer on 62.3%
+  season 2025                        n 234  new  18.59  rival  20.04  diff  -1.45 [-3.07, -0.01]  closer on 56.4%
+  season 2026                        n 211  new  23.16  rival  24.60  diff  -1.44 [-2.52, -0.36]  closer on 58.8%
+
+Log loss on results
+  all priced                         n 707  new 0.9602  rival 0.9661  diff -0.0059 [-0.0119, +0.0000]
+  season 2024                        n 236  new 0.9134  rival 0.9228  diff -0.0095 [-0.0201, +0.0009]
+  season 2025                        n 234  new 0.9314  rival 0.9396  diff -0.0082 [-0.0196, +0.0018]
+  season 2026                        n 237  new 1.0352  rival 1.0353  diff -0.0000 [-0.0094, +0.0094]
+
+SECONDARY (b): halves alone, margin <= 10%
+  state-space only                   n 681  new  21.58  rival  23.88  diff  -2.30 [-4.17, -0.62]  closer on 54.9%
+    state-space only 2024            n 236  new  21.63  rival  27.04  diff  -5.41 [-9.81, -1.51]  closer on 58.5%
+    state-space only 2025            n 234  new  19.29  rival  20.04  diff  -0.75 [-2.98, +1.13]  closer on 54.7%
+    state-space only 2026            n 211  new  24.06  rival  24.60  diff  -0.54 [-2.34, +1.29]  closer on 51.2%
+    state-space only, results        n 707  new 0.9582  rival 0.9661  diff -0.0079 [-0.0180, +0.0017]
+  state-space only: fell back to production on 0 matches
+  correction only                    n 681  new  23.81  rival  23.88  diff  -0.07 [-0.71, +0.68]  closer on 53.9%
+    correction only 2024             n 236  new  27.73  rival  27.04  diff  +0.69 [-0.98, +2.68]  closer on 46.6%
+    correction only 2025             n 234  new  19.86  rival  20.04  diff  -0.18 [-1.00, +0.95]  closer on 55.6%
+    correction only 2026             n 211  new  23.81  rival  24.60  diff  -0.78 [-1.28, -0.27]  closer on 60.2%
+    correction only, results         n 707  new 0.9648  rival 0.9661  diff -0.0013 [-0.0056, +0.0032]
+  correction only: fell back to production on 0 matches
+
+SECONDARY (extra, for the half-year effect): new vs production by half of the calendar year
+  Jan-Jun                            n 381  new  20.25  rival  23.80  diff  -3.55 [-5.42, -1.88]  closer on 62.5%
+  Jul-Dec                            n 300  new  22.72  rival  23.98  diff  -1.26 [-2.07, -0.44]  closer on 55.0%
+
+SECONDARY (c): against 1xBet's opener, margin <= 10%
+  1xBet openers 718, captured 92, rest from the archive
+  new vs 1xBet opener                n 681  new  21.34  rival  20.73  diff  +0.61 [-1.86, +3.18]  closer on 46.4%
+  production vs 1xBet opener         n 681  new  23.88  rival  20.73  diff  +3.15 [+0.20, +6.13]  closer on 42.0%
+  new vs 1xBet 2024                  n 236  new  22.43  rival  23.12  diff  -0.69 [-5.79, +4.73]  closer on 49.2%
+  new vs 1xBet 2025                  n 234  new  18.59  rival  20.63  diff  -2.04 [-5.99, +1.91]  closer on 51.7%
+  new vs 1xBet 2026                  n 211  new  23.16  rival  18.15  diff  +5.01 [+2.27, +7.98]  closer on 37.4%
+
+SECONDARY (d): pooled 0.38/0.62 with Pinnacle's opener, margin <= 10%
+  new pooled vs production pooled    n 676  new  19.45  rival  19.63  diff  -0.18 [-0.50, +0.14]  closer on 52.4%
+  season 2024                        n 236  new  19.95  rival  20.51  diff  -0.56 [-1.19, +0.04]  closer on 53.8%
+  season 2025                        n 234  new  18.41  rival  18.39  diff  +0.01 [-0.52, +0.48]  closer on 51.7%
+  season 2026                        n 206  new  20.07  rival  20.02  diff  +0.05 [-0.40, +0.48]  closer on 51.5%
+  new pooled vs opener alone         n 676  new  19.45  rival  20.58  diff  -1.13 [-1.84, -0.44]  closer on 52.8%
+  production pooled vs opener alone  n 676  new  19.63  rival  20.58  diff  -0.95 [-1.79, -0.12]  closer on 49.6%
+  new pooled vs prod pooled, results n 702  new 0.9580  rival 0.9594  diff -0.0014 [-0.0036, +0.0008]
+
+SECONDARY (a): margin 5%
+  score at 5%, trained at 10%        n 433  new  20.36  rival  22.59  diff  -2.23 [-3.70, -1.01]  closer on 60.0%
+  training rows at 5%: 521
+  score and train at 5%              n 433  new  20.42  rival  22.59  diff  -2.17 [-3.72, -0.88]  closer on 61.0%
+  train at 5%, score at 10%          n 681  new  21.55  rival  23.88  diff  -2.33 [-3.47, -1.27]  closer on 59.8%

@@ -130,10 +130,6 @@ def test_fit_from_csv_stays_primary_only_unless_told(tmp_path):
     assert pooled.auxiliary and pooled.auxiliary[0].rows > 0
 
 
-def test_ligamx_pools_nothing():
-    assert load_league("ligamx").model.auxiliary == ()
-
-
 # --------------------------------------------------------------------------- #
 # 2. the primary's weighting does not move
 # --------------------------------------------------------------------------- #

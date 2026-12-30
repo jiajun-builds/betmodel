@@ -36,10 +36,15 @@ in its baseline and took it as already alerted. What failed is now kept in
 next run sends it again if it still stands. Recorded only on failure and cleared
 only on success, so a delivered alert is never repeated from it.
 
+**What was delivered is kept too**, under ``sent`` in the same file
+(:mod:`betmodel.signals.held`). The snapshot above forgets a match whose date moves:
+one semifinal of December 2026 would have been announced three times. A bet the reader
+holds on the same match, side and book is not announced again.
+
 The exit code stays 0 on purpose. A failing ``notify`` would not stop the
 capture workflow's republish commit, which runs ``always()``, so the baseline
-would advance anyway; and in the daily refresh it *would* skip the one commit
-that carries the run's data, including an anchor bought minutes earlier.
+would advance anyway, and nothing the notifier does should redden a run whose
+prices were captured and published correctly.
 
 **Fail-open throughout.** A missing token, an unreachable Telegram, or an
 unreadable baseline logs and returns. The notifier must never fail a publish. And
@@ -57,12 +62,14 @@ import logging
 import os
 import re
 import subprocess
-from datetime import datetime
+from datetime import datetime, timezone
 
 import requests
 
 from betmodel import display, paths
 from betmodel.config.schema import LeagueConfig
+from betmodel.dates import stamp
+from betmodel.signals import held
 from betmodel.signals.engine import slugify
 
 log = logging.getLogger(__name__)
@@ -289,18 +296,18 @@ def load_outbox(path: str) -> list[dict]:
     return [entry for entry in pending if isinstance(entry, dict)]
 
 
-def save_outbox(path: str, pending: list[dict]) -> None:
-    """Write what is still owed. Never deletes the file, only empties it.
+def save_outbox(path: str, pending: list[dict], sent: list[dict]) -> None:
+    """Write what is still owed and what is held. Never deletes the file, only empties it.
 
     The commit action stages a path only if it exists, so a deleted outbox would
     never reach main: the next run would check out the old one and send its
     alerts a second time.
     """
-    if not pending and not os.path.exists(path):
+    if not pending and not sent and not os.path.exists(path):
         return
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as handle:
-        json.dump({"pending": pending}, handle, ensure_ascii=False, indent=1)
+        json.dump({"pending": pending, "sent": sent}, handle, ensure_ascii=False, indent=1)
         handle.write("\n")
 
 
@@ -500,6 +507,7 @@ def send(token: str, chat_id: str, text: str, *, timeout: int = 15) -> bool:
 def notify(
     league: str, config: LeagueConfig, *, dry_run: bool = False,
     signals_path: str | None = None, outbox_path: str | None = None,
+    now: datetime | None = None,
 ) -> int:
     """Alert on newly firing signals. Returns how many were sent."""
     if not config.notify.telegram:
@@ -518,16 +526,22 @@ def notify(
         return 0
 
     outbox_path = outbox_path or paths.for_league(league).alert_outbox_json
+    now = now or datetime.now(timezone.utc)
     pending = load_outbox(outbox_path)
+    holding = held.current(held.load(outbox_path), now)
     fresh, withdrawn = retry_pending(
         current, pending,
         new_signals(current, previous), withdrawn_signals(current, previous),
     )
+    for signal in [s for s in fresh if held.holds(holding, s)]:
+        log.info("%s: %s v %s is already held on that side; not announced again",
+                 league, signal["home_team"], signal["away_team"])
+        fresh.remove(signal)
     if not fresh and not withdrawn:
         log.info("%s: no new signals to alert", league)
         if pending and not dry_run:
             log.info("%s: %d unsent alert(s) no longer stand; dropped", league, len(pending))
-            save_outbox(outbox_path, [])
+            save_outbox(outbox_path, [], holding)
         return 0
 
     token = os.environ.get(TOKEN_ENV, "").strip()
@@ -543,29 +557,39 @@ def notify(
     alerted = _alerted(previous)
     undelivered = {_bet_key(e)[:2] for e in pending if e.get("kind") == "bet" and e.get("first")}
 
+    # When each was first refused, so an idle tick knows to stop retrying it.
+    failed_at = {(e.get("kind"), _bet_key(e.get("signal") or e)): e["failed_at"]
+                 for e in pending if e.get("failed_at")}
+
     sent = 0
     still_owed: list[dict] = []
     # Withdrawals first. A retraction that arrives under a fresh bet reads as part
     # of it; on its own above, it is unambiguous.
     outgoing = [
-        (format_withdrawal_message(config, b, a), {"kind": "withdrawal", "signal": b})
+        (format_withdrawal_message(config, b, a), {"kind": "withdrawal", "signal": b}, b)
         for b, a in withdrawn
     ]
     for signal in fresh:
         side_key = _bet_key(signal)[:2]
         first = side_key not in alerted or side_key in undelivered
-        outgoing.append((format_message(config, signal), _owed_bet(signal, first=first)))
-    for message, owed in outgoing:
+        outgoing.append((format_message(config, signal), _owed_bet(signal, first=first), signal))
+    for message, owed, signal in outgoing:
         if dry_run:
             log.info("%s: would send\n%s", league, message)
             sent += 1
             continue
         if send(token, chat_id, message):
             sent += 1
+            if owed["kind"] == "bet":
+                holding.append(held.entry(signal, stamp(now)))
+            else:
+                gone = held.holds(holding, signal, any_book=True)
+                holding = [e for e in holding if e not in gone]
         else:
-            still_owed.append(owed)
+            key = (owed["kind"], _bet_key(signal))
+            still_owed.append({**owed, "failed_at": failed_at.get(key, stamp(now))})
     if not dry_run:
-        save_outbox(outbox_path, still_owed)
+        save_outbox(outbox_path, still_owed, holding)
     if still_owed:
         log.warning("%s: %d alert(s) Telegram did not accept; kept in %s for the next run",
                     league, len(still_owed), outbox_path)

@@ -169,13 +169,6 @@ def test_a_league_with_notifications_off_sends_nothing(monkeypatch):
     assert telegram.notify("ligamx", config) == 0
 
 
-def test_which_shipped_leagues_currently_alert():
-    """Recorded deliberately. Liga MX is paused until Duel has evidence (D35),
-    so it has nothing to alert and its live signals are withdrawn quietly."""
-    assert load_league("csl").notify.telegram is True
-    assert load_league("ligamx").notify.telegram is False
-
-
 # --------------------------------------------------------------------------- #
 # the message
 # --------------------------------------------------------------------------- #

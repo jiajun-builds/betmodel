@@ -27,8 +27,8 @@ finalisation book, if it was taken between kickoff and six hours before. One
 taken earlier than the close window's target still yields a CLV and is shown as
 early, not missing.
 
-**Not gated on ``notify.telegram``.** That switch is about bet signals, and Liga
-MX turned it off when it paused. A paused league's closes are exactly the record
+**Not gated on ``notify.telegram``.** That switch is about bet signals, and a
+league turns it off when it pauses. A paused league's closes are exactly the record
 that decides whether it unpauses (D35), so they are reported regardless.
 
 **Recorded only after Telegram accepted it**, in ``close_report.csv``, which the

@@ -335,6 +335,9 @@ def main(argv: list[str] | None = None) -> int:
                     auxiliary_rows=loaded)
     table = report(score(args.league, config, frame, book=args.book))
     model = config.model
+    if model.ensemble.enabled:
+        print(f"{args.league}: this replays the plain fit and its team offset, NOT the ensemble "
+              "the league publishes (D63); for that see research/ligamx_model_upgrade/lab.py")
     print(f"{args.league}: xi={model.xi} blend={model.xg_blend.xg} "
           f"shrink={model.shrinkage.k if model.shrinkage.enabled else 'off'} "
           f"ev_min={config.signals.ev_min} sides={','.join(config.signals.sides)}"

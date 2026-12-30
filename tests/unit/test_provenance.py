@@ -44,12 +44,6 @@ def test_backfilled_rows_are_not_opening_prices():
     assert pv.is_opening_price(pv.POLLED)
 
 
-def test_only_polling_can_prove_an_open():
-    assert pv.is_provable_open(pv.POLLED)
-    for cls in (pv.WINDOWED, pv.MANUAL, pv.VERIFY, pv.BACKFILLED, pv.UNKNOWN):
-        assert not pv.is_provable_open(cls)
-
-
 def test_no_row_in_either_committed_history_is_unclassified():
     """Guards the migrated data itself, not just the function."""
     for league in ("csl", "ligamx"):

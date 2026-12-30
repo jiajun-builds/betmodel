@@ -95,15 +95,30 @@ jobs:
           THE_ODDS_API_KEY_LIGAMX: ${{ secrets.THE_ODDS_API_KEY_LIGAMX }}
         run: betmodel ${{ inputs.league || 'all' }} capture-anchor
 
+      # Before Publish, because it also pulls. This checkout is minutes old, and
+      # publishing from it would drop a price, or a bet just announced, that a
+      # capture tick put on main meanwhile (D64).
+      - name: Commit the data
+        if: ${{ !inputs.dry_run }}
+        uses: ./.github/actions/commit-data
+        with:
+          message: "chore(data): daily refresh"
+          paths: data
+          derived: "true"
+
       - name: Publish
+        id: publish
         if: ${{ !inputs.dry_run }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        # As in the capture job: one league's error must not swallow another's alert.
         run: |
-          betmodel ${{ inputs.league || 'all' }} publish
-          betmodel index
-          betmodel ${{ inputs.league || 'all' }} notify
+          failed=0
+          betmodel ${{ inputs.league || 'all' }} publish || failed=1
+          betmodel index || failed=1
+          betmodel ${{ inputs.league || 'all' }} notify || failed=1
+          exit $failed
 
       # always(), and deliberately last. A monitor that only runs when the thing
       # it monitors succeeded is silent exactly when it is needed: if the xG step
@@ -139,24 +154,28 @@ jobs:
         run: python scripts/check_capture_health.py --window-hours 24
              ${{ inputs.dry_run && '--dry-run' || '' }}
 
-      # One commit covering both trees, deliberately. Splitting them so each
-      # could be classified separately reads better and does not work: this job
-      # produces data/ and public/ changes together, so committing one leaves the
-      # other unstaged, and `git pull --rebase` refuses to run on a dirty tree.
+      # Covers both trees, though data/ was committed before Publish: the alert
+      # record is under data/ and is written with the signals file. Never commit
+      # one tree while the other has changes, because `git pull --rebase` refuses
+      # to run on a dirty tree. The step above is safe only because nothing has
+      # touched public/ by then.
       # Reaching for --autostash makes it worse -- the stash reapplies over the
       # rebased tree, conflicts, and leaves conflict markers inside the published
       # JSON, which then gets committed and served. Both were caught in a
       # scratch-repo rehearsal of an actual race, not in production.
       #
-      # A single commit keeps the tree clean. The two classes are still handled
+      # The two classes are still handled
       # differently where it counts: the append-only histories merge through the
       # union driver in .gitattributes, and derived: true resolves whatever is
       # left, all of which is regenerated on the next run.
+      #
+      # Whenever Publish ran, even if it or a check after it failed: the alerts are
+      # out by then, and an uncommitted record would send them again.
       - name: Commit
-        if: ${{ !inputs.dry_run }}
+        if: ${{ always() && !inputs.dry_run && steps.publish.outcome != 'skipped' }}
         uses: ./.github/actions/commit-data
         with:
-          message: "chore(data): daily refresh"
+          message: "chore(publish): daily refresh"
           paths: data public
           derived: "true"
           skip_ci: "false"

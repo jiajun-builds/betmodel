@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -13,7 +14,10 @@ from betmodel.odds import requote as rq
 from betmodel.odds.capture_store import HISTORY_COLUMNS
 from betmodel.providers import oddsapiio
 
+#: No shipped league re-quotes since D64; the capability is what a return to the anchor needs.
 LIGAMX = load_league("ligamx")
+LIGAMX = replace(LIGAMX, odds=replace(LIGAMX.odds, open=replace(
+    LIGAMX.odds.open, requote_after_anchor=True)))
 NOW = datetime(2027, 1, 2, 12, 20, tzinfo=timezone.utc)
 
 

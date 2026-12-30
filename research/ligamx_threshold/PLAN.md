@@ -93,6 +93,9 @@ so the plan was more optimistic about 20 bets than it should have been.
 
 # Forward test, Clausura 2027 (registered 2026-12-23, before any fixture has a price)
 
+**Withdrawn 2026-12-30, before any match of its sample.** It judged the old model on the old
+calibration, and neither runs any more (D63, D64). `research/ligamx_direct/PLAN.md` replaces it.
+
 **Sample.** Every regular-season and playoff fixture of Clausura 2027 with an admitted
 Pinnacle opener, a clean Pinnacle close (margin 5% or less) and both clubs above
 `min_team_evidence`. No fixture from the result above is reused.

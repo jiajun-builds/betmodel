@@ -94,6 +94,43 @@ def test_the_capture_workflow_republishes_only_when_a_price_landed():
     assert "outputs.appended" not in text, "a gate still fires on a watch-only commit"
 
 
+def _steps(workflow, job):
+    spec = yaml.safe_load((ROOT / f".github/workflows/{workflow}.yml").read_text())
+    return {s.get("name"): s for s in spec["jobs"][job]["steps"]}
+
+
+def test_a_price_whose_publish_failed_is_published_on_a_later_tick():
+    steps = _steps("capture", "capture")
+    names = list(steps)
+    assert names.index("Is a republish owed from an earlier tick") < names.index("Republish signals")
+    for name in ("Republish signals", "Commit the published tree"):
+        assert "steps.owed.outputs.due == 'true'" in steps[name]["if"]
+
+
+def test_the_refresh_publishes_from_the_newest_main():
+    """Its checkout is minutes old. Committing the data pulls; publishing before that
+    would overwrite what a capture tick published meanwhile."""
+    names = list(_steps("refresh", "refresh"))
+    assert names.index("Commit the data") < names.index("Publish") < names.index("Commit")
+
+
+@pytest.mark.parametrize("workflow,job,name", [
+    ("capture", "capture", "Republish signals"), ("refresh", "refresh", "Publish")])
+def test_one_leagues_publish_error_does_not_swallow_anothers_alert(workflow, job, name, tmp_path):
+    """Run as the runner does, with a betmodel whose publish fails."""
+    import re
+    import subprocess
+
+    fake = tmp_path / "betmodel"
+    fake.write_text('#!/bin/sh\necho "$@" >> "$LOG"\ncase "$*" in *publish*) exit 1;; esac\n')
+    fake.chmod(0o755)
+    script = re.sub(r"\$\{\{.*?\}\}", "all", _steps(workflow, job)[name]["run"])
+    done = subprocess.run(["bash", "-e", "-c", script], env={
+        "PATH": f"{tmp_path}:/usr/bin:/bin", "LOG": str(tmp_path / "log")})
+    assert (tmp_path / "log").read_text().split("\n")[:3] == ["all publish", "index", "all notify"]
+    assert done.returncode == 1, "the failure must still redden the run"
+
+
 def test_the_published_commit_does_not_skip_ci():
     """The alert reads the previously committed signals file as its baseline, so
     a commit that never lands leaves the next run comparing against a stale
@@ -192,20 +229,19 @@ def test_every_data_file_has_something_that_writes_it():
     import re
 
     from betmodel import paths
-    from betmodel.config import available_leagues
+    from betmodel.config import load_all
 
     source = pathlib.Path(paths.__file__).read_text()
     known = set(re.findall(r'os\.path\.join\(self\.root, "([^"]+)"\)', source))
-    # Directories the helpers name, whose contents are managed as a unit.
-    dirs = {n for n in known if not n.endswith(".csv")}
+    assert "matches.csv" in known, "the pattern no longer reads paths.py"
 
     orphans = []
-    for league in available_leagues():
-        root = paths.for_league(league).root
-        for path in glob.glob(os.path.join(root, "*.csv")):
-            name = os.path.basename(path)
-            if name not in known and not any(d in path for d in dirs):
-                orphans.append(f"{league}/{name}")
+    for league, config in load_all().items():
+        # An auxiliary table is named by the league's own config, not by a helper.
+        named = known | {source.file for source in config.model.auxiliary}
+        for path in glob.glob(os.path.join(paths.for_league(league).root, "*.csv")):
+            if os.path.basename(path) not in named:
+                orphans.append(f"{league}/{os.path.basename(path)}")
     assert not orphans, (
         "no path helper names these, so nothing in the pipeline writes them: "
         + ", ".join(sorted(orphans))
