@@ -2782,3 +2782,26 @@ just below, after it was placed; the test counts it as a bet.
 Also removed: eight tests another test already covers, two whose rule or code is gone, and
 `scripts/sync_upstream_captures.py`, which read the archived pre-merge repositories, with its five.
 The check that every data file has a writer skipped every file, because `model` is part of `betmodel`; it checks now.
+
+## D65 — Eleven stored results were wrong, most of them live scores kept as final.
+
+**Found 2026-12-30** by comparing the model with Pinnacle's opener. Every stored match (2,142, and 722
+of League One) was then checked against SofaScore, and both 2026 seasons against their fixture provider
+too. The two agree on every row below that both cover.
+
+- **CSL, unfinished scores (eight).** A refresh stored the score so far, and a stored result is never
+  revisited. Traced in git: six came from the old repository, saved 9 to 75 minutes after kickoff. Two
+  (28 August) were saved here on the day; the old repository still had the same unfinished score more than
+  8 hours after kickoff, so the provider itself was behind. Six had a result letter to match the wrong
+  score, or the right letter by luck, so nothing looked odd: 28 June (two), 25 July, 2 August, 28 August (two). The other two
+  (Liaoning Tieren 3-2 Shanghai Port, Qingdao West Coast 2-2 Shanghai Shenhua) had the right goals, but
+  a commit there on 7 June (`ee46081`) carried the old letter. The guard of 31 October (`Match.final`)
+  skips a match the provider has not marked finished; it repaired none of these.
+- **Liga MX.** Both legs of the Clausura 2026 final had the right score and `H`. They came that way
+  from the old repository. Its score field counted extra time and shootouts until July 2026, which may
+  be why; that is not proven.
+- **League One.** Jiangxi Dingnan United 1-0 Qingdao Red Lions was stored 0-0, missing a 90th-minute goal.
+
+Corrected by hand, with the xG blend that depends on the goals. The sync still never overwrites a stored
+result; it now warns when the provider disagrees (`disagrees` in its log line), and a test fails if a
+result letter contradicts its score. `tests/golden/` keeps the old rows on purpose: it is frozen.
