@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "league": "ligamx",
- "generated_at": "2026-12-30T23:01:33Z",
+ "generated_at": "2026-12-31T01:01:41Z",
  "competition": {
   "code": "MEX",
   "name": "Liga MX",
@@ -173,11 +173,15 @@
      {
       "book": "duel",
       "role": "bet",
-      "status": "unpriced",
-      "captured_at": null,
-      "last_checked_at": "2026-12-30T23:01:28Z",
+      "status": "open",
+      "captured_at": "2026-12-31T01:01:35Z",
+      "last_checked_at": null,
       "window_opens_at": null,
-      "odds": null
+      "odds": {
+       "home": 1.47,
+       "draw": 4.8,
+       "away": 5.8
+      }
      },
      {
       "book": "pinnacle",
@@ -204,11 +208,15 @@
      {
       "book": "duel",
       "role": "bet",
-      "status": "unpriced",
-      "captured_at": null,
-      "last_checked_at": "2026-12-30T23:01:28Z",
+      "status": "open",
+      "captured_at": "2026-12-31T01:01:35Z",
+      "last_checked_at": null,
       "window_opens_at": null,
-      "odds": null
+      "odds": {
+       "home": 1.84,
+       "draw": 3.8,
+       "away": 3.85
+      }
      },
      {
       "book": "pinnacle",
@@ -237,7 +245,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-30T23:01:28Z",
+      "last_checked_at": "2026-12-31T01:01:35Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -268,7 +276,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-30T23:01:28Z",
+      "last_checked_at": "2026-12-31T01:01:35Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -299,7 +307,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-30T23:01:28Z",
+      "last_checked_at": "2026-12-31T01:01:35Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -330,7 +338,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-30T23:01:28Z",
+      "last_checked_at": "2026-12-31T01:01:35Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -339,7 +347,7 @@
       "role": "anchor",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-30T23:01:28Z",
+      "last_checked_at": "2026-12-31T01:01:35Z",
       "window_opens_at": null,
       "odds": null
      }
@@ -357,7 +365,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-30T23:01:28Z",
+      "last_checked_at": "2026-12-31T01:01:35Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -366,7 +374,7 @@
       "role": "anchor",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-30T23:01:28Z",
+      "last_checked_at": "2026-12-31T01:01:35Z",
       "window_opens_at": null,
       "odds": null
      }
@@ -384,7 +392,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-30T23:01:28Z",
+      "last_checked_at": "2026-12-31T01:01:35Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -393,7 +401,7 @@
       "role": "anchor",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-30T23:01:28Z",
+      "last_checked_at": "2026-12-31T01:01:35Z",
       "window_opens_at": null,
       "odds": null
      }
@@ -411,7 +419,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-30T22:51:21Z",
+      "last_checked_at": "2026-12-31T01:01:35Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -420,7 +428,7 @@
       "role": "anchor",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-30T23:01:28Z",
+      "last_checked_at": "2026-12-31T01:01:35Z",
       "window_opens_at": null,
       "odds": null
      }
@@ -438,7 +446,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-30T22:51:21Z",
+      "last_checked_at": "2026-12-31T00:51:18Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -447,7 +455,7 @@
       "role": "anchor",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-30T23:01:28Z",
+      "last_checked_at": "2026-12-31T01:01:35Z",
       "window_opens_at": null,
       "odds": null
      }
@@ -465,7 +473,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-30T22:51:21Z",
+      "last_checked_at": "2026-12-31T00:51:18Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -474,7 +482,7 @@
       "role": "anchor",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-30T23:01:28Z",
+      "last_checked_at": "2026-12-31T01:01:35Z",
       "window_opens_at": null,
       "odds": null
      }
@@ -492,7 +500,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-30T22:51:21Z",
+      "last_checked_at": "2026-12-31T00:51:18Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -501,7 +509,7 @@
       "role": "anchor",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-30T23:01:28Z",
+      "last_checked_at": "2026-12-31T01:01:35Z",
       "window_opens_at": null,
       "odds": null
      }
@@ -519,7 +527,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-30T22:51:21Z",
+      "last_checked_at": "2026-12-31T00:51:18Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -528,7 +536,7 @@
       "role": "anchor",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-30T23:01:28Z",
+      "last_checked_at": "2026-12-31T01:01:35Z",
       "window_opens_at": null,
       "odds": null
      }
@@ -546,7 +554,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-30T22:51:21Z",
+      "last_checked_at": "2026-12-31T00:51:18Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -555,7 +563,7 @@
       "role": "anchor",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2026-12-30T23:01:28Z",
+      "last_checked_at": "2026-12-31T01:01:35Z",
       "window_opens_at": null,
       "odds": null
      }
