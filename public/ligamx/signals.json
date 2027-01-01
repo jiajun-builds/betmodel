@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "league": "ligamx",
- "generated_at": "2026-12-31T06:22:48Z",
+ "generated_at": "2027-01-01T00:01:46Z",
  "signals": [
   {
    "fixture_id": "MEX-clausura-2027-1-2027-01-08-atlante-queretaro",
@@ -674,9 +674,60 @@
     "method": "raw",
     "anchor_proof": "exempt"
    },
-   "quotes": [],
-   "best": {},
-   "judged": null,
+   "quotes": [
+    {
+     "book": "duel",
+     "side": "home",
+     "odds": 1.33,
+     "ev": -0.01789793771145698,
+     "captured_at": "2027-01-01T00:01:40Z",
+     "last_update": "2027-01-01T00:00:16.703Z",
+     "proof": "observed"
+    },
+    {
+     "book": "duel",
+     "side": "draw",
+     "odds": 5.4,
+     "ev": -0.1264768035257955,
+     "captured_at": "2027-01-01T00:01:40Z",
+     "last_update": "2027-01-01T00:00:16.703Z",
+     "proof": "observed"
+    },
+    {
+     "book": "duel",
+     "side": "away",
+     "odds": 8.0,
+     "ev": -0.20148926501679054,
+     "captured_at": "2027-01-01T00:01:40Z",
+     "last_update": "2027-01-01T00:00:16.703Z",
+     "proof": "observed"
+    }
+   ],
+   "best": {
+    "home": {
+     "book": "duel",
+     "odds": 1.33,
+     "ev": -0.01789793771145698
+    },
+    "draw": {
+     "book": "duel",
+     "odds": 5.4,
+     "ev": -0.1264768035257955
+    },
+    "away": {
+     "book": "duel",
+     "odds": 8.0,
+     "ev": -0.20148926501679054
+    }
+   },
+   "judged": {
+    "side": "home",
+    "book": "duel",
+    "odds": 1.33,
+    "ev": -0.01789793771145698,
+    "proof": "observed",
+    "captured_at": "2027-01-01T00:01:40Z"
+   },
    "bet": null,
    "min_odds": {
     "home": 1.49,
@@ -690,15 +741,15 @@
     "sides": {
      "home": {
       "fair": 1.3615160984852752,
-      "agrees": null
+      "agrees": false
      },
      "draw": {
       "fair": 6.5308933008811,
-      "agrees": null
+      "agrees": false
      },
      "away": {
       "fair": 8.896302534939332,
-      "agrees": null
+      "agrees": false
      }
     }
    },
