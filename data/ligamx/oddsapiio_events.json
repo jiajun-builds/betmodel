@@ -1,5 +1,5 @@
 {
-"listed_at": "2027-01-01T20:01:30Z",
+"listed_at": "2027-01-01T21:01:47Z",
 "events": [
 {
 "id": "77839478",
@@ -120,6 +120,12 @@
 "home": "FC Juarez",
 "away": "Deportivo Toluca FC",
 "date": "2027-01-22T19:00:00Z"
+},
+{
+"id": "77840308",
+"home": "Atlante FC",
+"away": "CF Cruz Azul",
+"date": "2027-01-22T21:00:00Z"
 }
 ]
 }
