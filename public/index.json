@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2027-01-01T00:01:47Z",
+ "generated_at": "2027-01-01T02:01:46Z",
  "leagues": [
   {
    "id": "csl",
@@ -12,7 +12,7 @@
    "caveat": null,
    "ev_min": 0.2,
    "allow_draw": false,
-   "updated_at": "2027-01-01T00:01:47Z",
+   "updated_at": "2027-01-01T02:01:46Z",
    "files": {
     "signals": "csl/signals.json",
     "results": "csl/results.json",
@@ -29,7 +29,7 @@
    "caveat": "On trial since Clausura 2027: bets are the model's own odds against Duel's opener, gap above 10%. The model is closer to Pinnacle's close than the old one; its bets are not proven yet.",
    "ev_min": 0.1,
    "allow_draw": false,
-   "updated_at": "2027-01-01T00:01:47Z",
+   "updated_at": "2027-01-01T02:01:46Z",
    "files": {
     "signals": "ligamx/signals.json",
     "results": "ligamx/results.json",
