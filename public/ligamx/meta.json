@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "league": "ligamx",
- "generated_at": "2027-01-01T06:23:25Z",
+ "generated_at": "2027-01-02T06:22:55Z",
  "competition": {
   "code": "MEX",
   "name": "Liga MX",
@@ -12,10 +12,10 @@
  "model": {
   "name": "Average of a state-space rating and a learned correction to a weighted Poisson",
   "version": "v2.0",
-  "updated_at": "2027-01-01T00:23:22-06:00"
+  "updated_at": "2027-01-02T00:22:52-06:00"
  },
  "data": {
-  "fixtures_updated_at": "2027-01-01T06:20:10+00:00",
+  "fixtures_updated_at": "2027-01-02T06:20:09+00:00",
   "matches_played": 1184,
   "last_completed_match": "2026-12-13",
   "next_fixture": "2027-01-09T01:00:00Z",
@@ -350,7 +350,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2027-01-01T06:21:16Z",
+      "last_checked_at": "2027-01-02T06:21:12Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -359,7 +359,7 @@
       "role": "anchor",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2027-01-01T06:21:16Z",
+      "last_checked_at": "2027-01-02T06:21:12Z",
       "window_opens_at": null,
       "odds": null
      }
@@ -377,7 +377,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2027-01-01T06:21:16Z",
+      "last_checked_at": "2027-01-02T06:21:12Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -386,7 +386,7 @@
       "role": "anchor",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2027-01-01T06:21:16Z",
+      "last_checked_at": "2027-01-02T06:21:12Z",
       "window_opens_at": null,
       "odds": null
      }
@@ -404,7 +404,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2027-01-01T06:21:16Z",
+      "last_checked_at": "2027-01-02T06:21:12Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -413,7 +413,7 @@
       "role": "anchor",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2027-01-01T06:21:16Z",
+      "last_checked_at": "2027-01-02T06:21:12Z",
       "window_opens_at": null,
       "odds": null
      }
@@ -431,7 +431,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2027-01-01T06:21:16Z",
+      "last_checked_at": "2027-01-02T06:21:12Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -440,7 +440,7 @@
       "role": "anchor",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2027-01-01T06:21:16Z",
+      "last_checked_at": "2027-01-02T06:21:12Z",
       "window_opens_at": null,
       "odds": null
      }
@@ -458,7 +458,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2027-01-01T06:21:16Z",
+      "last_checked_at": "2027-01-02T06:21:12Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -467,7 +467,7 @@
       "role": "anchor",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2027-01-01T06:21:16Z",
+      "last_checked_at": "2027-01-02T06:21:12Z",
       "window_opens_at": null,
       "odds": null
      }
@@ -485,7 +485,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2027-01-01T06:21:16Z",
+      "last_checked_at": "2027-01-02T06:21:12Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -494,7 +494,7 @@
       "role": "anchor",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2027-01-01T06:21:16Z",
+      "last_checked_at": "2027-01-02T06:21:12Z",
       "window_opens_at": null,
       "odds": null
      }
@@ -512,7 +512,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2027-01-01T06:21:16Z",
+      "last_checked_at": "2027-01-02T06:21:12Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -521,7 +521,7 @@
       "role": "anchor",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2027-01-01T06:21:16Z",
+      "last_checked_at": "2027-01-02T06:21:12Z",
       "window_opens_at": null,
       "odds": null
      }
@@ -539,7 +539,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2027-01-01T06:21:16Z",
+      "last_checked_at": "2027-01-02T06:21:12Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -548,7 +548,7 @@
       "role": "anchor",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2027-01-01T06:21:16Z",
+      "last_checked_at": "2027-01-02T06:21:12Z",
       "window_opens_at": null,
       "odds": null
      }
@@ -566,7 +566,7 @@
       "role": "bet",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2027-01-01T06:21:16Z",
+      "last_checked_at": "2027-01-02T06:21:12Z",
       "window_opens_at": null,
       "odds": null
      },
@@ -575,7 +575,7 @@
       "role": "anchor",
       "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": "2027-01-01T06:21:16Z",
+      "last_checked_at": "2027-01-02T06:21:12Z",
       "window_opens_at": null,
       "odds": null
      }
@@ -591,19 +591,19 @@
      {
       "book": "duel",
       "role": "bet",
-      "status": "outside_window",
+      "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": null,
-      "window_opens_at": "2027-01-01T19:00:00Z",
+      "last_checked_at": "2027-01-02T06:21:12Z",
+      "window_opens_at": null,
       "odds": null
      },
      {
       "book": "pinnacle",
       "role": "anchor",
-      "status": "outside_window",
+      "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": null,
-      "window_opens_at": "2027-01-01T19:00:00Z",
+      "last_checked_at": "2027-01-02T06:21:12Z",
+      "window_opens_at": null,
       "odds": null
      }
     ]
@@ -618,19 +618,19 @@
      {
       "book": "duel",
       "role": "bet",
-      "status": "outside_window",
+      "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": null,
-      "window_opens_at": "2027-01-01T19:00:00Z",
+      "last_checked_at": "2027-01-02T06:21:12Z",
+      "window_opens_at": null,
       "odds": null
      },
      {
       "book": "pinnacle",
       "role": "anchor",
-      "status": "outside_window",
+      "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": null,
-      "window_opens_at": "2027-01-01T19:00:00Z",
+      "last_checked_at": "2027-01-02T06:21:12Z",
+      "window_opens_at": null,
       "odds": null
      }
     ]
@@ -645,19 +645,19 @@
      {
       "book": "duel",
       "role": "bet",
-      "status": "outside_window",
+      "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": null,
-      "window_opens_at": "2027-01-01T21:00:00Z",
+      "last_checked_at": "2027-01-02T06:21:12Z",
+      "window_opens_at": null,
       "odds": null
      },
      {
       "book": "pinnacle",
       "role": "anchor",
-      "status": "outside_window",
+      "status": "unpriced",
       "captured_at": null,
-      "last_checked_at": null,
-      "window_opens_at": "2027-01-01T21:00:00Z",
+      "last_checked_at": "2027-01-02T06:21:12Z",
+      "window_opens_at": null,
       "odds": null
      }
     ]
