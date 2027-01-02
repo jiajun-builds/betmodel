@@ -1,5 +1,5 @@
 {
-"listed_at": "2027-01-02T16:01:29Z",
+"listed_at": "2027-01-02T17:01:46Z",
 "events": [
 {
 "id": "77839478",
@@ -126,6 +126,12 @@
 "home": "Atlante FC",
 "away": "CF Cruz Azul",
 "date": "2027-01-22T21:00:00Z"
+},
+{
+"id": "77840310",
+"home": "CF Pachuca",
+"away": "Club Santos Laguna",
+"date": "2027-01-23T17:00:00Z"
 }
 ]
 }
